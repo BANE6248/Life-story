@@ -136,7 +136,7 @@ func wall_mat(style: int) -> Material:
 func _build_ground() -> void:
 	var W: int = lot.w; var H: int = lot.h
 	var g := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(160, 160); g.mesh = pm
-	g.position = Vector3(W / 2.0, -.01, H / 2.0); g.material_override = tex_mat("leafy_grass", "#a8c890", .9, .35); g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; lot_root.add_child(g)
+	g.position = Vector3(W / 2.0, -.01, H / 2.0); g.material_override = _ground_mat(); g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; lot_root.add_child(g)
 	var road := MeshInstance3D.new(); var rm := PlaneMesh.new(); rm.size = Vector2(160, 8); road.mesh = rm
 	road.position = Vector3(W / 2.0, .005, H + 5.5); road.material_override = tex_mat("asphalt_02", null, .9, .25); lot_root.add_child(road)
 	var walk := MeshInstance3D.new(); var wm := BoxMesh.new(); wm.size = Vector3(160, .12, 1.6); walk.mesh = wm
@@ -147,6 +147,14 @@ func _build_ground() -> void:
 	for side in [-1, 1]:
 		var hn := _facade(Vector3(W / 2.0 + side * (W + 4), 0, H / 2.0 - 1), 12, 9)
 		lot_root.add_child(hn)
+
+func _ground_mat() -> Material:
+	if _mat_cache.has("_ground"): return _mat_cache["_ground"]
+	var m := ShaderMaterial.new(); m.shader = load("res://shaders/ground.gdshader")
+	m.set_shader_parameter("grass_tex", load("res://assets/tex/leafy_grass_diff.jpg"))
+	m.set_shader_parameter("grass_nor", load("res://assets/tex/leafy_grass_nor.jpg"))
+	m.set_shader_parameter("grass_arm", load("res://assets/tex/leafy_grass_arm.jpg"))
+	_mat_cache["_ground"] = m; return m
 
 func _facade(pos: Vector3, w: float, d: float) -> Node3D:
 	var n := Node3D.new(); n.position = pos

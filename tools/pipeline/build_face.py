@@ -1,4 +1,5 @@
 # Skin detail textures, makeup masks, pore normal map, eye/brow/lash textures.
+import sys
 import numpy as np, os, glob
 from PIL import Image, ImageFilter
 from scipy.interpolate import griddata
@@ -65,9 +66,23 @@ def pores():
     gy, gx = np.gradient(h); n = np.stack([-gx * 2, -gy * 2, np.ones_like(h)], 2); n /= np.linalg.norm(n, axis=2, keepdims=True)
     out = OUT + '/pores_n.png'; Image.fromarray(((n * .5 + .5) * 255).astype(np.uint8)).save(out); proxy.write_import(out, normal=True)
 
+def eye_fix(im, nm):
+    # MakeHuman eye textures have pinkish, veined whites and a red-brown 'brown' iris: whiten the sclera,
+    # and pull brown irises toward a natural warm brown.
+    a = np.asarray(im).astype(np.float32) / 255; rgb = a[..., :3]
+    hsv = np.asarray(Image.fromarray((rgb * 255).astype(np.uint8)).convert('HSV')).astype(np.float32) / 255
+    h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    sclera = (v > .5) & (s < .4)
+    s = np.where(sclera, s * .3, s); v = np.where(sclera, np.minimum(1, v * 1.06), v)
+    if nm.startswith('brown'):
+        iris = (~sclera) & (s > .25) & ((h < .08) | (h > .95))
+        h = np.where(iris, (h + .045) % 1.0, h); s = np.where(iris, s * .85, s)
+    out = np.asarray(Image.fromarray((np.stack([h, s, v], -1) * 255).astype(np.uint8), 'HSV').convert('RGB')).astype(np.float32) / 255
+    return Image.fromarray((np.concatenate([out, a[..., 3:]], -1) * 255).astype(np.uint8), 'RGBA')
+
 def eyes():
     for f in glob.glob(SYS + '/eyes/materials/*_eye.png'):
-        nm = os.path.basename(f).replace('_eye.png', ''); im = Image.open(f).convert('RGBA'); im.save(OUT + f'/eyes/{nm}.png'); proxy.write_import(OUT + f'/eyes/{nm}.png')
+        nm = os.path.basename(f).replace('_eye.png', ''); im = eye_fix(Image.open(f).convert('RGBA'), nm); im.save(OUT + f'/eyes/{nm}.png'); proxy.write_import(OUT + f'/eyes/{nm}.png')
 
 def brows():
     for d in sorted(glob.glob(SYS + '/eyebrows/eyebrow*')):
@@ -76,6 +91,7 @@ def brows():
         nm = os.path.basename(d); proxy.conv_tex(d + f'/{nm}.png', OUT + f'/lashes/{nm}', 512)
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['eyes']: eyes(); sys.exit()
     skin_detail(SYS + '/skins/young_caucasian_female/young_lightskinned_female_diffuse.png', 'f')
     for g, src in [('m', 'young_caucasian_male'), ('f_old', 'old_caucasian_female'), ('m_old', 'old_caucasian_male')]:
         fs = glob.glob(SYS + f'/skins/{src}/*diffuse*.png') or glob.glob(SYS + f'/skins/{src}/*.png')
