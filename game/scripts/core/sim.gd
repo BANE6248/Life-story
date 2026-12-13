@@ -152,6 +152,11 @@ func cancel_cur(s, _reason = null) -> void:
 	var def = ACT.get(it.id)
 	if def and def.has("cancel"): def.cancel.call(s, it)
 	finish_cleanup(s, it); s.cur = null; s.path = null; s.anim = "idle"
+## an object was sold, moved or removed: stop anyone using it or queued to use it
+func release_obj(oid) -> void:
+	for s in G.S.sims:
+		if s.get("cur") and s.cur.get("objId") != null and int(s.cur.objId) == int(oid): cancel_cur(s)
+		if s.get("queue"): s.queue = s.queue.filter(func(q): return q.get("objId") == null or int(q.objId) != int(oid))
 func cancel_all(s) -> void: cancel_cur(s); s.queue = []
 func finish_cleanup(s, it) -> void:
 	if it.get("objId") != null:

@@ -62,6 +62,8 @@ func _auto_shot(a: Dictionary) -> void:
 	elif ui == "objpie":
 		var s = G.sim_by_id(G.S.selId); var lot = G.curLot()
 		for o in lot.objects: if o.type == a.get("obj", "fridge"): hud.obj_menu(get_viewport().get_visible_rect().size / 2, s, o); break
+	# bb="room:14,11,18,14;door:14,13.5;place:bed_single@16,12,0;move:tv@6,10,2;sell:chair_arm;wall:..;floor:x0,y0,x1,y1;hammer:type"
+	if a.has("look"): var lk = a.look.split_floats(","); rig.focus(Vector3(lk[0], 0, lk[1]), lk[2] if lk.size() > 2 else -1.0); rig._smooth_t = rig.target
 	# press="New Game|Done|OK|Starter": tap visible buttons whose text contains each label, in order (end-to-end flows)
 	if a.has("press"):
 		for lbl in a.press.split("|"):
@@ -73,6 +75,7 @@ func _auto_shot(a: Dictionary) -> void:
 			print("PRESS ", lbl, " -> ", (b.text.replace("\n", " ") if b else "NOT FOUND"))
 			if b: b.pressed.emit()
 			await get_tree().create_timer(float(a.get("step", "2.5"))).timeout
+	if a.has("bb"): await _bb_script(a.bb)
 	if a.has("sel"): G.S.selId = G.hh_by_id(G.S.activeHH).members[int(a.sel)]
 	if a.has("focus"):
 		var s = G.sim_by_id(G.S.selId); rig.focus(Vector3(s.x, 0, s.y), float(a.focus)); rig._smooth_t = rig.target
@@ -205,3 +208,43 @@ func _on_tap(sp: Vector2) -> void:
 func _on_event(name: String, args: Array) -> void:
 	if name == "ui": hud.on_ui_request(args)
 	elif name == "mini": hud.start_minigame(args)
+
+## test hook: run buy/build operations through the same code paths the touch UI uses
+func _bb_script(src: String) -> void:
+	var bb: BuyBuild = hud.buybuild; var lot = G.curLot(); var h = G.hh_by_id(G.S.activeHH)
+	var first_of = func(t: String): for o in lot.objects: if o.type == t: return o
+	for op in src.split(";"):
+		var kv := op.split(":"); var cmd := kv[0]; var arg := kv[1] if kv.size() > 1 else ""
+		var f0: float = h.funds; var res := ""
+		match cmd:
+			"place", "move":
+				var p := arg.split("@"); var n = p[1].split_floats(",")
+				if cmd == "place": bb.start_place(p[0])
+				else:
+					var o = first_of.call(p[0])
+					if o == null: res = "no " + p[0]
+					else: bb.start_place(p[0], o)
+				if bb.placing:
+					bb.placing.o.x = int(n[0]); bb.placing.o.y = int(n[1]); if n.size() > 2: bb.placing.o.rot = int(n[2])
+					bb._update_ghost(); res = "err=%s" % bb.placing.err; bb.commit_place(); if bb.placing: bb.cancel_place()
+			"sell":
+				var o = first_of.call(arg)
+				if o: bb.start_place(arg, o); bb._sell(); res = "sold"
+			"room", "wall", "delwall", "floor", "delfloor":
+				var n = arg.split_floats(","); bb.tool = cmd
+				if cmd in ["room", "floor", "delfloor"]: bb._build_drag(Vector3(n[0] + .5, 0, n[1] + .5), Vector3(n[2] + .5, 0, n[3] + .5), true)
+				else: bb._build_drag(Vector3(n[0], 0, n[1]), Vector3(n[2], 0, n[3]), true)
+			"door", "window", "wallpaper":
+				var n = arg.split_floats(","); bb.tool = cmd; bb.edge_tool(Vector3(n[0], 0, n[1]))
+			"hammer":
+				var o = first_of.call(arg)
+				if o: bb.tool = "hammer"; bb.tap(Vector2.ZERO, {"kind": "obj", "o": o}); res = "removed"
+			"reach":
+				var e = Lots.entry_point(lot); var bad := []
+				for o in lot.objects:
+					for si in Lots.obj_slots(o).size():
+						var info: Dictionary = Lots.slot_info(lot, o, si)
+						if info.tiles.is_empty() or Lots.find_path(lot, e[0] + .5, e[1] + .5, info.tiles) == null: bad.append("%s@%d,%d" % [o.type, o.x, o.y])
+				res = "unreachable=%s" % [bad]
+		print("BB %s -> %s funds %d -> %d objs=%d" % [op, res, f0, h.funds, lot.objects.size()])
+		await get_tree().process_frame

@@ -147,7 +147,7 @@ func cancel_place() -> void:
 
 func _sell() -> void:
 	var o = placing.existing; var d: Dictionary = D.OBJ[o.type]
-	Lots.remove_obj(_lot(), o); Game.I.world.remove_obj(o); _hh().funds += roundi(d.get("price", 0) * .8)
+	Sim.release_obj(o.id); Lots.remove_obj(_lot(), o); Game.I.world.remove_obj(o); _hh().funds += roundi(d.get("price", 0) * .8)
 	G.notify("Sold for %s" % G.fmt(d.get("price", 0) * .8), "💰"); Sfx.play("buy")
 	placing = null; Game.I.world.clear_ghost(); place_bar.queue_free(); place_bar = null
 
@@ -156,7 +156,7 @@ func commit_place() -> void:
 	if placing.err != null: Sfx.play("err"); G.notify(str(placing.err), "🚫"); return
 	var lot := _lot(); var d: Dictionary = D.OBJ[placing.o.type]; var h = _hh()
 	if placing.get("existing"):
-		var ex = placing.existing; ex.x = placing.o.x; ex.y = placing.o.y; ex.rot = placing.o.rot; ex.v = placing.o.get("v", 0)
+		var ex = placing.existing; Sim.release_obj(ex.id); ex.x = placing.o.x; ex.y = placing.o.y; ex.rot = placing.o.rot; ex.v = placing.o.get("v", 0)
 		Lots.rebuild_occ(lot); Game.I.world.add_obj(ex); placing = null; Game.I.world.clear_ghost(); place_bar.queue_free(); place_bar = null; Sfx.play("buy"); return
 	if h.funds < d.get("price", 0): Sfx.play("err"); G.notify("Not enough Simoleons!", "💸"); return
 	h.funds -= d.get("price", 0)
@@ -183,10 +183,14 @@ func tap(sp: Vector2, hit: Dictionary) -> void:
 	var lot := _lot(); var h = _hh()
 	if tool == "hammer":
 		if hit.get("kind") == "obj":
-			var o = hit.o; Lots.remove_obj(lot, o); Game.I.world.remove_obj(o); h.funds += roundi(D.OBJ.get(o.type, {}).get("price", 0) * .8); Sfx.play("buy")
+			var o = hit.o; Sim.release_obj(o.id); Lots.remove_obj(lot, o); Game.I.world.remove_obj(o); h.funds += roundi(D.OBJ.get(o.type, {}).get("price", 0) * .8); Sfx.play("buy")
 		return
 	if gp == null or not (tool in ["door", "window", "wallpaper"]): return
-	var lp: Vector3 = Game.I.world.lot_root.to_local(gp)
+	edge_tool(Game.I.world.lot_root.to_local(gp))
+
+## door / window / wallpaper on the wall edge nearest lp (lot-local)
+func edge_tool(lp: Vector3) -> void:
+	var lot := _lot(); var h = _hh()
 	var e := _edge_at(lp)
 	var v: int = lot.hW[e.y * lot.w + e.x] if e.h else lot.vW[e.y * (lot.w + 1) + e.x]
 	if not Lots.w_style(v): G.notify("Tap on a wall.", "🧱"); return
