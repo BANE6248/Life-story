@@ -5,7 +5,7 @@ import retarget as R
 
 # name: (cmu clip, start s, end s, mode)  mode: 'loop' auto-loop search, 'cycle' locomotion cycle, 'once', 'hold:<t>' static frame, 'rev' reversed
 SPECS = {
-    'idle': ('40_10', 1.0, 12.0, 'loop'), 'idle2': ('40_11', 1.0, 12.0, 'loop'), 'bored': ('86_09', 2, 10, 'loop'), 'look': ('86_11', 2, 10, 'loop'),
+    'idle': ('137_28', 0.5, None, 'loop'), 'idle2': ('137_23', 0.5, None, 'loop'), 'bored': ('86_09', 2, 10, 'loop'), 'look': ('86_11', 2, 10, 'loop'),
     'walk': ('35_01', 0.5, None, 'cycle'), 'walk2': ('81_03', 0.5, None, 'cycle'), 'run': ('09_01', 0.2, None, 'cycle'), 'jog': ('16_35', 0.5, None, 'cycle'),
     'talk': ('18_08', 1.0, 14.0, 'loop'), 'talk2': ('19_08', 1.0, 14.0, 'loop'), 'angry': ('18_10', 1.0, 10.0, 'loop'),
     'laugh': ('79_70', 0.5, None, 'loop'), 'happy': ('79_69', 0.5, None, 'loop'), 'sad': ('79_71', 0.5, None, 'loop'), 'cry': ('79_72', 0.5, None, 'loop'),
@@ -28,6 +28,18 @@ SPECS = {
     'stand_up': ('111_09', 0.0, None, 'once'), 'sit_down': ('111_09', 0.0, None, 'rev'), 'get_up_floor': ('111_06', 0.0, None, 'once'), 'lay_down': ('111_12', 0.0, None, 'once'),
     'sit': ('111_09', 0.0, None, 'hold:0.2'), 'sit_idle': ('86_15', 0.5, None, 'loop'), 'think': ('13_04', 1.0, None, 'loop'), 'lie': ('111_12', 0.0, None, 'hold:-0.3'),
 }
+
+# Standing clips that must keep facing forward (CAS, portraits, idling in the world):
+# their body turn is re-centred on 0 and damped to a gentle sway.
+FACE_FWD = {'idle': .2, 'idle2': .2, 'bored': .3, 'look': .4, 'talk': .5, 'talk2': .5, 'angry': .5}
+
+def face_forward(c, keep):
+    q = Rot.from_quat(c['rot']['pelvis']); f = q.apply([0, 0, 1]); yaw = np.unwrap(np.arctan2(f[:, 0], f[:, 2]))
+    tgt = (yaw - np.angle(np.exp(1j * yaw).mean())) * keep
+    corr = Rot.from_rotvec(np.outer(tgt - yaw, [0, 1, 0]))
+    c['rot']['pelvis'] = (corr * q).as_quat()
+    d = c['pos'] - c['rest_pel']; d[:, 1] = 0; c['pos'] = c['pos'] - d + corr.apply(d)
+    return c
 
 def pose_feat(c):
     keys = sorted(c['rot']); Q = np.stack([c['rot'][k] for k in keys], 1)  # n,B,4
@@ -72,6 +84,9 @@ def build(name, spec):
         c['rot'] = {k: v[::-1].copy() for k, v in c['rot'].items()}; c['pos'] = c['pos'][::-1].copy()
     if mode != 'cycle' and mode not in ('loop',) and not mode.startswith('hold'):
         c['pos'][:, 0] -= c['pos'][0, 0] - c['rest_pel'][0]; c['pos'][:, 2] -= c['pos'][0, 2] - c['rest_pel'][2]
+    if name in FACE_FWD: c = face_forward(c, FACE_FWD[name])
+    if mode in ('loop', 'cycle') or mode.startswith('hold'):  # keep the body centred on the sim's spot
+        for k in (0, 2): c['pos'][:, k] -= c['pos'][:, k].mean() - c['rest_pel'][k]
     R.save_tres(c)
     print(f'{name:14s} {code:7s} {c["length"]:.2f}s loop={c["loop"]}')
 
