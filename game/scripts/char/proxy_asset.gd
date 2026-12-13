@@ -6,6 +6,7 @@ extends RefCounted
 static var _cache := {}
 
 var id: String
+var ok := false          # false if the .prx file is missing (e.g. not packed into the APK)
 var nsplit := 0
 var ntris := 0
 var nprox := 0
@@ -28,6 +29,7 @@ func _load(path: String) -> void:
 	id = path.get_file().get_basename()
 	var f := FileAccess.open(path, FileAccess.READ)
 	if f == null: push_error("missing proxy " + path); return
+	ok = true
 	f.get_buffer(4); f.get_32()
 	nsplit = f.get_32(); ntris = f.get_32(); nprox = f.get_32()
 	refs = f.get_buffer(nprox * 12).to_int32_array()

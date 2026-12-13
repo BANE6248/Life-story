@@ -194,6 +194,7 @@ func _build_walls() -> void:
 		for x in W + 1:
 			var v: int = lot.vW[y * (W + 1) + x]
 			if Lots.w_style(v): _wall_seg(Vector3(x, 0, y), Vector3(x, 0, y + 1), v, Vector2(1, 0), Vector2i(x - 1, y), Vector2i(x, y))
+	_merge_walls()
 
 func _box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material, shadow := true) -> MeshInstance3D:
 	var mi := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = size; mi.mesh = bm; mi.position = pos; mi.material_override = mat
@@ -201,36 +202,82 @@ func _box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material, shadow := 
 	parent.add_child(mi); return mi
 
 func _wall_seg(a: Vector3, b: Vector3, v: int, normal: Vector2, tile_a: Vector2i, tile_b: Vector2i) -> void:
+	# Records the boxes of one wall segment (full height + low cutaway version); _merge_walls() turns them into
+	# one mesh per wall line and material, so a house is a handful of draw calls instead of hundreds.
 	var style := Lots.w_style(v); var open := Lots.w_open(v); var mat := wall_mat(style)
-	var full := Node3D.new(); var short := Node3D.new()
 	var mid := (a + b) / 2.0; var horiz := normal.y != 0
-	full.position = mid; short.position = mid
-	if not horiz: full.rotation_degrees.y = 90; short.rotation_degrees.y = 90
+	var base := Transform3D(Basis(Vector3.UP, 0.0 if horiz else PI / 2), mid)
+	var full := []; var short := []
+	var add := func(list: Array, size: Vector3, pos: Vector3, m: Material, shadow := true): list.append([base * Transform3D(Basis(), pos), size, m, shadow])
 	var L := 1.0 + WALL_T
 	var trim := _trim_mat()
 	if open == 1:  # door
-		_box(full, Vector3(L, WALL_H - 2.1, WALL_T), Vector3(0, 2.1 + (WALL_H - 2.1) / 2, 0), mat)
-		_box(full, Vector3(.12, 2.1, WALL_T), Vector3(-.5 + .06, 1.05, 0), mat); _box(full, Vector3(.12, 2.1, WALL_T), Vector3(.5 - .06, 1.05, 0), mat)
-		for s in [-1, 1]: _box(full, Vector3(.05, 2.12, WALL_T + .04), Vector3(s * .42, 1.06, 0), trim)
-		_box(full, Vector3(.9, .06, WALL_T + .04), Vector3(0, 2.1, 0), trim)
-		var leaf := _box(full, Vector3(.8, 2.04, .045), Vector3(-.4, 1.03, 0), _door_mat()); leaf.position.x = 0
-		var knob := _box(leaf, Vector3(.05, .05, .09), Vector3(.32, -.05, 0), _metal_mat())
-		leaf.set_meta("door", true)
-		_box(short, Vector3(.12, .35, WALL_T), Vector3(-.44, .175, 0), mat); _box(short, Vector3(.12, .35, WALL_T), Vector3(.44, .175, 0), mat)
+		add.call(full, Vector3(L, WALL_H - 2.1, WALL_T), Vector3(0, 2.1 + (WALL_H - 2.1) / 2, 0), mat)
+		add.call(full, Vector3(.12, 2.1, WALL_T), Vector3(-.5 + .06, 1.05, 0), mat); add.call(full, Vector3(.12, 2.1, WALL_T), Vector3(.5 - .06, 1.05, 0), mat)
+		for sd in [-1, 1]: add.call(full, Vector3(.05, 2.12, WALL_T + .04), Vector3(sd * .42, 1.06, 0), trim)
+		add.call(full, Vector3(.9, .06, WALL_T + .04), Vector3(0, 2.1, 0), trim)
+		add.call(full, Vector3(.8, 2.04, .045), Vector3(0, 1.03, 0), _door_mat())
+		add.call(full, Vector3(.05, .05, .09), Vector3(.32, .98, 0), _metal_mat())
+		add.call(short, Vector3(.12, .35, WALL_T), Vector3(-.44, .175, 0), mat); add.call(short, Vector3(.12, .35, WALL_T), Vector3(.44, .175, 0), mat)
 	elif open == 2:  # window
-		_box(full, Vector3(L, .9, WALL_T), Vector3(0, .45, 0), mat)
-		_box(full, Vector3(L, WALL_H - 2.1, WALL_T), Vector3(0, 2.1 + (WALL_H - 2.1) / 2, 0), mat)
-		_box(full, Vector3(.14, 1.2, WALL_T), Vector3(-.5 + .07, 1.5, 0), mat); _box(full, Vector3(.14, 1.2, WALL_T), Vector3(.5 - .07, 1.5, 0), mat)
-		_box(full, Vector3(.76, .05, WALL_T + .08), Vector3(0, .9, 0), trim); _box(full, Vector3(.76, .05, WALL_T + .02), Vector3(0, 2.1, 0), trim)
-		_box(full, Vector3(.04, 1.2, WALL_T + .02), Vector3(0, 1.5, 0), trim)
-		var glass := _box(full, Vector3(.72, 1.16, .012), Vector3(0, 1.5, 0), _glass_mat(), false)
-		_box(short, Vector3(L, .35, WALL_T), Vector3(0, .175, 0), mat)
+		add.call(full, Vector3(L, .9, WALL_T), Vector3(0, .45, 0), mat)
+		add.call(full, Vector3(L, WALL_H - 2.1, WALL_T), Vector3(0, 2.1 + (WALL_H - 2.1) / 2, 0), mat)
+		add.call(full, Vector3(.14, 1.2, WALL_T), Vector3(-.5 + .07, 1.5, 0), mat); add.call(full, Vector3(.14, 1.2, WALL_T), Vector3(.5 - .07, 1.5, 0), mat)
+		add.call(full, Vector3(.76, .05, WALL_T + .08), Vector3(0, .9, 0), trim); add.call(full, Vector3(.76, .05, WALL_T + .02), Vector3(0, 2.1, 0), trim)
+		add.call(full, Vector3(.04, 1.2, WALL_T + .02), Vector3(0, 1.5, 0), trim)
+		add.call(full, Vector3(.72, 1.16, .012), Vector3(0, 1.5, 0), _glass_mat(), false)
+		add.call(short, Vector3(L, .35, WALL_T), Vector3(0, .175, 0), mat)
 	else:
-		_box(full, Vector3(L, WALL_H, WALL_T), Vector3(0, WALL_H / 2, 0), mat)
-		_box(full, Vector3(L, .1, WALL_T + .03), Vector3(0, .05, 0), trim, false)
-		_box(short, Vector3(L, .35, WALL_T), Vector3(0, .175, 0), mat)
-	struct_root.add_child(full); struct_root.add_child(short); short.visible = false
-	wall_segs.append({"full": full, "short": short, "mid": Vector2(mid.x, mid.z), "normal": normal, "ta": tile_a, "tb": tile_b})
+		add.call(full, Vector3(L, WALL_H, WALL_T), Vector3(0, WALL_H / 2, 0), mat)
+		add.call(full, Vector3(L, .1, WALL_T + .03), Vector3(0, .05, 0), trim, false)
+		add.call(short, Vector3(L, .35, WALL_T), Vector3(0, .175, 0), mat)
+	var line := ("h%d" % int(round(a.z))) if horiz else ("v%d" % int(round(a.x)))
+	wall_segs.append({"full": full, "short": short, "mid": Vector2(mid.x, mid.z), "normal": normal, "ta": tile_a, "tb": tile_b, "line": line})
+
+var wall_lines := []          # [{mid, normal, states: {up|down|pos|neg: [MeshInstance3D]}}]
+var _box_meshes := {}
+
+func _merge_walls() -> void:
+	# Per wall line, build four versions: all up, all cut down, and cut as seen from either side.
+	wall_lines.clear()
+	var by := {}
+	for w in wall_segs:
+		if not by.has(w.line): by[w.line] = []
+		by[w.line].append(w)
+	for k in by:
+		var segs: Array = by[k]
+		var ln := {"mid": segs[0].mid, "normal": segs[0].normal, "states": {}}
+		for st in ["up", "down", "pos", "neg"]:
+			var parts := []
+			for w in segs:
+				var cut: bool = st == "down"
+				if st == "pos": cut = Lots.is_indoor(lot, w.ta.x, w.ta.y)
+				elif st == "neg": cut = Lots.is_indoor(lot, w.tb.x, w.tb.y)
+				parts.append_array(w.short if cut else w.full)
+			ln.states[st] = _merged_nodes(parts)
+		wall_lines.append(ln)
+
+func _merged_nodes(parts: Array) -> Array:
+	# one MeshInstance per shadow setting, one surface per material
+	var groups := {}
+	for p in parts:
+		var key: bool = p[3]
+		if not groups.has(key): groups[key] = {}
+		if not groups[key].has(p[2]): groups[key][p[2]] = SurfaceTool.new()
+		var stl: SurfaceTool = groups[key][p[2]]
+		var sk := str(p[1])
+		if not _box_meshes.has(sk): var bm := BoxMesh.new(); bm.size = p[1]; _box_meshes[sk] = bm
+		stl.append_from(_box_meshes[sk], 0, p[0])
+	var out := []
+	for shadow in groups:
+		var am := ArrayMesh.new()
+		for m in groups[shadow]:
+			var stl: SurfaceTool = groups[shadow][m]
+			am = stl.commit(am); am.surface_set_material(am.get_surface_count() - 1, m)
+		var mi := MeshInstance3D.new(); mi.mesh = am; mi.visible = false
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		struct_root.add_child(mi); out.append(mi)
+	return out
 
 func _trim_mat() -> Material:
 	if not _mat_cache.has("trim"): var m := StandardMaterial3D.new(); m.albedo_color = Color(.95, .94, .92); m.roughness = .4; _mat_cache.trim = m
@@ -250,16 +297,15 @@ func _glass_mat() -> Material:
 func update_cutaway() -> void:
 	if cam == null: return
 	var cp := lot_root.to_local(cam.global_position); var c2 := Vector2(cp.x, cp.z)
-	for w in wall_segs:
-		var cut := false
-		if cut_mode == 2: cut = true
+	for ln in wall_lines:
+		var st := "up"
+		if cut_mode == 2: st = "down"
 		elif cut_mode == 1:
-			var to_cam: Vector2 = c2 - w.mid; var side: float = to_cam.dot(w.normal)
-			# the tile on the far side from the camera
-			var far: Vector2i = w.ta if side > 0 else w.tb
-			var near: Vector2i = w.tb if side > 0 else w.ta
-			cut = Lots.is_indoor(lot, far.x, far.y) and absf(side) > .2
-		w.full.visible = not cut; w.short.visible = cut
+			# segments on one line share the camera side; cut the walls whose far side is indoors
+			var side: float = (c2 - ln.mid).dot(ln.normal)
+			if absf(side) > .2: st = "pos" if side > 0 else "neg"
+		for k in ln.states:
+			for mi in ln.states[k]: mi.visible = k == st
 
 func rebuild_structure() -> void:
 	for c in struct_root.get_children(): c.queue_free()

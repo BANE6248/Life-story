@@ -75,6 +75,7 @@ func _auto_shot(a: Dictionary) -> void:
 	await get_tree().create_timer(float(a.get("wait2", "1.5"))).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(a.out); print("SAVED ", a.out)
+	if a.has("stats"): print("DBG drawcalls=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " objects=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), " prims=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " nodes=", get_tree().get_node_count())
 	get_tree().quit()
 
 func _find_button(n: Node, lbl: String) -> Button:

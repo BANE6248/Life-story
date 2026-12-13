@@ -40,6 +40,7 @@ func _load(g: String) -> void:
 		joint_deltas[n] = arr
 	rigid = PackedStringArray(info.get("rigid", []))
 	var f := FileAccess.open("res://assets/chars/body_%s.fit" % g, FileAccess.READ)
+	if f == null: push_error("missing body data body_%s.fit" % g); return
 	f.get_buffer(4)
 	nverts = f.get_32(); var nm := f.get_32()
 	base = _vec3(f.get_buffer(nverts * 12).to_float32_array())

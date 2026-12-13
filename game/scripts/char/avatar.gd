@@ -148,6 +148,7 @@ func dress(p_outfit: Dictionary) -> void:
 	var items := CharAssets.resolve_outfit(look, outfit, age)
 	for it in items:
 		var a := ProxyAsset.load_asset(it.path)
+		if not a.ok: continue  # skip missing clothing instead of building an empty mesh
 		var mat := CharAssets.proxy_material(it)
 		var mesh := a.build_mesh(shaped, mat, true, it.get("inflate", 0.0))
 		var mi := MeshInstance3D.new(); mi.name = it.slot; mi.mesh = mesh
