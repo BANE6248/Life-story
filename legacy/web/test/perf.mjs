@@ -1,0 +1,16 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 915, height: 412 }, deviceScaleFactor: 2 });
+const errs = []; p.on('pageerror', e => errs.push('PAGEERR: ' + e.message + ' ' + (e.stack || '').split('\n').slice(1, 4).join(' | '))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(2500);
+await p.click('#btnNew'); await p.waitForTimeout(1000);
+await p.evaluate(() => { const s = CAS.sims[0]; s.outfits.everyday = { full: { id: 'ballgown', c1: '#c8203c', pat: 'satin' }, shoes: { id: 'stilettos', c1: '#16161a' }, neck: { id: 'pearls' }, hat: { id: 'tiara', c1: '#d4af37' } }; s.look.hair.style = 'updo'; const p2 = makeDraft('m','ya'); p2.last = s.last; p2.relTo='spouse'; CAS.sims.push(p2); UI.casDone(); });
+await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('.modal button.pri').click()); await p.waitForTimeout(300);
+await p.evaluate(() => document.querySelectorAll('.modal .card')[0].click()); await p.waitForTimeout(6000);
+const info = await p.evaluate(() => { W3.render(); const i = W3.renderer.info; let meshes = 0; for (const e of W3.simMeshes.values()) e.root.traverse(o => { if (o.isMesh) meshes++; }); return { calls: i.render.calls, tris: i.render.triangles, simMeshes: meshes }; });
+console.log('RENDER', JSON.stringify(info));
+await p.evaluate(() => { const ss = hhMembers({hh:G.activeHH}); W3.cam.tx = 7; W3.cam.tz = 9; W3.cam.dist = 6; W3.cam.pitch = .5; G.speed = 0; ss[0].x = 6.5; ss[0].y = 9.5; ss[1].x = 7.6; ss[1].y = 9.3; ss.forEach(s => { s.face = 0.7; cancelAll(s); s.anim='idle'; }); W3.setQuality(2); G.settings.quality = 2; });
+await p.waitForTimeout(3000); await p.screenshot({ path: 'test/w1_merged.png' });
+for (let i = 0; i < 3; i++) await p.evaluate(() => simulate(30));
+console.log('ERRORS', errs.slice(0, 10).join('\n'));
+await b.close();

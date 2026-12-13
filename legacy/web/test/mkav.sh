@@ -1,0 +1,1 @@
+cd /home/claude/g3 && { echo "window.W3=window.W3||{norm:n=>{const t=new THREE.TextureLoader().load('tex/'+n+'_nor.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}};"; cat src/avatar.js src/avatar_skin.js; } > public/avskin.js

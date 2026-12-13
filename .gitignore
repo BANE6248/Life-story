@@ -1,0 +1,10 @@
+game/.godot/
+build/
+*.jks
+*.keystore
+game/tests/*.png
+tools/pipeline/dbg_*
+__pycache__/
+*.log
+legacy/web/public/game.js
+legacy/web/node_modules/

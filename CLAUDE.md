@@ -1,0 +1,30 @@
+# Life Story — project guide for Claude
+
+Life Story is a Sims-4-style 3D life simulation for Android (owner: David Wilson; target device Samsung Galaxy S22 Ultra; the owner has **no PC** — everything is built and tested in the cloud workspace and delivered as a signed APK).
+
+## Layout
+- `game/` — **the Godot 4.7 project (current version)**. Renderer: Forward+ (Vulkan) on Android.
+  - `scripts/char/` — character system: `BodyData` (MakeHuman body + morph data), `Avatar` (builds a dressed, morphed, animated sim), `ProxyAsset` (runtime fitting of clothes/hair to any body shape), `CharAssets` (catalog + materials).
+  - `shaders/` — `skin.gdshader` (tone, makeup layers, pore detail, SSS, hide-under-clothes mask), `hair.gdshader`, `cloth.gdshader` (HSV recolor swatches).
+  - `assets/chars/` — `body_<adult|child|baby>.glb` (skeleton + body with ~76 morph targets: gender/age/body/face sliders/expressions), `.fit` + `.json` runtime data, skin/eye/brow/lash textures, makeup mask.
+  - `assets/anims/` — ~80 retargeted mocap clips (`.tres` Animations, bone tracks `Skeleton3D:<bone>`; pelvis positions are for a reference pelvis height of 0.825 m — `Skeleton3D.motion_scale` adapts them per sim).
+  - `assets/wear/` — clothes/hair/shoes/accessories converted from MakeHuman community packs (+ `catalog.json`). Not committed yet (too large); regenerate with the pipeline.
+  - `assets/props/`, `assets/tex/`, `assets/hdr/` — Poly Haven CC0 furniture models, PBR textures, HDR skies.
+  - `tests/` — screenshot harness (`viewer.gd`, `shot.sh`, `sheet.sh`, `avatar_test.gd`).
+- `tools/pipeline/` — Python asset pipeline (numpy/scipy/pillow): `mh.py` (MakeHuman targets/macros/rig), `build_body.py`, `build_face.py`, `proxy.py`/`build_proxies.py`/`convert_packs.sh`, `retarget.py`/`build_anims.py` (CMU BVH → rig), `glb.py` (glTF writer). `fetch_sources.sh` downloads the sources (paths assume `/home/claude/ext`, outputs go to `/home/claude/ls` — adjust `OUT` constants if the project lives elsewhere).
+- `tools/setup.sh` — installs Godot 4.7 + Android templates, Android build-tools, lavapipe/Xvfb, Python deps, a signing key. `tools/export_apk.sh` — imports and exports `build/LifeStory.apk`.
+- `legacy/web/` — the previous Three.js version (complete gameplay: needs, jobs, relationships, pets, clubs, aging, build/buy, CAS, saves). **Its `src/*.js` is the spec for the gameplay port.** `legacy/android-wrapper/` is its WebView APK wrapper.
+
+## Status / roadmap
+1. Done: Godot toolchain + APK export; realistic MakeHuman-based characters (morphs, runtime clothing fit, makeup, skin tones, expressions); mocap animation library; 455 converted wearables.
+2. Next: port gameplay from `legacy/web/src` (data, lot/build grid + A* pathing, needs/sim engine, interactions, life/careers/relationships/pets/clubs, save/load) to GDScript; world rendering (lots, walls/floors, props, day/night HDRI sky); touch UI (HUD, pie menus, CAS, buy/build, phone, map).
+3. **Mini-games for activities** (owner request): cooking, fishing, gardening, workout/dance rhythm, piano/guitar note lanes, painting, repairs, homework quiz, video games, dates, job shifts. Score feeds skill/money/mood.
+4. Curate wearables (APK size), graphics settings (Forward+ / Mobile renderer fallback), performance pass, deliver APK.
+
+## Testing (no GPU)
+Software Vulkan (lavapipe) renders real Forward+ frames: `cd game && tests/shot.sh out.png scene=res://tests/avatar_test.gd looks='[...]' outfits='[...]' cam=x,y,z look=x,y,z`. Check screenshots by viewing them. First run after asset changes: `godot --headless --path game --import`.
+
+## Conventions
+- Characters face +Z; +X is the character's left (MakeHuman/CMU convention). Bones have identity rest rotations.
+- Never commit keystores or passwords; `export_apk.sh` writes credentials to `game/.godot/export_credentials.cfg` (git-ignored).
+- Owner preference: deliver finished builds as an APK file; long text as plain `.txt` for easy copying on a phone.

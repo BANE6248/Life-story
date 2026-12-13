@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><body style="margin:0;background:#888"><canvas id=c width=1400 height=800></canvas>
+<script src="three.bundle.js"></script><script src="avskin.js"></script>
+<script>
+window.onerror=(m,s,l)=>{document.title='ERR '+m+' @'+l};
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true}); r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene(); sc.background=new THREE.Color('#c8d8e8');
+const pm=new THREE.PMREMGenerator(r); sc.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture; sc.environmentIntensity=.6;
+const sun=new THREE.DirectionalLight('#fff4e0',2.2); sun.position.set(3,6,5); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-3;sun.shadow.camera.right=3;sun.shadow.camera.top=3;sun.shadow.camera.bottom=-1; sun.shadow.bias=-.0005; sun.shadow.normalBias=.02; sc.add(sun); sc.add(new THREE.HemisphereLight('#dfefff','#806040',.8));
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshStandardMaterial({color:'#b89878'})); fl.rotation.x=-Math.PI/2; fl.receiveShadow=true; sc.add(fl);
+const cam=new THREE.PerspectiveCamera(30,1400/800,.1,100);
+const Q=new URLSearchParams(location.hash.slice(1));
+const items=JSON.parse(decodeURIComponent(Q.get('items')||'[]'));
+const view=Q.get('view')||'front', anim=Q.get('anim')||'idle';
+const base={gender:'f',skin:'#e8b896',eye:'#3a6aa8',hair:{style:'long_waves',c1:'#4a2c18'},fat:40,muscle:30,lip:'#c05a6a',lipAmt:.7,lashes:1.2,shadow:'#a87aa0',shadowAmt:.4,blush:'#f08a9a',blushAmt:.4};
+const av=[]; items.forEach((it,i)=>{const look=Object.assign({},base,it.look||{}); look.hair=Object.assign({},base.hair,(it.look||{}).hair||{}); const a=AV.build(look,it.age||'adult',it.outfit||{}); a.position.set((i-(items.length-1)/2)*(+Q.get('sp')||.7),0,0); a.rotation.y=+(it.ry||0); sc.add(a); av.push(a);});
+const cx=+(Q.get('cx')||0), cy=+(Q.get('cy')||1), cz=+(Q.get('cz')||4), ty=+(Q.get('ty')||cy), fov=+(Q.get('fov')||30);
+cam.position.set(cx,cy,cz); cam.lookAt(+(Q.get('tx')||cx),ty,0); cam.fov=fov; cam.updateProjectionMatrix();
+for(let f=0;f<40;f++) av.forEach(a=>AV.animate(a,anim,.05,{seatH:.45,mood:Q.get('mood')||'fine'}));
+setTimeout(()=>{r.render(sc,cam); document.title='OK';},+(Q.get('wait')||2500));
+</script></body></html>

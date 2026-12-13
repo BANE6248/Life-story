@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><body style="margin:0"><canvas id=c width=1800 height=1100></canvas>
+<script src="three.bundle.js"></script><script>
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true}); r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene(); sc.background=new THREE.Color('#e0e0e0'); const pm=new THREE.PMREMGenerator(r); sc.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
+sc.add(new THREE.DirectionalLight('#fff',2).translateZ(5).translateY(5));
+const cam=new THREE.OrthographicCamera(-9,9,5.5,-5.5,.1,100); cam.position.set(0,3,30); cam.lookAt(0,3,0);
+const off=+location.hash.slice(1)||0;
+fetch('models/manifest.json').then(r=>r.json()).then(async man=>{
+  const names=Object.keys(man).sort().slice(off,off+45); const L=new THREE.GLTFLoader(); let i=0;
+  for(const n of names){ const g=await L.loadAsync('models/'+n+'.glb'); const o=g.scene; const b=new THREE.Box3().setFromObject(o); const s=b.getSize(new THREE.Vector3()); const k=1.4/Math.max(s.x,s.y,s.z);
+    o.scale.setScalar(k); const col=i%9,row=Math.floor(i/9); o.position.set(-8+col*2-(b.min.x+b.max.x)/2*k, 9.2-row*2.2-b.min.y*k,0); o.rotation.y=0; sc.add(o);
+    const cv=document.createElement('canvas'); cv.width=256;cv.height=32; const x=cv.getContext('2d'); x.font='18px sans-serif'; x.fillStyle='#000'; x.fillText(i+off+' '+n,2,22);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv)})); sp.scale.set(2,.25,1); sp.position.set(-8+col*2,9.1-row*2.2-.15,1); sc.add(sp); i++; }
+  r.render(sc,cam); document.title='OK';
+});
+</script></body></html>
