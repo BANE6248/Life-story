@@ -66,6 +66,10 @@ func _auto_shot(a: Dictionary) -> void:
 	if a.has("press"):
 		for lbl in a.press.split("|"):
 			var b := _find_button(hud, lbl)
+			var pw := float(a.get("pwait", "0"))  # keep looking up to pwait seconds (buttons that appear later)
+			while b == null and pw > 0:
+				await get_tree().create_timer(.5).timeout; pw -= .5; b = _find_button(hud, lbl)
+			if lbl == a.press.split("|")[-1] and a.has("dbgsim"): var ds = G.sim_by_id(G.S.selId); print("DBG cur=", ds.get("cur", {}).get("n") if ds.get("cur") else null, " mini=", ds.get("miniGame"), " anim=", ds.get("anim"))
 			print("PRESS ", lbl, " -> ", (b.text.replace("\n", " ") if b else "NOT FOUND"))
 			if b: b.pressed.emit()
 			await get_tree().create_timer(float(a.get("step", "2.5"))).timeout

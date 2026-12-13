@@ -140,7 +140,10 @@ func queue_act(s, id: String, opts := {}) -> Variant:
 	it.merge(opts, true)
 	if opts.get("front"): s.queue.push_front(it)
 	else: s.queue.append(it)
-	if opts.get("interrupt") and s.get("cur") and s.cur.get("auto"): cancel_cur(s)
+	# a direct order (anything not autonomous) replaces what the sim chose to do on their own
+	if not opts.get("auto"):
+		s.queue = s.queue.filter(func(q): return q == it or not q.get("auto"))
+		if s.get("cur") and s.cur.get("auto") and not s.cur.get("crit"): cancel_cur(s)
 	return it
 
 func cancel_cur(s, _reason = null) -> void:
