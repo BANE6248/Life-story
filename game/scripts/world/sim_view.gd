@@ -23,6 +23,7 @@ var bubble: Label3D
 var _blink_t := 2.0
 var _talk_t := 0.0
 var _pending := false
+var _key_t := 0.0   # look/outfit change check is throttled (JSON of the whole look is not free on a phone)
 static var _build_queue: Array = []
 static var _building := false
 
@@ -75,7 +76,10 @@ func _build(s: Dictionary) -> void:
 	cur_clip = ""
 
 func sync(s: Dictionary, dt: float) -> void:
-	if avatar and _key_of(s) != key: _request_build(s)
+	_key_t -= dt
+	if avatar and _key_t <= 0:
+		_key_t = .3
+		if _key_of(s) != key: _request_build(s)
 	var target := Vector3(s.x, float(s.get("lift", 0.0)), s.y)
 	var d := target - position
 	if d.length() > 2.5: position = target

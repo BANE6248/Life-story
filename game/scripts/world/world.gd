@@ -314,6 +314,7 @@ func rebuild_structure() -> void:
 func set_quality(q: int) -> void:
 	var vp := get_viewport()
 	vp.scaling_3d_scale = [0.6, 0.8, 1.0][clampi(q, 0, 2)]
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if q < 2 else Viewport.SCALING_3D_MODE_BILINEAR  # FSR 1 sharpens the upscale
 	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][clampi(q, 0, 2)]
 	env.ssao_enabled = q >= 1; env.ssil_enabled = q >= 2; env.glow_enabled = q >= 1
 	sun.shadow_enabled = true; sun.directional_shadow_max_distance = [25.0, 40.0, 60.0][clampi(q, 0, 2)]

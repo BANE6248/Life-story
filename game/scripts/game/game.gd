@@ -25,7 +25,7 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 	get_tree().set_quit_on_go_back(false)
 	var args := _cmd_args()
-	if args.has("quick"): quick_start(int(args.get("seed", 1)))
+	if args.has("quick"): quick_start(int(args.get("seed", 1)), args.get("fam", "ya,ya"))
 	else: hud.show_title()
 	if args.has("out"): _auto_shot(args)
 
@@ -110,12 +110,21 @@ func new_game_with(sims: Array, hh_name: String, lot: Dictionary) -> void:
 	G.S.speed = 1
 	G.notify("Welcome home, %s family! Tap objects to interact, tap your Sim for options." % hh_name, "🏡")
 
-func quick_start(seed_v := 1) -> void:
+## fam: comma-separated ages (ya, adult, teen, child, baby, elder; prefix m: for a male), e.g. fam=ya,m:adult,child,baby
+func quick_start(seed_v := 1, fam := "ya,ya") -> void:
 	seed(seed_v)
 	var homes := Life.new_world()
-	var a := Sim.make_sim({"gender": "f", "age": "ya"}); var b := Sim.make_sim({"gender": "f", "age": "ya", "last": a.last})
-	G.rel(a.id, b.id).merge({"met": true, "f": 70}, true)
-	new_game_with([a, b], a.last, homes[0])
+	var sims := []
+	for spec in fam.split(","):
+		var g := "m" if spec.begins_with("m:") else "f"; var age := spec.trim_prefix("m:")
+		var o := {"gender": g, "age": age}
+		if sims.size(): o.last = sims[0].last
+		sims.append(Sim.make_sim(o))
+	for i in sims.size():
+		for j in range(i + 1, sims.size()): G.rel(sims[i].id, sims[j].id).merge({"met": true, "f": 70}, true)
+	var adults := sims.filter(func(x): return Sim.is_adultish(x))
+	for k in sims: if not Sim.is_adultish(k): k.parents = adults.slice(0, 2).map(func(x): return x.id)
+	new_game_with(sims, sims[0].last, homes[0])
 
 func load_slot(i: int) -> bool:
 	if not G.load_game(i): G.notify("Could not load that save.", "⚠️"); return false
@@ -131,6 +140,7 @@ func load_slot(i: int) -> bool:
 
 func _on_lot_entered(lot) -> void:
 	world.build_lot(lot)
+	world.set_quality(int(G.S.settings.get("quality", 1)))
 	rig.bounds = Rect2(-4, -4, lot.w + 8, lot.h + 8)
 	var s = G.sim_by_id(G.S.selId)
 	if s and s.get("lotId") == lot.id: rig.target = Vector3(s.x, 0, s.y); rig._smooth_t = rig.target
