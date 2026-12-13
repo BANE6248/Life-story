@@ -16,6 +16,7 @@ Life Story is a Sims-4-style 3D life simulation for Android (owner: David Wilson
 - `legacy/web/` — the previous Three.js version (complete gameplay: needs, jobs, relationships, pets, clubs, aging, build/buy, CAS, saves). **Its `src/*.js` is the spec for the gameplay port.** `legacy/android-wrapper/` is its WebView APK wrapper.
 
 ## Handoff notes (2026-12-13, moving to Claude Code)
+**Current state and next steps: see `HANDOFF.md` (updated after alpha 0.1.1).** The list below is the original handoff.
 Done since last commit: full Godot game layer is written and runs (`scenes/game.tscn` is now the main scene):
 - `scripts/world/` — `world.gd` (class **LotWorld**; renamed from World3D, which clashes with Godot's built-in), `obj_builder.gd` (Poly Haven models fitted to footprints + rounded-box hero models for fridge/counters/plumbing/beds/lamps/TVs/cars/trees), `sim_view.gd`, `pet_view.gd`.
 - `scripts/game/` — `game.gd` (main loop, picking, modes, test hook `_auto_shot`), `cam_rig.gd` (touch orbit/pan/pinch/twist camera).

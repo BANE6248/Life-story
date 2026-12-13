@@ -17,60 +17,54 @@ Build a Sims-4-style 3D life sim for Android in **Godot 4.7** with the best grap
 - `legacy/web/`: the old Three.js version. Its `src/*.js` is the gameplay spec.
 
 ## Environment bootstrap (fresh container)
-1. Run `bash tools/setup.sh`. If the Android keystore is missing, generate a new one. **Never commit keystores or passwords.** `export_apk.sh` writes credentials to `game/.godot/export_credentials.cfg`, which is git-ignored.
-2. **Wearables are NOT in git.** `game/assets/wear/` is 690 MB and git-ignored. Regenerate it:
-   - `tools/pipeline/fetch_sources.sh`: the paths inside assume `/home/claude/ext`, and outputs go to `/home/claude/ls`. Either symlink `/home/claude/ls` → `game/` or edit the `OUT` constants.
-   - `tools/pipeline/convert_packs.sh` (uses `packs_list.txt`), then `build_proxies.py`, then `curate_wear.py` (writes `game/data/wardrobe.json`, 372 curated items).
-3. Run `godot --headless --path game --import` once after asset changes.
-4. Run a smoke test: `game/tests/gshot.sh g1.png quick wait=6`. It should print `SAVED …`. Then look at the PNG.
+Use the personal cloud environment **life-story** (it allows `files2.makehumancommunity.org`, where the clothing packs live; the Default environment blocks it).
+1. `bash tools/setup.sh` (Godot 4.7, Android templates/build-tools, lavapipe/Xvfb, Python deps, keystore `~/lifestory.jks`). **Never commit keystores or passwords.**
+2. Pipeline paths: `mkdir -p /home/claude && ln -sfn $PWD/game /home/claude/ls && ln -sfn $PWD/tools/pipeline /home/claude/pipe` (from the repo root).
+3. **Wearables are NOT in git** (`game/assets/wear/`, ~760 MB). Regenerate (~45 min, mostly the 3.1 GB download):
+   - `bash tools/pipeline/fetch_sources.sh`
+   - `cd /home/claude/pipe && python3 build_proxies.py && bash convert_packs.sh` → catalog of 519 items
+   - from the repo root: `PYTHONPATH=tools/pipeline python3 tools/pipeline/apk_curate.py` (texture import settings + export exclusions). `game/data/wardrobe.json` (430 items) is committed; `curate_wear.py` regenerates it.
+4. `godot --headless --path game --import` once after asset changes.
+5. Smoke test: `game/tests/gshot.sh g1.png quick wait=6` prints `SAVED …`; look at the PNG.
+
+## Building the APK
+- `bash tools/export_apk.sh <versionCode> <versionName>` → `build/LifeStory.apk`. It fails if body data (`.fit`) or any wardrobe mesh (`.prx`) is missing from the APK.
+- **The game reads `.fit`/`.prx` itself**, so `export_presets.cfg` needs `include_filter="*.fit,*.prx"` (missing = crash on New Game, which shipped in alpha 0.1).
+- Before sending, test the packaged build like the phone runs it: `godot --headless --path game --export-pack "Android" /tmp/a.pck`, then from an empty folder `xvfb-run -a godot --main-pack /tmp/a.pck -- out=/tmp/x.png wait=4 'press=New Game|Done|OK|Furnished' step=5`.
+- The upload limit for sending files to David is **400 MiB**. Alpha 0.1.1 is 379 MiB (clothing textures WebP q0.65, props/floors/chars WebP).
+- The signing key lives only in this container (`~/lifestory.jks`). A new container makes a new key, and David must uninstall before installing a build signed with a different key.
+- Released: 0.1-alpha (versionCode 1, crashed on New Game), 0.1.1-alpha (versionCode 2).
 
 ## Testing / screenshots (no GPU; lavapipe software Vulkan)
-`game/tests/gshot.sh out.png quick wait=6 [focus=5] [sel=1] [hour=20] [dump] [ui=cas|casnew|phone|map|menu|buy|build|pie|objpie|mini:<kind>] [zoom=face] [tab=makeup]`
-- Each run takes about 2.5 minutes. Output goes to `game/tests/` (PNGs are git-ignored).
-- `dump` prints `SIM`/`DBG` lines: outfits, proxies, positions, animation clips.
-- To render characters in isolation, use `tests/shot.sh` with `scene=res://tests/avatar_test.gd`. The parameters are documented in that file.
-- To parse-check a single script: `godot --headless --path game --check-only -s res://path.gd`. Errors saying an autoload identifier is missing are false positives in this mode.
+`game/tests/gshot.sh out.png quick wait=6 [focus=5] [sel=1] [hour=20] [dump] [stats] [ui=cas|casnew|phone|map|menu|buy|build|pie|objpie|mini:<kind>] [zoom=face] [tab=makeup] [press="New Game|Done|OK"] [cam=yaw,pitch,dist]`
+- About 2.5 minutes per run; run at most 2 in parallel or raise `TMO=700`, or they time out.
+- `press=` taps visible buttons whose label contains each text, in order (end-to-end flows). `stats` prints draw calls/objects/nodes.
+- `tests/shot.sh` (test viewer scene) renders characters in isolation with `scene=res://tests/avatar_test.gd`.
+- Parse-check one script: `godot --headless --path game --check-only -s res://path.gd` (missing-autoload errors are false positives).
 
-## What works (verified by screenshot)
-- Quick start: a household of two moves into a starter home. The lot has PBR floors and walls, cutaway walls, Poly Haven furniture and plants, and time-of-day HDRI skies.
-- Sims are dressed MakeHuman avatars with mocap animation. They walk, path-find and act autonomously.
-- The live HUD renders correctly: household portraits, clock/speed/funds, sim panel tabs, mode buttons, camera buttons and the rose theme.
-- CAS renders its studio, avatar and editor tabs (body, face, skin, hair, makeup, outfits, persona).
+## Done this session (2026-12-13, verified by screenshot)
+- Avatar facing: the old idle ("wait for bus") turned the body ±90°. New idles (CMU 137_28/137_23); `build_anims.face_forward` centres body and head yaw for standing clips; loop/cycle/hold clips centred on the sim's spot (21 were offset, up to 3.7 m).
+- Screen-tested and fixed: title (heading cut off), phone (tabs wrapped), buy/build bar (overlapped camera buttons), map labels, all 18 mini-games (first-frame draw error), new-game flow end to end.
+- Wardrobe 372 → 430 (25 items recovered from PNGs with bad CRCs, plus jewellery/gloves).
+- Hair shader (natural anisotropic sheen, darker roots), eye textures (white sclera, warm brown), ground shader (green, two-scale, lush/dry variation).
+- Walls merged per wall line and material: ~30% fewer draw calls.
 
-## Written but NOT yet screen-tested
-- Title screen, then New Game → CAS (new) → household name → choose lot.
-- Buy mode (thumbnails, ghost placement, drag, rotate, recolor, sell) and build mode (room, wall, floor, paint, door, window, delete, hammer).
-- Phone tabs, map/travel, menu (save/load/settings/cheats), careers, clubs, rewards, services, dates.
-- All 18 mini-games in `minigame.gd`. Test each one with `ui=mini:<kind>`. The kinds are: cook, fish, garden, workout, rhythm, dance, paint, repair, quiz, arcade, mix, darts, pool, chess, cards, hoops, shift, date.
-- Prompt flow: when the selected sim starts a step tagged `mini`, a pink "Play …" button appears (`Hud.tick`). The score feeds `MiniGame.apply_result`.
-
-## Priority bugs / next steps
-1. **Avatar facing (high).** In CAS and in the portraits, a camera at +Z sees the *back* of the head. Find out whether the retargeted clips (`idle`, `walk`) or the body itself faces −Z. Fix it in `tools/pipeline/retarget.py` (the `face`/yaw handling around lines 112–115) or rotate the avatar root by 180°. Then re-check walking direction in the world (`SimView` uses `rotation.y = s.face`, and `face = atan2(dx, dy)`). The portrait camera (`Portraits._render`) and the CAS camera both depend on this.
-2. Screen-test every item in the "NOT yet screen-tested" list and fix what's broken. Watch out for lambdas that capture freed nodes. Use `Portraits.deliver(target)`-style APIs instead.
-3. Visual quality:
-   - Hair looks plastic (`shaders/hair.gdshader`).
-   - The makeup masks are weak (`build_face.py`).
-   - The eye texture is reddish.
-   - The grass is tinted (`world.gd _build_ground`).
-   - The neighbour facades are basic.
-4. Child and baby bodies are built (`assets/chars/body_child|baby.*`) but untested. `Avatar.group_for_age` picks them.
-5. Pets are procedural placeholders (`pet_view.gd`).
-6. Performance for mobile:
-   - Walls create one `MeshInstance3D` per box, so merge them per lot.
-   - Cap active `SimView` rebuilds.
-   - Check `LotWorld.set_quality` (Low/Med/High in the menu).
-7. APK:
-   - Curate and downsize the wearables (textures down to 512–1K, drop the rarely used ones).
-   - Run `tools/export_apk.sh [versionCode] [versionName]`.
-   - Deliver `build/LifeStory.apk` to David.
-8. Update this file and `CLAUDE.md`, and commit/push to `BANE6248/Life-story` (branch `main`) after each milestone.
+## Next steps
+1. Feedback from David on 0.1.1 (performance on the phone, crashes, touch sizes).
+2. Performance: furniture is now most draw calls (~470 on the starter lot); cap `SimView` rebuilds; check `LotWorld.set_quality`.
+3. Not screen-tested yet: buy placement/drag/rotate/sell, build tools, save/load, careers/clubs/rewards/services/dates, the pink "Play" mini-game prompt, child/baby bodies, pets (placeholders).
+4. Visual: makeup masks weak (`build_face.py`), neighbour facades basic.
+5. Expansion per `docs/expansion_plan.md` once core gameplay is solid.
+6. Update this file and `CLAUDE.md`, commit and push to `main` after each milestone.
 
 ## Gotchas learned
 - Don't name classes after Godot built-ins. `World3D` broke the build, so it was renamed `LotWorld`.
-- Use `set_anchors_and_offsets_preset(FULL_RECT)`. A plain `set_anchors_preset` on a zero-size control keeps it at zero size. For HUD elements pinned to an edge, use `UIK.pin()`.
+- Use `set_anchors_and_offsets_preset(FULL_RECT)`. A plain `set_anchors_preset` on a zero-size control keeps it at zero size. For HUD elements pinned to an edge, use `UIK.pin()`; it grows both ways around a centre anchor, so offsets are from the centre.
+- Modal bodies need `SIZE_EXPAND_FILL` or flow containers wrap to their minimum width.
 - A `SubViewport` needs an initial `size`. A zero-size viewport with SSAO or glow spams mipmap and uniform errors.
 - Themes don't propagate through a `CanvasLayer`. Set `theme` on the UI root `Control`.
 - GDScript `:=` can't infer types from Variant/Dictionary values. Use explicit types.
 - Avoid one-line `if A: if B: x` followed by `elif`. The `elif` binds to the inner `if`.
+- Textures with `detect_3d/compress_to` set flip back to VRAM (ETC2) when used in 3D; `apk_curate.py` turns it off.
+- Pillow rejects PNGs with bad CRCs in metadata chunks; `proxy.py` sets `ImageFile.LOAD_TRUNCATED_IMAGES`.
 - Poly Haven API calls need a User-Agent header.
-- Shell network access is allowlisted. GitHub and the package registries work.
