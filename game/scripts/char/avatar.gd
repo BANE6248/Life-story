@@ -164,3 +164,10 @@ func set_expression(name: String, v: float) -> void:
 	for m in morph_meshes:
 		var i := m.find_blend_shape_by_name(name)
 		if i >= 0: m.set_blend_shape_value(i, v + float(weights.get(name, 0.0)))
+
+func head_position() -> Vector3:
+	if skel == null: return global_position + Vector3(0, 1.6, 0)
+	var bi := skel.find_bone("head")
+	if bi < 0: return global_position + Vector3(0, 1.6, 0)
+	var p := skel.get_bone_global_pose(bi).origin
+	return skel.global_transform * (p + Vector3(0, .09, .02))

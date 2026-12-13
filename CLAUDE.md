@@ -15,6 +15,22 @@ Life Story is a Sims-4-style 3D life simulation for Android (owner: David Wilson
 - `tools/setup.sh` — installs Godot 4.7 + Android templates, Android build-tools, lavapipe/Xvfb, Python deps, a signing key. `tools/export_apk.sh` — imports and exports `build/LifeStory.apk`.
 - `legacy/web/` — the previous Three.js version (complete gameplay: needs, jobs, relationships, pets, clubs, aging, build/buy, CAS, saves). **Its `src/*.js` is the spec for the gameplay port.** `legacy/android-wrapper/` is its WebView APK wrapper.
 
+## Handoff notes (2026-12-13, moving to Claude Code)
+Done since last commit: full Godot game layer is written and runs (`scenes/game.tscn` is now the main scene):
+- `scripts/world/` — `world.gd` (class **LotWorld**; renamed from World3D, which clashes with Godot's built-in), `obj_builder.gd` (Poly Haven models fitted to footprints + rounded-box hero models for fridge/counters/plumbing/beds/lamps/TVs/cars/trees), `sim_view.gd`, `pet_view.gd`.
+- `scripts/game/` — `game.gd` (main loop, picking, modes, test hook `_auto_shot`), `cam_rig.gd` (touch orbit/pan/pinch/twist camera).
+- `scripts/ui/` — `uik.gd` (rose theme + helpers; `UIK.pin()` for edge-anchored HUD), `hud.gd` (live HUD, pie menus, modals, toasts, sim panel tabs), `phone.gd` (phone/map/travel/menu/saves/jobs/clubs/rewards/services/dates), `cas.gd` (Create-a-Sim in its own SubViewport studio), `buy_build.gd`, `title_screen.gd`, `portraits.gd` (off-screen portraits/object thumbnails), `minigame.gd` (18 mini-games; score → `_miniBonus/_skillMul/_rateMul/_shiftMul/_shiftPerf`).
+- `scripts/core/sfx.gd` (synth UI sounds, autoload `Sfx`). Outfit changes now happen on arrival (`pendingOutfit` in sim.gd).
+- 100 Poly Haven models packed with gltfpack into `assets/props/<name>/<name>.glb` (`tools/pipeline/pack_models.py`), registered via `tools/port/add_variants.py`. Child + baby bodies built (`body_child/baby.*`). Fonts: Nunito, Playfair Display, Noto Color Emoji.
+- Screenshot the real game: `game/tests/gshot.sh out.png quick wait=6 [focus=5] [sel=1] [ui=cas|casnew|phone|map|menu|buy|build|mini:cook|pie|objpie] [zoom=face tab=makeup] [hour=20] [dump]` (~2.5 min under lavapipe).
+
+Known issues / next steps:
+1. **Avatar facing**: in CAS and portraits the camera at +Z sees the back of the head — verify whether retargeted clips (idle/walk) or the body faces -Z; fix in retarget (`face`/yaw) or rotate avatar 180°. Portrait camera in `portraits.gd` depends on this.
+2. Hair materials look plastic; makeup masks weak (build_face.py); eye texture reddish.
+3. Not yet tested on screen: title screen, buy/build flow, phone/map, mini-games, new-game CAS → choose lot.
+4. Wearables (`assets/wear`, 690 MB, git-ignored) must be curated/downsized before APK export; then `tools/export_apk.sh` (keystore at /home/claude/apk/key.jks in the old workspace — not in git; generate a new one with tools/setup.sh if missing).
+5. Performance pass for mobile (walls are one MeshInstance per box; merge), graphics settings via `LotWorld.set_quality`.
+
 ## Status / roadmap
 1. Done: Godot toolchain + APK export; realistic MakeHuman-based characters (morphs, runtime clothing fit, makeup, skin tones, expressions); mocap animation library; 455 converted wearables.
 2. Next: port gameplay from `legacy/web/src` (data, lot/build grid + A* pathing, needs/sim engine, interactions, life/careers/relationships/pets/clubs, save/load) to GDScript; world rendering (lots, walls/floors, props, day/night HDRI sky); touch UI (HUD, pie menus, CAS, buy/build, phone, map).
