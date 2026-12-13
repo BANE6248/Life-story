@@ -65,6 +65,35 @@ Example: "Your neighbour's dog dug up your garden. Confront them, laugh it off, 
 - **Neighbourhood:** seasonal festivals (summer beach party, harvest fair, Halloween, winter lights); block parties; a storm floods the street.
 - **Life milestones:** twins; pregnancy cravings sending you on late-night food runs; an embarrassing moment at graduation; a midlife crisis that has your sim buying a sports car.
 
+## World and nature (owner's addition)
+
+### Terrain shape
+- Gentle hills and slopes **outside** the lots. Lots stay flat so building still works, and the land blends smoothly into the slopes at their edges.
+- Different landforms per neighbourhood: rolling fields at Willow Creek, dunes and a shoreline at Coral Bay, steep hillsides with views at Silver Peak, a riverbank or canal in Old Town.
+- Water: a lake, a beach with animated waves, ponds and streams, using a proper water shader with reflections and shoreline foam.
+- Distant backdrop: hills, mountains or a city skyline on the horizon, so the world doesn't just end.
+
+### Ground surfaces
+- Blended textures instead of one flat grass: grass, dirt paths, gravel, sand, mud, flowerbeds, and worn patches where people walk.
+- Detail along edges: kerbs, drains, cracked pavement, leaves on the ground, puddles after rain.
+
+### Flora
+- Grass that sways, drawn as thousands of blades efficiently (GPU instancing), thinned out with distance so the phone keeps up.
+- Varied trees for each area: oaks and maples in the suburbs, palms at the beach, pines up in the hills, willows by water.
+- Bushes, hedges, wildflowers, reeds, tall grass in fields, crops on farms, potted plants and window boxes in town.
+- Seasons (tie in with the festival events): spring blossom, autumn colours with falling leaves, snow in winter.
+- Gardening ties in: plants sims grow show visibly on their lot.
+
+### Fauna
+- Ambient wildlife: birds that fly off when sims walk near, butterflies, ducks on ponds, squirrels, seagulls at the beach, fireflies at night, fish jumping in the lake.
+- Farm animals at Willow Creek: horses, cows, chickens and sheep.
+- Event animals: the raccoon in the trash, stray cats and dogs (adoptable), a deer at the edge of the woods.
+- Ambient sound to match: birdsong, waves, crickets at night.
+
+### Notes for building it
+- Keep a quality toggle for grass density, water reflections, wildlife count and backdrop detail (`LotWorld.set_quality`), so the S22 Ultra keeps a steady frame rate.
+- Terrain and water belong with step 3 (neighbourhoods); seasons with step 4 (festival events); farm animals with the Willow Creek neighbourhood and horses.
+
 ## Build order
 1. Core: jobs, levels and money, plus shopping and bills.
 2. Relationships, dating, marriage and children.

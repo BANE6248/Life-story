@@ -36,7 +36,7 @@ Known issues / next steps:
 2. Next: port gameplay from `legacy/web/src` (data, lot/build grid + A* pathing, needs/sim engine, interactions, life/careers/relationships/pets/clubs, save/load) to GDScript; world rendering (lots, walls/floors, props, day/night HDRI sky); touch UI (HUD, pie menus, CAS, buy/build, phone, map).
 3. **Mini-games for activities** (owner request): cooking, fishing, gardening, workout/dance rhythm, piano/guitar note lanes, painting, repairs, homework quiz, video games, dates, job shifts. Score feeds skill/money/mood.
 4. Curate wearables (APK size), graphics settings (Forward+ / Mobile renderer fallback), performance pass, deliver APK.
-5. **Expansion (owner's design, after core gameplay works): see `docs/expansion_plan.md`.** 8 neighbourhoods, branching careers and ways to work, shopping/bills/cars/memberships, relationship and family stages, a random-event system with choices. Follow its build order.
+5. **Expansion (owner's design, after core gameplay works): see `docs/expansion_plan.md`.** 8 neighbourhoods, terrain/water/flora/fauna/seasons, branching careers and ways to work, shopping/bills/cars/memberships, relationship and family stages, a random-event system with choices. Follow its build order.
 
 ## Testing (no GPU)
 Software Vulkan (lavapipe) renders real Forward+ frames: `cd game && tests/shot.sh out.png scene=res://tests/avatar_test.gd looks='[...]' outfits='[...]' cam=x,y,z look=x,y,z`. Check screenshots by viewing them. First run after asset changes: `godot --headless --path game --import`.
