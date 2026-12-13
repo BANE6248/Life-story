@@ -19,7 +19,7 @@ for imp in glob.glob(f'{GAME}/assets/wear/**/*.import', recursive=True):
 print('texture imports rewritten:', n)
 
 unused = sorted(k for k in cat if k not in ward)
-filt = ','.join(f"{cat[k]['dir'].replace('res://', '')}*" for k in unused)
+filt = ','.join(['tests/*'] + [f"{cat[k]['dir'].replace('res://', '')}*" for k in unused])  # test screenshots never ship
 p = f'{GAME}/export_presets.cfg'; s = open(p).read()
 s = re.sub(r'^exclude_filter=".*"$', f'exclude_filter="{filt}"', s, count=1, flags=re.M)
 open(p, 'w').write(s)

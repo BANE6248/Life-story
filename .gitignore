@@ -9,3 +9,4 @@ __pycache__/
 legacy/web/public/game.js
 legacy/web/node_modules/
 game/assets/wear/
+game/tests/*.png.import
