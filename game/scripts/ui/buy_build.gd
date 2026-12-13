@@ -36,7 +36,7 @@ func _hh(): return G.hh_by_id(G.S.activeHH)
 
 func _render() -> void:
 	if bar: bar.queue_free()
-	bar = PanelContainer.new(); bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE); bar.offset_left = 12; bar.offset_right = -90; bar.offset_top = -214; bar.offset_bottom = -10
+	bar = PanelContainer.new(); bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE); bar.offset_left = 12; bar.offset_right = -250; bar.offset_top = -244 if mode == "buy" else -222; bar.offset_bottom = -10  # clear of the camera buttons (bottom-right)
 	add_child(bar)
 	var v := UIK.vbox([], 6); bar.add_child(v)
 	var tabs := HBoxContainer.new(); tabs.add_theme_constant_override("separation", 4)

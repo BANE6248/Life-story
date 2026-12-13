@@ -34,7 +34,7 @@ func _ready() -> void:
 	if last >= 0:
 		var l := UIK.btn("📂  Load Game", func(): Phone.save_slots(hud, false)); l.custom_minimum_size = Vector2(300, 52); v.add_child(l)
 	var q := UIK.btn("⚡  Quick Start", func(): _go(); G.S.sims.clear(); Game.I.quick_start(randi())); q.custom_minimum_size = Vector2(300, 48); v.add_child(q)
-	add_child(v); UIK.pin(v, Control.PRESET_CENTER_LEFT, Vector2(80, -200))
+	add_child(v); UIK.pin(v, Control.PRESET_CENTER_LEFT, Vector2(80, -10))
 	var foot := UIK.lbl("Characters: MakeHuman (CC0) · Models & skies: Poly Haven (CC0) · Mocap: CMU", "Small"); add_child(foot); UIK.pin(foot, Control.PRESET_BOTTOM_LEFT, Vector2(80, -14))
 	UIK.tween_in(v, .96)
 

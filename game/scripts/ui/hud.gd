@@ -396,6 +396,7 @@ func modal(title: String, body: Control, opts := {}) -> PanelContainer:
 	v.add_child(head)
 	var vs := root.get_viewport_rect().size
 	var maxh: float = opts.get("h", vs.y - 120)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # let tab rows / flow content use the full panel width
 	var sc := UIK.scroll(body, false, true); sc.custom_minimum_size = Vector2(opts.get("w", 560), 0)
 	v.add_child(sc)
 	p.add_child(v); ov.add_child(p)

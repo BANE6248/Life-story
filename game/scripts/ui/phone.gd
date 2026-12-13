@@ -250,7 +250,7 @@ static func open_map(hud: Hud) -> void:
 	for r in [[0, .37, 1, .03], [.57, 0, .02, 1], [0, .7, 1, .03]]:
 		var rd := ColorRect.new(); rd.color = Color("#a7a39c"); rd.position = Vector2(r[0] * 820, r[1] * 420); rd.size = Vector2(r[2] * 820, r[3] * 420); map.add_child(rd)
 	var pond := Panel.new(); pond.add_theme_stylebox_override("panel", UIK.sbox(Color("#8ecae6"), 60)); pond.position = Vector2(.42 * 820, .48 * 420); pond.size = Vector2(90, 50); map.add_child(pond)
-	var hi := 0
+	var hi := 0; var placed: Array[Rect2] = []
 	for l in G.S.lots:
 		var pos: Array = MAPPOS.home[hi % 6] if l.type == "home" else MAPPOS.get(l.type, [50, 50])
 		if l.type == "home": hi += 1
@@ -260,6 +260,15 @@ static func open_map(hud: Hud) -> void:
 		var b := UIK.btn("%s %s" % [ic, nm], func(): lot_info(hud, l), "Sel" if l.id == G.S.lotId else ("Pri" if l.get("ownerHH") == G.S.activeHH else ""))
 		b.add_theme_font_size_override("font_size", 13); map.add_child(b); b.reset_size(); b.position = Vector2(pos[0] / 100.0 * 820, pos[1] / 100.0 * 420) - b.size / 2
 		b.position = b.position.clamp(Vector2(4, 4), Vector2(816, 416) - b.size)
+		# nudge labels apart so neighbouring venues don't overlap
+		for _i in 8:
+			var r := Rect2(b.position, b.size).grow(3); var hit := false
+			for o in placed: if r.intersects(o): hit = true; break
+			if not hit: break
+			b.position.y += b.size.y + 4
+			if b.position.y + b.size.y > 416: b.position.y -= 2 * (b.size.y + 4) * (_i + 1)
+			b.position = b.position.clamp(Vector2(4, 4), Vector2(816, 416) - b.size)
+		placed.append(Rect2(b.position, b.size))
 	var tt := Life.travel_time(hh)
 	hud.modal("🗺️ Magnolia Springs", UIK.vbox([map, UIK.lbl("Travel takes %d minutes%s" % [tt, " by taxi (§15) — buy a car for faster trips!" if tt == 30 else " by car."], "Small")]), {"w": 840})
 
