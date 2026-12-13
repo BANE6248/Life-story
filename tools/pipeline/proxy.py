@@ -13,7 +13,7 @@ type="CompressedTexture2D"
 [params]
 
 compress/mode=1
-compress/lossy_quality=0.8
+compress/lossy_quality={q}
 compress/high_quality=false
 compress/normal_map={nm}
 mipmaps/generate=true
@@ -24,8 +24,8 @@ detect_3d/compress_to=0
 """
 
 # lossy WebP keeps the APK small (~50 MB for the whole wardrobe); only worn items are loaded at runtime
-def write_import(path, normal=False, small=False):
-    open(path + '.import', 'w').write(IMPORT_TMPL.format(nm=1 if normal else 0, lim=512 if small else 0))
+def write_import(path, normal=False, small=False, q=0.8, small_px=512):
+    open(path + '.import', 'w').write(IMPORT_TMPL.format(nm=1 if normal else 0, lim=small_px if small else 0, q=q))
 
 def conv_tex(src, dst_noext, maxs=1024, normal=False, keep_alpha=None, gray=False):
     if not src or not os.path.exists(src): return None

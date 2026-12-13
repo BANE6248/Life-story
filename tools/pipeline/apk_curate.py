@@ -14,12 +14,12 @@ for imp in glob.glob(f'{GAME}/assets/wear/**/*.import', recursive=True):
     src = imp[:-len('.import')]
     if not src.endswith(('.png', '.jpg')) or '/thumbs/' in src: continue
     base = os.path.basename(src)
-    proxy.write_import(src, normal=bool(re.search(r'_n\.(png|jpg)$', base)), small=bool(re.search(r'_(n|ao)\.(png|jpg)$', base)))
+    proxy.write_import(src, normal=bool(re.search(r'_n\.(png|jpg)$', base)), small=bool(re.search(r'_(n|ao)\.(png|jpg)$', base)), q=0.65, small_px=256)  # keeps the APK under the 400 MiB upload limit
     n += 1
 print('texture imports rewritten:', n)
 
 unused = sorted(k for k in cat if k not in ward)
-filt = ','.join(['tests/*'] + [f"{cat[k]['dir'].replace('res://', '')}*" for k in unused])  # test screenshots never ship
+filt = ','.join(['tests/*'] + [f"{cat[k]['dir'].replace('res://', '')}*" for k in unused] + [f'assets/wear/thumbs/{k}.png' for k in unused])  # test screenshots never ship
 p = f'{GAME}/export_presets.cfg'; s = open(p).read()
 s = re.sub(r'^exclude_filter=".*"$', f'exclude_filter="{filt}"', s, count=1, flags=re.M)
 open(p, 'w').write(s)
