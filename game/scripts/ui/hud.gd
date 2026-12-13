@@ -465,6 +465,7 @@ func obj_menu(sp: Vector2, s, o) -> void:
 		var a = Sim.ACT.get(aid)
 		if a == null: continue
 		if a.has("ages") and not a.ages.has(s.age): continue
+		if aid == "repair" and not o.state.get("broken"): continue
 		var label: String = a.n.call({}) if a.n is Callable else str(a.n)
 		if a.get("menu"): items.append({"n": label, "i": a.i, "cat": 1, "keep": 1, "fn": func(): sub_menu(sp, s, o, aid)}); continue
 		if a.get("targetSim"): items.append({"n": label + "…", "i": a.i, "cat": 1, "keep": 1, "fn": func(): pick_partner(sp, s, o, aid)}); continue

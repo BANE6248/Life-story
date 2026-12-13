@@ -150,14 +150,29 @@ func slot_info(lot, o, si: int) -> Dictionary:
 	var wp = l2w(o, ax + .5, ay2 + .5); var tx = int(floor(wp.x)); var tz = int(floor(wp.y))
 	var op = l2w(o, ax + .5, clampf(ay + (-1 if ay >= d.d else (1 if ay < 0 else 0)), .5, d.d - .5))
 	var face = atan2(op.x - wp.x, op.y - wp.y)
-	var tiles = [[tx, tz]].filter(func(c): return in_lot(lot, c[0], c[1]) and lot.occ[c[1] * lot.w + c[0]] == 0)
-	if tiles.is_empty() and (d.get("smallObj") or d.get("onSurface")):
-		var c = obj_center(o)
-		for dd in DIRS4:
-			var x = int(floor(c.x)) + dd[0]; var y = int(floor(c.y)) + dd[1]
-			if in_lot(lot, x, y) and lot.occ[y * lot.w + x] == 0: tiles.append([x, y])
+	var free = func(c): return in_lot(lot, c[0], c[1]) and lot.occ[c[1] * lot.w + c[0]] == 0
+	var tiles = [[tx, tz]].filter(free)
+	var face_c := false
+	if tiles.is_empty() and dist > 1:
+		# preferred spot blocked (e.g. a coffee table in front of the TV): try closer along the same line
+		for k in range(dist - 1, 0, -1):
+			var w2 = l2w(o, ax + .5, (d.d - 1 + k if ay >= d.d else (-k if ay < 0 else ay)) + .5)
+			var c2 = [int(floor(w2.x)), int(floor(w2.y))]
+			if free.call(c2): tiles = [c2]; break
+	if tiles.is_empty():
+		# any free tile beside the footprint, not through a wall; nearest to the preferred spot first
+		var fp := fp_tiles(o); var seen := {}
+		if not d.get("solid") or d.get("onSurface"):
+			for t in fp: if free.call(t): tiles.append(t); seen[t] = 1
+		for t in fp:
+			for dd in DIRS4:
+				var c3 = [t[0] + dd[0], t[1] + dd[1]]
+				if seen.has(c3) or fp.has(c3) or not free.call(c3) or edge_blocked(lot, c3[0], c3[1], -dd[0], -dd[1]): continue
+				seen[c3] = 1; tiles.append(c3)
+		tiles.sort_custom(func(a, b): return Vector2(a[0] + .5, a[1] + .5).distance_squared_to(wp) < Vector2(b[0] + .5, b[1] + .5).distance_squared_to(wp))
+		face_c = tiles.size() > 0
 	var stand = Vector2(tiles[0][0] + .5, tiles[0][1] + .5) if tiles.size() else wp
-	return {"stand": stand, "face": face, "tiles": tiles, "on": false}
+	return {"stand": stand, "face": face, "tiles": tiles, "on": false, "faceC": face_c}
 
 func free_slot(o, sim_id) -> int:
 	if not o.has("users"): o.users = []
@@ -288,7 +303,7 @@ func tpl_starter(lot, pal := 0) -> void:
 	add_obj(lot, "bed_single", 14, 2, 0, v + 1); add_obj(lot, "computer", 11, 2, 0, v); add_obj(lot, "bookcase", 13, 2, 0)
 	add_obj(lot, "sofa", 4, 6, 0, v); add_obj(lot, "table_coffee", 4, 8, 0, 0); add_obj(lot, "tv", 5, 10, 2, v); add_obj(lot, "chair_arm", 7, 8, 3, v); add_obj(lot, "plant_big", 3, 10, 0); add_obj(lot, "lamp_floor", 6, 6, 0, 1); add_obj(lot, "rug", 4, 7, 0, v); add_obj(lot, "plant_pot", 8, 10, 0, 0); add_obj(lot, "stereo", 3, 6, 0, 0); add_obj(lot, "vase_small", 5, 8, 0); add_obj(lot, "clock_wall", 8, 6, 0, 0)
 	add_obj(lot, "fridge", 14, 10, 2, v); add_obj(lot, "counter", 13, 10, 2, v); add_obj(lot, "stove", 12, 10, 2, 0); add_obj(lot, "counter_sink", 11, 10, 2, v); add_obj(lot, "counter", 10, 10, 2, v); add_obj(lot, "microwave", 13, 10, 2); add_obj(lot, "kettle", 10, 10, 2)
-	add_obj(lot, "table_dining", 11, 7, 0, 0); add_obj(lot, "chair_dining", 11, 6, 0, v); add_obj(lot, "chair_dining", 12, 6, 0, v); add_obj(lot, "chair_dining", 11, 8, 2, v); add_obj(lot, "chair_dining", 12, 8, 2, v); add_obj(lot, "trash", 10, 6, 0, 0); add_obj(lot, "succulent", 12, 7, 0); add_obj(lot, "lamp_floor", 14, 6, 0, 0)
+	add_obj(lot, "table_dining", 11, 7, 0, 0); add_obj(lot, "chair_dining", 11, 6, 0, v); add_obj(lot, "chair_dining", 12, 6, 0, v); add_obj(lot, "chair_dining", 11, 8, 2, v); add_obj(lot, "chair_dining", 12, 8, 2, v); add_obj(lot, "trash", 9, 10, 2, 0); add_obj(lot, "succulent", 12, 7, 0); add_obj(lot, "lamp_floor", 14, 6, 0, 0)
 	paint_floor(lot, 7, 11, 7, lot.h - 1, 9); paint_floor(lot, 16, 8, 17, lot.h - 1, 15)
 	add_obj(lot, "mailbox", 8, lot.h - 2, 2, 0); add_obj(lot, "tree", 1, 3, 0, 0); add_obj(lot, "tree", 18, 3, 0, 1); add_obj(lot, "flowers", 4, 12, 0); add_obj(lot, "flowers", 5, 12, 0); add_obj(lot, "bush", 1, 9, 0); add_obj(lot, "bush", 1, 10, 0); add_obj(lot, "lamp_post", 6, 13, 0, 0); add_obj(lot, "statue", 9, 12, 2, 0)
 	lot.basePrice = 1500

@@ -254,6 +254,7 @@ func run_cur(s, dtm: float) -> void:
 			if st_.go == "obj" and it.get("info"):
 				var info: Dictionary = it.info; var o = cur_lot_obj(it.objId); var def: Dictionary = Lots.obj_def(o) if o else {}
 				s.face = info.face
+				if info.get("faceC") and o: var oc = Lots.obj_center(o); s.face = atan2(oc.x - s.x, oc.y - s.y)
 				if info.on:
 					s.sitAt = [s.x, s.y]
 					var sx: float = info.stand.x; var sy: float = info.stand.y
