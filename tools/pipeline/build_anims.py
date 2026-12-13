@@ -39,6 +39,13 @@ def face_forward(c, keep):
     corr = Rot.from_rotvec(np.outer(tgt - yaw, [0, 1, 0]))
     c['rot']['pelvis'] = (corr * q).as_quat()
     d = c['pos'] - c['rest_pel']; d[:, 1] = 0; c['pos'] = c['pos'] - d + corr.apply(d)
+    # turn the head and neck back toward the camera too (twist about the bone's up axis)
+    for b in ('neck_01', 'head'):
+        if b not in c['rot']: continue
+        q = c['rot'][b] * np.sign(c['rot'][b][:, 3:4] + 1e-9)
+        tw = 2 * np.arctan2(q[:, 1], q[:, 3])
+        t = (tw - np.angle(np.exp(1j * tw).mean())) * keep
+        c['rot'][b] = (Rot.from_rotvec(np.outer(t - tw, [0, 1, 0])) * Rot.from_quat(q)).as_quat()
     return c
 
 def pose_feat(c):
