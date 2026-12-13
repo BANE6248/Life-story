@@ -1,6 +1,7 @@
 # Convert MakeHuman .mhclo proxies (clothes, hair, shoes...) to the game's .prx format + textures.
 import numpy as np, struct, os, json, re
-from PIL import Image
+from PIL import Image, ImageFile
+ImageFile.LOAD_TRUNCATED_IMAGES = True  # some community PNGs have bad CRCs in metadata chunks (iCCP); pixels are fine
 import mh
 
 SCALE = .1
@@ -11,17 +12,20 @@ type="CompressedTexture2D"
 
 [params]
 
-compress/mode=2
+compress/mode=1
+compress/lossy_quality=0.8
 compress/high_quality=false
 compress/normal_map={nm}
 mipmaps/generate=true
 mipmaps/limit=-1
 process/fix_alpha_border=true
+process/size_limit={lim}
 detect_3d/compress_to=0
 """
 
-def write_import(path, normal=False):
-    open(path + '.import', 'w').write(IMPORT_TMPL.format(nm=1 if normal else 0))
+# lossy WebP keeps the APK small (~50 MB for the whole wardrobe); only worn items are loaded at runtime
+def write_import(path, normal=False, small=False):
+    open(path + '.import', 'w').write(IMPORT_TMPL.format(nm=1 if normal else 0, lim=512 if small else 0))
 
 def conv_tex(src, dst_noext, maxs=1024, normal=False, keep_alpha=None, gray=False):
     if not src or not os.path.exists(src): return None

@@ -163,7 +163,7 @@ func _drag_pos(e: InputEvent) -> Variant:
 	return null
 
 func _board_input(e: InputEvent) -> void:
-	if done: return
+	if not started or done: return
 	var p = _tap_pos(e)
 	match kind:
 		"repair", "hoops", "darts", "pool", "workout": if p != null: _timing_tap()
@@ -202,6 +202,7 @@ func _rrect(r: Rect2, c: Color, rad := 12.0) -> void:
 
 func _draw_board() -> void:
 	_rrect(Rect2(Vector2.ZERO, BOARD), Color("#fff6f9"), 16)
+	if not started: return  # state is created by _setup() a frame after the board first draws
 	match kind:
 		"repair", "hoops", "darts", "pool", "workout": _timing_draw()
 		"rhythm", "dance": _lanes_draw()

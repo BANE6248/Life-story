@@ -1310,6 +1310,62 @@
 "license": "CC-BY",
 "author": "MakeHuman"
 },
+"learning_mma_fighting_gloves": {
+"id": "learning_mma_fighting_gloves",
+"name": "mma_gloves",
+"slot": "gloves",
+"cats": [
+"everyday"
+],
+"g": "u",
+"len": null,
+"verts": 3092,
+"thumb": "thumbs/learning_mma_fighting_gloves.png",
+"license": "CC0",
+"author": "MakeHuman"
+},
+"toigo_gloves_long": {
+"id": "toigo_gloves_long",
+"name": "Gloves_Long",
+"slot": "gloves",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": null,
+"verts": 4302,
+"thumb": "thumbs/toigo_gloves_long.png",
+"license": "CC0",
+"author": "MakeHuman"
+},
+"toigo_gloves_medium": {
+"id": "toigo_gloves_medium",
+"name": "Gloves_Medium",
+"slot": "gloves",
+"cats": [
+"formal"
+],
+"g": "f",
+"len": null,
+"verts": 3692,
+"thumb": "thumbs/toigo_gloves_medium.png",
+"license": "CC0",
+"author": "MakeHuman"
+},
+"toigo_gloves_short": {
+"id": "toigo_gloves_short",
+"name": "Gloves_Hand",
+"slot": "gloves",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": null,
+"verts": 2954,
+"thumb": "thumbs/toigo_gloves_short.png",
+"license": "CC0",
+"author": "MakeHuman"
+},
 "cortu_shaggy_green_hair": {
 "id": "cortu_shaggy_green_hair",
 "name": "shaggy_green",
@@ -2571,6 +2627,486 @@
 "verts": 30514,
 "thumb": "thumbs/toigo_pearl_necklace.png",
 "license": "CC0",
+"author": "MakeHuman"
+},
+"culturalibre_cl_spiral_bracelets": {
+"id": "culturalibre_cl_spiral_bracelets",
+"name": "cl_spiral_bracelets",
+"slot": "wrist",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": null,
+"verts": 3206,
+"thumb": "thumbs/culturalibre_cl_spiral_bracelets.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"culturalibre_leather_bracelet": {
+"id": "culturalibre_leather_bracelet",
+"name": "leather_bracelet",
+"slot": "wrist",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": null,
+"verts": 14847,
+"thumb": "thumbs/culturalibre_leather_bracelet.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_bangle_bracelet1": {
+"id": "elvs_bangle_bracelet1",
+"name": "Simple_bangle1elv",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 25899,
+"thumb": "thumbs/elvs_bangle_bracelet1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_bracelet_pearls_l1": {
+"id": "elvs_bracelet_pearls_l1",
+"name": "pearl_braceletL1elv",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 13662,
+"thumb": "thumbs/elvs_bracelet_pearls_l1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_braided_anklet1": {
+"id": "elvs_braided_anklet1",
+"name": "elvs_braided_anklet1",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 2590,
+"thumb": "thumbs/elvs_braided_anklet1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_candy_cane_necklace": {
+"id": "elvs_candy_cane_necklace",
+"name": "cc_necklace1",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 2746,
+"thumb": "thumbs/elvs_candy_cane_necklace.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_chunky_chain_anklet": {
+"id": "elvs_chunky_chain_anklet",
+"name": "anklet1_quad",
+"slot": "wrist",
+"cats": [
+"everyday",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 10920,
+"thumb": "thumbs/elvs_chunky_chain_anklet.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_chunky_chain_heart_necklace": {
+"id": "elvs_chunky_chain_heart_necklace",
+"name": "heartneck2",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 102331,
+"thumb": "thumbs/elvs_chunky_chain_heart_necklace.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_circle_chain_anklet1": {
+"id": "elvs_circle_chain_anklet1",
+"name": "elvs_circle_chain_anklet1",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 9763,
+"thumb": "thumbs/elvs_circle_chain_anklet1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_double_hoops": {
+"id": "elvs_double_hoops",
+"name": "doublehoops_elv1",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 8535,
+"thumb": "thumbs/elvs_double_hoops.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_f_earring_array1_l": {
+"id": "elvs_f_earring_array1_l",
+"name": "full_ears2",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 96021,
+"thumb": "thumbs/elvs_f_earring_array1_l.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_heart_belly_jewel": {
+"id": "elvs_heart_belly_jewel",
+"name": "belly_jewel1",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 184,
+"thumb": "thumbs/elvs_heart_belly_jewel.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_m_facial_jewel_array1": {
+"id": "elvs_m_facial_jewel_array1",
+"name": "malefacejewels1",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "m",
+"len": null,
+"verts": 22589,
+"thumb": "thumbs/elvs_m_facial_jewel_array1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_multi_bangle_bracelet1": {
+"id": "elvs_multi_bangle_bracelet1",
+"name": "multi_bangle1elv",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 13824,
+"thumb": "thumbs/elvs_multi_bangle_bracelet1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_navel_ring_heartfob": {
+"id": "elvs_navel_ring_heartfob",
+"name": "Naval_ring_heartfob",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 572,
+"thumb": "thumbs/elvs_navel_ring_heartfob.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_pearl_anklet_1": {
+"id": "elvs_pearl_anklet_1",
+"name": "elvs_anklet_pearls1",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 11621,
+"thumb": "thumbs/elvs_pearl_anklet_1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_pumpkin_hallows_earrings1": {
+"id": "elvs_pumpkin_hallows_earrings1",
+"name": "pumkin_earrings_mh",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 22268,
+"thumb": "thumbs/elvs_pumpkin_hallows_earrings1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_stars_belly_circlet": {
+"id": "elvs_stars_belly_circlet",
+"name": "round_belly_stars2",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 1021,
+"thumb": "thumbs/elvs_stars_belly_circlet.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_twisty_hoops1": {
+"id": "elvs_twisty_hoops1",
+"name": "twisty_hoops1",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 4608,
+"thumb": "thumbs/elvs_twisty_hoops1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"jaldmic_ankh_collar": {
+"id": "jaldmic_ankh_collar",
+"name": "Ank_Collar",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 1082,
+"thumb": "thumbs/jaldmic_ankh_collar.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"jaldmic_no_heart_enchanted_gemstone": {
+"id": "jaldmic_no_heart_enchanted_gemstone",
+"name": "care_bears_no_heart_enchanted_gemstone",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 3445,
+"thumb": "thumbs/jaldmic_no_heart_enchanted_gemstone.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"punkduck_bracelet_infinity_love": {
+"id": "punkduck_bracelet_infinity_love",
+"name": "Infinity-Love-Bracelet",
+"slot": "wrist",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": null,
+"verts": 13205,
+"thumb": "thumbs/punkduck_bracelet_infinity_love.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"punkduck_brass_circlet_crown": {
+"id": "punkduck_brass_circlet_crown",
+"name": "brass_circlet_crown",
+"slot": "hat",
+"cats": [
+"athletic",
+"everyday"
+],
+"g": "f",
+"len": null,
+"verts": 3405,
+"thumb": "thumbs/punkduck_brass_circlet_crown.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"punkduck_makehuman_medal": {
+"id": "punkduck_makehuman_medal",
+"name": "MakeHuman-Medal",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 1146,
+"thumb": "thumbs/punkduck_makehuman_medal.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"punkduck_necklace_native_american_fashion": {
+"id": "punkduck_necklace_native_american_fashion",
+"name": "NamFashionNecklace",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 4762,
+"thumb": "thumbs/punkduck_necklace_native_american_fashion.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"punkduck_pearl_chain_earrings": {
+"id": "punkduck_pearl_chain_earrings",
+"name": "pearl-chain-earrings",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 1526,
+"thumb": "thumbs/punkduck_pearl_chain_earrings.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"punkduck_spike_collar": {
+"id": "punkduck_spike_collar",
+"name": "spike_collar",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 2693,
+"thumb": "thumbs/punkduck_spike_collar.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"punkduck_twisted_pearl_necklace": {
+"id": "punkduck_twisted_pearl_necklace",
+"name": "twisted-pearl-necklace",
+"slot": "ears",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 28923,
+"thumb": "thumbs/punkduck_twisted_pearl_necklace.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"wojackowl_belly_piercing": {
+"id": "wojackowl_belly_piercing",
+"name": "Belly Piercing",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 717,
+"thumb": "thumbs/wojackowl_belly_piercing.png",
+"license": "CC-BY",
 "author": "MakeHuman"
 },
 "cortu_cargo_pants": {
@@ -5468,6 +6004,365 @@
 "verts": 4158,
 "thumb": "thumbs/toigo_leg_warmer_socks.png",
 "license": "CC0",
+"author": "MakeHuman"
+},
+"elvs_double_handkerchief_halter_dress": {
+"id": "elvs_double_handkerchief_halter_dress",
+"name": "doublechiefhalterdress1",
+"slot": "full",
+"cats": [
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 21648,
+"thumb": "thumbs/elvs_double_handkerchief_halter_dress.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_fringe_hippy_dress": {
+"id": "elvs_fringe_hippy_dress",
+"name": "elvs_fringe_dress1",
+"slot": "full",
+"cats": [
+"formal",
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 9633,
+"thumb": "thumbs/elvs_fringe_hippy_dress.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_fringe_leather_dress": {
+"id": "elvs_fringe_leather_dress",
+"name": "elvs_leather_fringedress1",
+"slot": "full",
+"cats": [
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 15153,
+"thumb": "thumbs/elvs_fringe_leather_dress.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_fringe_off_shoulder_dress": {
+"id": "elvs_fringe_off_shoulder_dress",
+"name": "elvs_offshoulder_fringedress2_p",
+"slot": "full",
+"cats": [
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 21266,
+"thumb": "thumbs/elvs_fringe_off_shoulder_dress.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_halter_dress_knee_length": {
+"id": "elvs_halter_dress_knee_length",
+"name": "elvs_short_halterdress1",
+"slot": "full",
+"cats": [
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 9528,
+"thumb": "thumbs/elvs_halter_dress_knee_length.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_halter_dress_long": {
+"id": "elvs_halter_dress_long",
+"name": "elvs_long_halterdress1",
+"slot": "full",
+"cats": [
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 15755,
+"thumb": "thumbs/elvs_halter_dress_long.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_halter_dress_mini": {
+"id": "elvs_halter_dress_mini",
+"name": "elvs_mini_halterdress",
+"slot": "full",
+"cats": [
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 15240,
+"thumb": "thumbs/elvs_halter_dress_mini.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_halter_dress_tiered": {
+"id": "elvs_halter_dress_tiered",
+"name": "tieredhalterdress1",
+"slot": "full",
+"cats": [
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 20871,
+"thumb": "thumbs/elvs_halter_dress_tiered.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_50s_updo": {
+"id": "elvs_50s_updo",
+"name": "elv_50supdo1",
+"slot": "hair",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": "medium",
+"verts": 2763,
+"thumb": "thumbs/elvs_50s_updo.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_ashley_may_hair": {
+"id": "elvs_ashley_may_hair",
+"name": "elvs_ashley_mayhair1",
+"slot": "hair",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": "short",
+"verts": 8208,
+"thumb": "thumbs/elvs_ashley_may_hair.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_braid_bun": {
+"id": "elvs_braid_bun",
+"name": "elvs_braid_bun_q1",
+"slot": "hair",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": "long",
+"verts": 11029,
+"thumb": "thumbs/elvs_braid_bun.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_daisy_hair": {
+"id": "elvs_daisy_hair",
+"name": "elvs_daisyhair1",
+"slot": "hair",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": "long",
+"verts": 6721,
+"thumb": "thumbs/elvs_daisy_hair.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_katherine_hair": {
+"id": "elvs_katherine_hair",
+"name": "elvs_katherinehair1",
+"slot": "hair",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": "short",
+"verts": 5050,
+"thumb": "thumbs/elvs_katherine_hair.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_keylth_hair": {
+"id": "elvs_keylth_hair",
+"name": "elvs_keylth_hair_m1",
+"slot": "hair",
+"cats": [
+"everyday"
+],
+"g": "m",
+"len": "medium",
+"verts": 3776,
+"thumb": "thumbs/elvs_keylth_hair.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_short_daisy_hair": {
+"id": "elvs_short_daisy_hair",
+"name": "elvs_short_daisyh1",
+"slot": "hair",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": "short",
+"verts": 3673,
+"thumb": "thumbs/elvs_short_daisy_hair.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_that_80s_babe_hair": {
+"id": "elvs_that_80s_babe_hair",
+"name": "elvs_that80sbabe_m1",
+"slot": "hair",
+"cats": [
+"everyday"
+],
+"g": "m",
+"len": "long",
+"verts": 5968,
+"thumb": "thumbs/elvs_that_80s_babe_hair.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_slouchy_beanie1": {
+"id": "elvs_slouchy_beanie1",
+"name": "elvs_beanie_slouch",
+"slot": "hat",
+"cats": [
+"athletic",
+"everyday"
+],
+"g": "u",
+"len": null,
+"verts": 684,
+"thumb": "thumbs/elvs_slouchy_beanie1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_goth_statement_necklace1": {
+"id": "elvs_goth_statement_necklace1",
+"name": "elvs_goth_neckdrape2",
+"slot": "neck",
+"cats": [
+"athletic",
+"everyday",
+"formal",
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 37463,
+"thumb": "thumbs/elvs_goth_statement_necklace1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_caesar_sandals1": {
+"id": "elvs_caesar_sandals1",
+"name": "elvs_mh_cesaersandalf1",
+"slot": "shoes",
+"cats": [
+"everyday"
+],
+"g": "f",
+"len": null,
+"verts": 91058,
+"thumb": "thumbs/elvs_caesar_sandals1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_wedge_tall_boots1": {
+"id": "elvs_wedge_tall_boots1",
+"name": "slouchbootwedgey_feather",
+"slot": "shoes",
+"cats": [
+"everyday",
+"party"
+],
+"g": "u",
+"len": null,
+"verts": 60367,
+"thumb": "thumbs/elvs_wedge_tall_boots1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_halter_style_pantsuit1": {
+"id": "elvs_halter_style_pantsuit1",
+"name": "halterpantsuit4",
+"slot": "full",
+"cats": [
+"formal",
+"party"
+],
+"g": "f",
+"len": null,
+"verts": 9807,
+"thumb": "thumbs/elvs_halter_style_pantsuit1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_lace_panty": {
+"id": "elvs_lace_panty",
+"name": "scallopundies",
+"slot": "under",
+"cats": [
+"party",
+"sleep"
+],
+"g": "f",
+"len": null,
+"verts": 6371,
+"thumb": "thumbs/elvs_lace_panty.png",
+"license": "CC0",
+"author": "MakeHuman"
+},
+"elvs_bandeau_swimwear_top_1": {
+"id": "elvs_bandeau_swimwear_top_1",
+"name": "elv_bandeu_gathered_top1",
+"slot": "swim",
+"cats": [
+"swim"
+],
+"g": "f",
+"len": null,
+"verts": 21850,
+"thumb": "thumbs/elvs_bandeau_swimwear_top_1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_camisole1": {
+"id": "elvs_camisole1",
+"name": "minibowcamisole",
+"slot": "under",
+"cats": [
+"party",
+"sleep"
+],
+"g": "f",
+"len": null,
+"verts": 25853,
+"thumb": "thumbs/elvs_camisole1.png",
+"license": "CC-BY",
+"author": "MakeHuman"
+},
+"elvs_swimwear_micro_shorts": {
+"id": "elvs_swimwear_micro_shorts",
+"name": "elv_microshorts1",
+"slot": "swim",
+"cats": [
+"swim"
+],
+"g": "f",
+"len": null,
+"verts": 4607,
+"thumb": "thumbs/elvs_swimwear_micro_shorts.png",
+"license": "CC-BY",
 "author": "MakeHuman"
 }
 }
