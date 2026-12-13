@@ -24,3 +24,21 @@ p = f'{GAME}/export_presets.cfg'; s = open(p).read()
 s = re.sub(r'^exclude_filter=".*"$', f'exclude_filter="{filt}"', s, count=1, flags=re.M)
 open(p, 'w').write(s)
 print('wearables excluded from APK:', len(unused), 'kept:', len(ward))
+
+# furniture, floor/wall and character textures: lossy WebP as well (they were lossless / ETC2 and made
+# up ~375 MB of the APK). Floors/walls capped at 1024 px. Only textures on screen are in memory.
+def lossy(imp, limit=0, q=0.8):
+    s = open(imp).read()
+    if 'importer="texture"' not in s: return False
+    s2 = re.sub(r'^compress/mode=\d+$', 'compress/mode=1', s, flags=re.M)
+    s2 = re.sub(r'^compress/lossy_quality=.*$', f'compress/lossy_quality={q}', s2, flags=re.M)
+    if 'compress/lossy_quality=' not in s2: s2 = s2.replace('compress/mode=1', f'compress/mode=1\ncompress/lossy_quality={q}')
+    s2 = re.sub(r'^detect_3d/compress_to=\d+$', 'detect_3d/compress_to=0', s2, flags=re.M)  # don't flip back to VRAM on 3D use
+    if limit: s2 = re.sub(r'^process/size_limit=\d+$', f'process/size_limit={limit}', s2, flags=re.M)
+    if s2 != s: open(imp, 'w').write(s2); return True
+    return False
+m = 0
+for folder, limit in (('props', 0), ('tex', 1024), ('chars', 0)):
+    for imp in glob.glob(f'{GAME}/assets/{folder}/**/*.import', recursive=True):
+        if imp.endswith(('.png.import', '.jpg.import')) and 'makeup_mask' not in imp: m += lossy(imp, limit)
+print('other texture imports switched to lossy:', m)

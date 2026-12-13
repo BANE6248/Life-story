@@ -3,23 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3uf667w0lk8k"
-path.s3tc="res://.godot/imported/grey.png-ca7d742f9d734060d5c1b76a7c7aff54.s3tc.ctex"
-path.etc2="res://.godot/imported/grey.png-ca7d742f9d734060d5c1b76a7c7aff54.etc2.ctex"
+path="res://.godot/imported/grey.png-ca7d742f9d734060d5c1b76a7c7aff54.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/chars/eyes/grey.png"
-dest_files=["res://.godot/imported/grey.png-ca7d742f9d734060d5c1b76a7c7aff54.s3tc.ctex", "res://.godot/imported/grey.png-ca7d742f9d734060d5c1b76a7c7aff54.etc2.ctex"]
+dest_files=["res://.godot/imported/grey.png-ca7d742f9d734060d5c1b76a7c7aff54.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.8
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

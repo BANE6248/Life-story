@@ -62,6 +62,13 @@ func _auto_shot(a: Dictionary) -> void:
 	elif ui == "objpie":
 		var s = G.sim_by_id(G.S.selId); var lot = G.curLot()
 		for o in lot.objects: if o.type == a.get("obj", "fridge"): hud.obj_menu(get_viewport().get_visible_rect().size / 2, s, o); break
+	# press="New Game|Done|OK|Starter": tap visible buttons whose text contains each label, in order (end-to-end flows)
+	if a.has("press"):
+		for lbl in a.press.split("|"):
+			var b := _find_button(hud, lbl)
+			print("PRESS ", lbl, " -> ", (b.text.replace("\n", " ") if b else "NOT FOUND"))
+			if b: b.pressed.emit()
+			await get_tree().create_timer(float(a.get("step", "2.5"))).timeout
 	if a.has("sel"): G.S.selId = G.hh_by_id(G.S.activeHH).members[int(a.sel)]
 	if a.has("focus"):
 		var s = G.sim_by_id(G.S.selId); rig.focus(Vector3(s.x, 0, s.y), float(a.focus)); rig._smooth_t = rig.target
@@ -69,6 +76,15 @@ func _auto_shot(a: Dictionary) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(a.out); print("SAVED ", a.out)
 	get_tree().quit()
+
+func _find_button(n: Node, lbl: String) -> Button:
+	# last match wins: the newest modal is added last, so its buttons take priority
+	var found: Button = null
+	for c in n.get_children():
+		if c is Button and c.is_visible_in_tree() and lbl.to_lower() in c.text.to_lower(): found = c
+		var sub := _find_button(c, lbl)
+		if sub: found = sub
+	return found
 
 func _cmd_args() -> Dictionary:
 	var a := {}

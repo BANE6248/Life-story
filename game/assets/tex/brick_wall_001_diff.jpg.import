@@ -3,23 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm6a8ve67um65"
-path.s3tc="res://.godot/imported/brick_wall_001_diff.jpg-3b1b47827c5f65091ae8dd22f3967dcd.s3tc.ctex"
-path.etc2="res://.godot/imported/brick_wall_001_diff.jpg-3b1b47827c5f65091ae8dd22f3967dcd.etc2.ctex"
+path="res://.godot/imported/brick_wall_001_diff.jpg-3b1b47827c5f65091ae8dd22f3967dcd.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/tex/brick_wall_001_diff.jpg"
-dest_files=["res://.godot/imported/brick_wall_001_diff.jpg-3b1b47827c5f65091ae8dd22f3967dcd.s3tc.ctex", "res://.godot/imported/brick_wall_001_diff.jpg-3b1b47827c5f65091ae8dd22f3967dcd.etc2.ctex"]
+dest_files=["res://.godot/imported/brick_wall_001_diff.jpg-3b1b47827c5f65091ae8dd22f3967dcd.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.8
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
@@ -38,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=1024
 detect_3d/compress_to=0

@@ -3,23 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cskkyr0ke6dqu"
-path.s3tc="res://.godot/imported/pores_n.png-9e5e68e09b2ec33f8f958bae5179284b.s3tc.ctex"
-path.etc2="res://.godot/imported/pores_n.png-9e5e68e09b2ec33f8f958bae5179284b.etc2.ctex"
+path="res://.godot/imported/pores_n.png-9e5e68e09b2ec33f8f958bae5179284b.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/chars/pores_n.png"
-dest_files=["res://.godot/imported/pores_n.png-9e5e68e09b2ec33f8f958bae5179284b.s3tc.ctex", "res://.godot/imported/pores_n.png-9e5e68e09b2ec33f8f958bae5179284b.etc2.ctex"]
+dest_files=["res://.godot/imported/pores_n.png-9e5e68e09b2ec33f8f958bae5179284b.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.8
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
