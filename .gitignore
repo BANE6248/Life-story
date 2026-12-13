@@ -8,3 +8,4 @@ __pycache__/
 *.log
 legacy/web/public/game.js
 legacy/web/node_modules/
+game/assets/wear/
