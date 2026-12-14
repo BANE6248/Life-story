@@ -5,6 +5,10 @@ config/name="Life Story"
 run/main_scene="res://scenes/game.tscn"
 run/max_fps=60
 config/icon="res://icon.png"
+boot_splash/bg_color=Color(1, 0.933, 0.961, 1)
+boot_splash/image="res://assets/ui/boot.png"
+boot_splash/stretch_mode=4
+boot_splash/use_filter=true
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]

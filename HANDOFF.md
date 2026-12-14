@@ -33,7 +33,7 @@ Use the personal cloud environment **life-story** (it allows `files2.makehumanco
 - Before sending, test the packaged build like the phone runs it: `godot --headless --path game --export-pack "Android" /tmp/a.pck`, then from an empty folder `xvfb-run -a godot --main-pack /tmp/a.pck -- out=/tmp/x.png wait=4 'press=New Game|Done|OK|Furnished' step=5`.
 - The upload limit for sending files to David is **400 MiB**. Alpha 0.1.3 is 350 MiB (clothing textures WebP q0.65, props/floors/chars WebP).
 - The signing key lives only in this container (`~/lifestory.jks`). A new container makes a new key, and David must uninstall before installing a build signed with a different key.
-- Released: 0.1-alpha (versionCode 1, crashed on New Game), 0.1.1-alpha (versionCode 2), 0.1.2-alpha (versionCode 3, 2026-12-14, unplayable: menu lag), 0.1.3-alpha (versionCode 4, 2026-12-14, performance).
+- Released: 0.1-alpha (versionCode 1, crashed on New Game), 0.1.1-alpha (versionCode 2), 0.1.2-alpha (versionCode 3, 2026-12-14, unplayable: menu lag), 0.1.3-alpha (versionCode 4, 2026-12-14, performance), 0.1.4-alpha (versionCode 5, 2026-12-14, loading bars, readable UI, hair).
 
 ## Testing / screenshots (no GPU; lavapipe software Vulkan)
 `game/tests/gshot.sh out.png quick wait=6 [focus=5] [sel=1] [hour=20] [dump] [stats] [ui=cas|casnew|phone|map|menu|buy|build|pie|objpie|mini:<kind>] [zoom=face] [tab=makeup] [press="New Game|Done|OK"] [cam=yaw,pitch,dist]`
@@ -71,8 +71,18 @@ Use the personal cloud environment **life-story** (it allows `files2.makehumanco
 - `mesh_lod_threshold` per quality; glow only on High on mobile; off-screen sims skip animation (`VisibleOnScreenNotifier3D` in SimView); sun/sky updated once per game minute; small objects cast no shadows.
 - Test hook `tris` prints triangles per object (largest first).
 
+## Done (2026-12-14, alpha 0.1.4: loading bars, readable UI, hair)
+- **UI scale**: the 1280x640 layout canvas is no longer stretched to the screen. `UIK.apply_scale` sizes it from the physical screen height (~165 units per inch, like dp; a phone landscape canvas is ~470 units tall, about 1008x470 on the S22) times the Text size pref (`UIK.UI_MUL`, stored in `user://prefs.cfg`, not in saves). Design every screen for ~1000x470. Test override: `uih=<height>`.
+- **Font weights were never applied**: `variation_opentype` needs the numeric tag (`TextServer.name_to_tag("wght")`); the string key was ignored, so Nunito rendered at its ExtraLight default. Fixed in `UIK.make_theme`. Min sizes: body 18, Small 15, rich 17.
+- `UIK.tile(emoji, word, cb)`: labelled square buttons (HUD mode row bottom-right, CAS tools). Camera buttons are a column under the clock. Buy/build hide the mode row and show a Done tile; the hint sits in a pill.
+- Pie menu: two columns either side of the title, clamped to the screen.
+- **Loading**: `LoadingScreen` (`scripts/ui/loading.gd`, `Game.I.loading`): begin/step/frame/end. `LotWorld.build_lot_async` spreads lot building over frames (objects in 25 ms batches, one SimView per step); `Game._on_lot_entered` uses it, and `_process` skips ticks while `world.building`. `Hud.open_cas` is async with a bar. Boot splash `assets/ui/boot.png`. Test: `ui=loading`; test hooks wait for loading (`_await_loaded`).
+- **Hair**: wrap diffuse, low specular (Godot scales grazing env reflection by 50*F0, which caused the grey metal look), saturation boost, per-texture brightness normalisation (`CharAssets.hair_lum` → `lum_norm`), CAS ambient mostly warm (blue sky turned blonde khaki). Colour swatches moved above the style grid; `Looks.HAIR_FUN` dye colours. `shadows_disabled` on hair turned it black in the 3-light CAS studio (Mobile renderer): don't.
+- Test hooks: `hairc=<hex> hairs=<style>` with `ui=cas`; `tm=filmic|aces` (CAS tonemapper).
+- **Testing gotchas**: a new `class_name` needs `godot --headless --path game --import` before runs; Forward+ under lavapipe can deadlock compiling a changed shader (idle at ~6% CPU): use `GARGS="--rendering-method mobile"` (what the phone runs).
+
 ## Next steps
-1. Feedback from David on 0.1.3 (is it smooth now? which screens lag, heat).
+1. Feedback from David on 0.1.4 (text size, loading, hair).
 2. Performance: sim bodies are now the biggest cost (~11k tris each plus hair/clothes, all casting shadows); consider a lower-poly body LOD for far zoom, shadow-only proxies, and merging static furniture meshes per material (~340 draw calls on the starter lot).
 3. Not screen-tested yet: dates, clubs meeting, school day for children, pregnancy/birth, aging up, pets (placeholder procedural models). CC0 animated dogs exist on GitHub: Quaternius "Ultimate Animated Animals" (Husky, Shiba Inu, plus Fox, Deer, Stag, Horse, Wolf, Cow… for expansion wildlife) as glTF in `benjaminpjones/catch-the-animal` (`models/glTF/`) and `mpark070/blender-render-farm` (`studio/blender/animals/`, license file says CC0). Low-poly style; no cat found yet.
 4. Visual: neighbour facades basic; teens use adult scale .96.

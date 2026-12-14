@@ -8,6 +8,8 @@ const NEED_N := {"hunger": ["🍔", "Hunger"], "energy": ["⚡", "Energy"], "bla
 const SELF_ACTS := [["self_pushups", "Do Push-Ups", "💪"], ["self_situps", "Do Sit-Ups", "🤸"], ["self_jog", "Go Jogging", "🏃"], ["self_meditate", "Meditate", "🧘"], ["self_cry", "Have a Good Cry", "😢"], ["self_calm", "Calm Down", "😮‍💨"], ["self_homework", "Do Homework", "📝"], ["self_phone", "Browse Phone", "📱"], ["self_dance", "Dance Solo", "💃"], ["self_daydream", "Daydream", "💭"]]
 const MINI_N := {"cook": ["👩‍🍳", "Cooking"], "fish": ["🎣", "Fishing"], "garden": ["🌷", "Gardening"], "workout": ["🏋️", "Workout"], "rhythm": ["🎵", "Music"], "dance": ["💃", "Dance"], "paint": ["🎨", "Painting"], "repair": ["🔧", "Repair"], "quiz": ["📝", "Homework"], "arcade": ["🕹️", "Video Game"], "mix": ["🍸", "Mixology"], "darts": ["🎯", "Darts"], "pool": ["🎱", "Pool"], "chess": ["♟️", "Chess"], "cards": ["🃏", "Cards"], "hoops": ["🏀", "Hoops"], "shift": ["💼", "Work Shift"], "date": ["💞", "Date"]}
 
+var modes_row: Control
+var bb_done: Button
 var root: Control
 var live: Control
 var hhbar: HBoxContainer
@@ -75,7 +77,10 @@ func _build_live() -> void:
 	var modes := UIK.hbox([], 6)
 	for m in [["🛋️", "Buy", "buy"], ["🔨", "Build", "build"], ["👗", "Style", "cas"], ["🗺️", "Map", "map"], ["📱", "Phone", "phone"], ["☰", "Menu", "menu"]]:
 		modes.add_child(UIK.tile(m[0], m[1], func(): _mode_btn(m[2])))
-	live.add_child(modes); UIK.pin(modes, Control.PRESET_BOTTOM_RIGHT, Vector2(-12, -10))
+	live.add_child(modes); UIK.pin(modes, Control.PRESET_BOTTOM_RIGHT, Vector2(-12, -10)); modes_row = modes
+	# buy/build replace the mode row with one Done tile (the catalog bar needs the width)
+	bb_done = UIK.tile("✔", "Done", func(): Game.I.set_mode("live")); bb_done.visible = false
+	live.add_child(bb_done); UIK.pin(bb_done, Control.PRESET_BOTTOM_RIGHT, Vector2(-12, -10))
 	# camera (right column under the clock)
 	var camb := UIK.vbox([], 6)
 	for c in [["⟲", func(): Game.I.rig.yaw -= PI / 4], ["⟳", func(): Game.I.rig.yaw += PI / 4], ["🧱", _cycle_walls], ["🎯", _focus_sel]]:
@@ -140,6 +145,7 @@ func on_mode(m: String, prev: String) -> void:
 	close_pie()
 	if prev in ["buy", "build"] and not (m in ["buy", "build"]): buybuild.close()
 	simpanel.visible = m == "live"; queue_box.visible = m == "live"
+	modes_row.visible = m == "live"; bb_done.visible = m in ["buy", "build"]
 	if m in ["buy", "build"]: buybuild.open(m)
 	live.visible = m in ["live", "buy", "build"]
 
@@ -371,22 +377,35 @@ func close_pie() -> void:
 func pie(sp: Vector2, title: String, items: Array) -> void:
 	close_pie()
 	pie_layer.mouse_filter = Control.MOUSE_FILTER_STOP
-	var bg := ColorRect.new(); bg.color = Color(0, 0, 0, .12); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); pie_layer.add_child(bg)
+	var bg := ColorRect.new(); bg.color = Color(.12, .04, .08, .3); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); pie_layer.add_child(bg)
 	bg.gui_input.connect(func(e): if _is_tap(e): close_pie())
 	var vs := root.get_viewport_rect().size
-	var n := items.size(); var R := minf(150.0, 70.0 + n * 10.0)
-	var c := Vector2(clampf(sp.x, R * 1.2 + 110, vs.x - R * 1.2 - 110), clampf(sp.y, R * .85 + 40, vs.y - R * .85 - 40))
-	var t := UIK.panel(UIK.lbl(title, "Bold", 16), Color(UIK.INK, .88)); (t.get_child(0) as Label).add_theme_color_override("font_color", Color.WHITE)
-	pie_layer.add_child(t); t.reset_size(); t.position = c - t.size / 2
+	var n := items.size()
+	# two columns either side of the title (a ring of big buttons overlapped once text got larger)
+	var t := UIK.panel(UIK.lbl(title, "Bold", 18), Color(UIK.INK, .88)); (t.get_child(0) as Label).add_theme_color_override("font_color", Color.WHITE)
+	pie_layer.add_child(t); t.reset_size()
+	var btns: Array[Button] = []
 	for i in n:
 		var it: Dictionary = items[i]
-		var a := -PI / 2 + float(i) / n * TAU
 		var b := UIK.btn("%s %s" % [it.get("i", ""), it.n], func():
 			if not it.get("keep"): close_pie()
 			it.fn.call(), "Sel" if it.get("cat") else "")
-		b.add_theme_font_size_override("font_size", 16); b.custom_minimum_size.y = 44
-		pie_layer.add_child(b); b.reset_size()
-		var pos := c + Vector2(cos(a) * R * 1.2, sin(a) * R * .85) - b.size / 2
+		b.add_theme_font_size_override("font_size", 18); b.custom_minimum_size.y = 48
+		pie_layer.add_child(b); b.reset_size(); btns.append(b)
+	var nl := int(ceil(n / 2.0)); var gap := 8.0; var rowh := 48.0 + gap
+	var wl := 0.0; var wr := 0.0
+	for i in n:
+		if i < nl: wl = maxf(wl, btns[i].size.x)
+		else: wr = maxf(wr, btns[i].size.x)
+	var colh := nl * rowh - gap
+	var half := t.size.x / 2 + 14
+	var c := Vector2(clampf(sp.x, wl + half + 10, vs.x - wr - half - 10), clampf(sp.y, colh / 2 + 10, vs.y - colh / 2 - 10))
+	t.position = c - t.size / 2
+	for i in n:
+		var b := btns[i]; var left := i < nl; var row := i if left else i - nl
+		var rows := nl if left else n - nl
+		var y := c.y - (rows * rowh - gap) / 2 + row * rowh
+		var pos := Vector2(c.x - half - b.size.x if left else c.x + half, y)
 		b.position = c - b.size / 2; b.modulate.a = 0
 		var tw := b.create_tween().set_parallel(); tw.tween_property(b, "position", pos, .16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(i * .015); tw.tween_property(b, "modulate:a", 1.0, .12).set_delay(i * .015)
 	Sfx.play("pop")
