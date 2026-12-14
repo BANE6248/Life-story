@@ -33,6 +33,7 @@ func _ready() -> void:
 func _auto_shot(a: Dictionary) -> void:
 	if a.has("hour") and G.S is Dictionary and G.S.has("t"): G.S.t = G.day_of(G.S.t) * G.DAY + float(a.hour) * 60.0
 	if a.has("speed"): G.S.speed = int(a.speed)
+	if a.has("job"): G.sim_by_id(G.S.selId).job = {"id": a.job, "lvl": 0, "perf": 0, "tone": "normal"}
 	if a.has("cam"):
 		var c = a.cam.split_floats(","); rig.yaw = deg_to_rad(c[0]); rig.pitch = deg_to_rad(c[1]); rig.dist = c[2]
 	var t := float(a.get("wait", "3"))

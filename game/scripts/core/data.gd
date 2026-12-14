@@ -55,6 +55,12 @@ func _ready() -> void:
 		var d: Dictionary = OBJ[id]
 		for f in ["w", "d", "price"]:
 			if d.has(f): d[f] = int(d[f])
+	# career work days are matched with Array.has(int), which never equals a JSON float (1 != 1.0 there):
+	# without this nobody ever went to work
+	for id in CAREERS:
+		var c: Dictionary = CAREERS[id]
+		c.days = c.days.map(func(x): return int(x))
+		c.start = int(c.start)
 
 func _bind_fns(v) -> void:
 	if v is Dictionary:
