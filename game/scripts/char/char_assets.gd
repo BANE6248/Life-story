@@ -28,6 +28,26 @@ static func tex(path: String) -> Texture2D:
 	if not _tex.has(path): _tex[path] = load(path) if ResourceLoader.exists(path) else null
 	return _tex[path]
 
+static var _lum := {}
+## mean red channel of a hair texture's opaque texels (hair shaders read colour structure from .r); used to normalise
+## dark textures so a chosen hair colour looks the same on every style
+static func hair_lum(path: String) -> float:
+	if _lum.has(path): return _lum[path]
+	var m := .5
+	var t := tex(path)
+	if t:
+		var img := t.get_image()
+		if img:
+			if img.is_compressed(): img.decompress()
+			img = img.duplicate(); img.convert(Image.FORMAT_RGBA8); img.resize(48, 48, Image.INTERPOLATE_BILINEAR)
+			var sum := 0.0; var n := 0
+			for y in 48:
+				for x in 48:
+					var c := img.get_pixel(x, y)
+					if c.a > .5: sum += c.r; n += 1
+			if n > 20: m = sum / n
+	_lum[path] = clampf(m, .08, 1.0); return _lum[path]
+
 static func skin_texture(look: Dictionary) -> Texture2D:
 	var g := "m" if look.get("gender", "f") == "m" else "f"
 	if look.get("_age", "") == "elder": g += "_old"
@@ -111,7 +131,7 @@ static func proxy_material(it: Dictionary) -> Material:
 	if is_hair:
 		if _hair_shader == null: _hair_shader = load("res://shaders/hair.gdshader")
 		m.shader = _hair_shader
-		m.set_shader_parameter("color_root", Color(sel.get("c1", "#3a2618")).darkened(0.25))
+		m.set_shader_parameter("color_root", Color(sel.get("c1", "#3a2618")).darkened(0.12))
 		m.set_shader_parameter("color_tip", Color(sel.get("c2", sel.get("c1", "#3a2618"))) if sel.get("ombre", false) else Color(sel.get("c1", "#3a2618")))
 	else:
 		if _cloth_shader == null: _cloth_shader = load("res://shaders/cloth.gdshader")
@@ -123,6 +143,7 @@ static func proxy_material(it: Dictionary) -> Material:
 		m.set_shader_parameter("use_alpha", G.truthy(mi.get("alpha", false)))
 	var d: String = item.dir
 	if mi.has("diffuse"): m.set_shader_parameter("albedo_tex", tex(d + mi.diffuse))
+	if is_hair and mi.has("diffuse"): m.set_shader_parameter("lum_norm", .62 / hair_lum(d + mi.diffuse))
 	if mi.has("normal"): m.set_shader_parameter("normal_tex", tex(d + mi.normal)); m.set_shader_parameter("use_normal", true)
 	if mi.has("ao"): m.set_shader_parameter("ao_tex", tex(d + mi.ao)); m.set_shader_parameter("use_ao", true)
 	_mats[key] = m

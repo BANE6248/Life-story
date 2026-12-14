@@ -258,7 +258,7 @@ static func open_map(hud: Hud) -> void:
 		var ic: String = ("🏡" if l.ownerHH == G.S.activeHH else ("🏠" if own else "🪧")) if l.type == "home" else D.LOT_TYPES[l.type].i
 		var nm: String = ((own.name + (" (You)" if l.ownerHH == G.S.activeHH else "")) if own else "For Sale") if l.type == "home" else l.name
 		var b := UIK.btn("%s %s" % [ic, nm], func(): lot_info(hud, l), "Sel" if l.id == G.S.lotId else ("Pri" if l.get("ownerHH") == G.S.activeHH else ""))
-		b.add_theme_font_size_override("font_size", 13); map.add_child(b); b.reset_size(); b.position = Vector2(pos[0] / 100.0 * 820, pos[1] / 100.0 * 420) - b.size / 2
+		b.add_theme_font_size_override("font_size", 16); map.add_child(b); b.reset_size(); b.position = Vector2(pos[0] / 100.0 * 820, pos[1] / 100.0 * 420) - b.size / 2
 		b.position = b.position.clamp(Vector2(4, 4), Vector2(816, 416) - b.size)
 		# nudge labels apart so neighbouring venues don't overlap
 		for _i in 8:
@@ -334,9 +334,11 @@ static func pick_venue(hud: Hud, cb: Callable) -> void:
 static func open_menu(hud: Hud) -> void:
 	var st: Dictionary = G.S.settings
 	var b := UIK.vbox([], 10)
-	b.add_child(UIK.hbox([UIK.btn("💾 Save", func(): save_slots(hud, true), "Pri"), UIK.btn("📂 Load", func(): save_slots(hud, false)), UIK.btn("📜 Notifications", func(): log_view(hud)), UIK.btn("❓ How to Play", func(): help(hud))]))
+	var top := HFlowContainer.new(); top.add_theme_constant_override("h_separation", 8); top.add_theme_constant_override("v_separation", 8)
+	for x in [UIK.btn("💾 Save", func(): save_slots(hud, true), "Pri"), UIK.btn("📂 Load", func(): save_slots(hud, false)), UIK.btn("📜 Notifications", func(): log_view(hud)), UIK.btn("❓ How to Play", func(): help(hud))]: top.add_child(x)
+	b.add_child(top)
 	b.add_child(UIK.lbl("Settings", "Bold"))
-	var f := HFlowContainer.new()
+	var f := HFlowContainer.new(); f.add_theme_constant_override("h_separation", 8); f.add_theme_constant_override("v_separation", 8)
 	var rr := func(): hud.close_modal(); open_menu(hud)
 	f.add_child(UIK.btn("🔊 Sound: %s" % ("ON" if st.sound else "OFF"), func(): st.sound = not st.sound; rr.call()))
 	f.add_child(UIK.btn("🧠 Free Will: %s" % ("ON" if st.freeWill else "OFF"), func(): st.freeWill = not st.freeWill; rr.call()))
@@ -344,6 +346,7 @@ static func open_menu(hud: Hud) -> void:
 	f.add_child(UIK.btn("🎮 Mini-games: %s" % ("ON" if st.get("minigames", true) else "OFF"), func(): st.minigames = not st.get("minigames", true); rr.call()))
 	f.add_child(UIK.btn("🎨 Graphics: %s" % ["Low", "Medium", "High"][int(st.get("quality", 1))], func(): st.quality = (int(st.get("quality", 1)) + 1) % 3; Game.I.world.set_quality(st.quality); rr.call()))
 	f.add_child(UIK.btn("💾 Autosave: %s" % ("ON" if st.autosave else "OFF"), func(): st.autosave = not st.autosave; rr.call()))
+	f.add_child(UIK.btn("🔠 Text size: %s" % UIK.UI_SIZES[int(UIK.pref("size", 0))], func(): UIK.cycle_ui_size(hud.get_tree()); rr.call()))
 	b.add_child(f)
 	b.add_child(UIK.lbl("Cheats", "Bold"))
 	b.add_child(UIK.hbox([UIK.btn("💰 +§50,000", func(): G.hh_by_id(G.S.activeHH).funds += 50000; Sfx.play("buy")), UIK.btn("😊 Max Needs", func():

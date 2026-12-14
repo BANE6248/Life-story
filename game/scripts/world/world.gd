@@ -10,6 +10,7 @@ var sun: DirectionalLight3D
 var moon_fill: DirectionalLight3D
 var lot: Dictionary = {}
 var lot_root: Node3D
+var building := false   # build_lot_async in progress
 var struct_root: Node3D
 var ghost: Node3D
 var preview_root: Node3D
@@ -87,6 +88,45 @@ func _update_lamps(night: bool) -> void:
 		else: l.visible = false; l.light_energy = 0
 
 # ---------------- lot ----------------
+## Same as build_lot, spread over frames with progress reports so the loading bar keeps moving:
+## ground/walls, then objects in ~25 ms batches, then one SimView (avatar build + clothes fitting) per step.
+## progress.call(fraction, status_text) is called before each await.
+func build_lot_async(p_lot: Dictionary, progress: Callable) -> void:
+	building = true
+	progress.call(.05, "Laying out the lot")
+	await get_tree().process_frame
+	_clear_lot(p_lot)
+	_build_ground()
+	struct_root = Node3D.new(); lot_root.add_child(struct_root)
+	_build_floors(); _build_walls()
+	progress.call(.15, "Building walls and floors")
+	await get_tree().process_frame
+	var objs: Array = lot.objects; var t0 := Time.get_ticks_msec()
+	for i in objs.size():
+		add_obj(objs[i])
+		if Time.get_ticks_msec() - t0 > 25:
+			progress.call(.15 + .45 * float(i + 1) / objs.size(), "Furnishing (%d/%d)" % [i + 1, objs.size()])
+			await get_tree().process_frame; t0 = Time.get_ticks_msec()
+	set_time(G.S.t, true)
+	var here: Array = G.S.sims.filter(func(s): return not s.get("dead") and not s.get("offlot") and s.get("lotId") == lot.get("id") and not s.get("atWork"))
+	for i in here.size():
+		var s = here[i]
+		progress.call(.6 + .38 * float(i) / maxf(here.size(), 1), "Getting %s ready" % s.get("first", "everyone"))
+		await get_tree().process_frame
+		if not sim_views.has(s.id): var v := SimView.new(); lot_root.add_child(v); v.setup(s); sim_views[s.id] = v
+	progress.call(1.0, "Ready!")
+	building = false
+
+func _clear_lot(p_lot: Dictionary) -> void:
+	lot = p_lot
+	for c in lot_root.get_children(): c.queue_free()
+	obj_nodes.clear(); wall_segs.clear()
+	for k in sim_views: sim_views[k].queue_free()
+	sim_views.clear()
+	for k in pet_views: pet_views[k].queue_free()
+	pet_views.clear()
+	ghost = null; preview_root = null
+
 func build_lot(p_lot: Dictionary) -> void:
 	lot = p_lot
 	for c in lot_root.get_children(): c.queue_free()

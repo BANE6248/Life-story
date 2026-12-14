@@ -5,6 +5,7 @@ extends Node
 const SPEEDS := [0.0, 1.0, 3.0, 9.0]
 static var I: Game
 var world: LotWorld
+var loading: LoadingScreen
 var rig: CamRig
 var hud: Hud
 var mode := "title"          # title | live | buy | build | cas | mini
@@ -14,7 +15,8 @@ var slot := 0
 
 func _ready() -> void:
 	I = self
-	get_tree().root.theme = UIK.make_theme()
+	get_tree().root.theme = UIK.make_theme(); UIK.apply_scale(get_tree())
+	loading = LoadingScreen.new(); add_child(loading)
 	world = LotWorld.new(); add_child(world)
 	rig = CamRig.new(); world.add_child(rig); world.cam = rig.cam
 	rig.tapped.connect(_on_tap)
@@ -30,7 +32,12 @@ func _ready() -> void:
 	if args.has("out"): _auto_shot(args)
 
 ## test hook: godot --path . -- quick out=/tmp/x.png wait=3 speed=3 ui=phone|cas|buy|build|mini:cook|title cam=yaw,pitch,dist hour=20
+func _await_loaded() -> void:
+	await get_tree().process_frame
+	while world.building or loading.is_active(): await get_tree().process_frame
+
 func _auto_shot(a: Dictionary) -> void:
+	await _await_loaded()
 	if a.has("hour") and G.S is Dictionary and G.S.has("t"): G.S.t = G.day_of(G.S.t) * G.DAY + float(a.hour) * 60.0
 	if a.has("speed"): G.S.speed = int(a.speed)
 	if a.has("job"): G.sim_by_id(G.S.selId).job = {"id": a.job, "lvl": 0, "perf": 0, "tone": "normal"}
@@ -49,13 +56,18 @@ func _auto_shot(a: Dictionary) -> void:
 			var v: SimView = world.sim_views[id]; var sm = G.sim_by_id(id)
 			print("DBG view ", sm.first, " pos=", v.position, " sim=", Vector2(sm.x, sm.y), " proxies=", v.avatar.proxies.keys() if v.avatar else "none", " anim=", sm.anim, " clip=", v.cur_clip)
 	var ui: String = a.get("ui", "")
-	if ui == "phone": Phone.open(hud)
+	if ui == "loading": loading.begin("Going home…"); loading.step(.42, "Furnishing (21/48)"); await get_tree().create_timer(1.0).timeout
+	elif ui == "phone": Phone.open(hud)
 	elif ui == "map": Phone.open_map(hud)
 	elif ui == "menu": Phone.open_menu(hud)
 	elif ui == "cas":
-		set_mode("cas"); hud.open_cas({"mode": "edit", "simId": G.S.selId})
+		var cs = G.sim_by_id(G.S.selId)
+		if a.has("hairc"): cs.look.hair.c1 = "#" + a.hairc.trim_prefix("#")
+		if a.has("hairs"): cs.look.hair.style = a.hairs
+		print("DBG hair ", cs.look.hair)
+		set_mode("cas"); await hud.open_cas({"mode": "edit", "simId": G.S.selId})
 		hud.cas.zoom = a.get("zoom", "body"); hud.cas.tab = a.get("tab", "body"); hud.cas._render_right()
-	elif ui == "casnew": set_mode("cas"); hud.open_cas({"mode": "new"})
+	elif ui == "casnew": set_mode("cas"); await hud.open_cas({"mode": "new"})
 	elif ui == "buy" or ui == "build": set_mode(ui)
 	elif ui.begins_with("mini:"): hud.start_minigame([ui.substr(5), G.S.selId])
 	elif ui == "pie":
@@ -81,6 +93,7 @@ func _auto_shot(a: Dictionary) -> void:
 	if a.has("focus"):
 		var s = G.sim_by_id(G.S.selId); rig.focus(Vector3(s.x, 0, s.y), float(a.focus)); rig._smooth_t = rig.target
 	await get_tree().create_timer(float(a.get("wait2", "1.5"))).timeout
+	if ui != "loading": await _await_loaded()
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(a.out); print("SAVED ", a.out)
 	if a.has("stats"): print("DBG drawcalls=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " objects=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), " prims=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " nodes=", get_tree().get_node_count())
@@ -161,9 +174,15 @@ func load_slot(i: int) -> bool:
 	G.notify("Welcome back to the %s household!" % h.name, "🏡")
 	return true
 
+var _load_token := 0
+
 func _on_lot_entered(lot) -> void:
-	world.build_lot(lot)
+	_load_token += 1; var tok := _load_token
+	loading.begin("Visiting %s…" % lot.get("name", "the lot") if lot.get("ownerHH") != G.S.activeHH else "Going home…")
 	world.set_quality(int(G.S.settings.get("quality", 1)))
+	await world.build_lot_async(lot, func(p, txt): loading.step(p, txt))
+	if tok != _load_token: return   # another lot started loading meanwhile
+	loading.end()
 	rig.bounds = Rect2(-4, -4, lot.w + 8, lot.h + 8)
 	var s = G.sim_by_id(G.S.selId)
 	if s and s.get("lotId") == lot.id: rig.target = Vector3(s.x, 0, s.y); rig._smooth_t = rig.target
@@ -188,6 +207,7 @@ func set_mode(m: String) -> void:
 func _process(dt: float) -> void:
 	dt = minf(dt, .1)
 	if not (G.S is Dictionary) or G.S.get("lotId") == null: return
+	if world.building: return   # loading screen up: no sim ticks until the lot is built
 	var mult: float = SPEEDS[clampi(int(G.S.get("speed", 1)), 0, 3)]
 	if int(G.S.get("speed", 1)) == 3:
 		var act: Array = G.hhMembers({"hh": G.S.activeHH}).filter(func(s): return s.get("lotId") == G.S.lotId and not s.get("offlot") and s.age != "baby")

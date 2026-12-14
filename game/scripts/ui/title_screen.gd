@@ -25,8 +25,8 @@ func _ready() -> void:
 	var veil := ColorRect.new(); veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sh := Shader.new(); sh.code = "shader_type canvas_item; void fragment(){ float a = smoothstep(.62, 0., UV.x) * .78; COLOR = vec4(1.0, .93, .96, a); }"
 	var sm := ShaderMaterial.new(); sm.shader = sh; veil.material = sm; add_child(veil)
-	var v := UIK.vbox([], 14)
-	var logo := UIK.lbl("Life Story", "Title", 76); logo.add_theme_color_override("font_color", Color("#3b2733"))
+	var v := UIK.vbox([], 10)
+	var logo := UIK.lbl("Life Story", "Title", 64); logo.add_theme_color_override("font_color", Color("#3b2733"))
 	var tag := UIK.lbl("Live every chapter.", "", 22); tag.add_theme_color_override("font_color", UIK.ACCENT.darkened(.15))
 	v.add_child(logo); v.add_child(tag)
 	v.add_child(Control.new())
@@ -35,13 +35,17 @@ func _ready() -> void:
 		var m = G.save_meta(i)
 		if m and float(m.get("date", 0)) > best: best = float(m.date); last = i
 	if last >= 0:
-		var c := UIK.btn("▶  Continue", func(): _go(); Game.I.load_slot(last), "Pri"); c.custom_minimum_size = Vector2(300, 58); c.add_theme_font_size_override("font_size", 22); v.add_child(c)
-	var n := UIK.btn("✨  New Game", _new_game, "Pri" if last < 0 else ""); n.custom_minimum_size = Vector2(300, 58); n.add_theme_font_size_override("font_size", 22); v.add_child(n)
+		var c := UIK.btn("▶  Continue", func(): _go(); Game.I.load_slot(last), "Pri"); c.custom_minimum_size = Vector2(300, 54); c.add_theme_font_size_override("font_size", 22); v.add_child(c)
+	var n := UIK.btn("✨  New Game", _new_game, "Pri" if last < 0 else ""); n.custom_minimum_size = Vector2(300, 54); n.add_theme_font_size_override("font_size", 22); v.add_child(n)
 	if last >= 0:
-		var l := UIK.btn("📂  Load Game", func(): Phone.save_slots(hud, false)); l.custom_minimum_size = Vector2(300, 52); v.add_child(l)
+		var l := UIK.btn("📂  Load Game", func(): Phone.save_slots(hud, false)); l.custom_minimum_size = Vector2(300, 48); v.add_child(l)
 	var q := UIK.btn("⚡  Quick Start", func(): _go(); G.S.sims.clear(); Game.I.quick_start(randi())); q.custom_minimum_size = Vector2(300, 48); v.add_child(q)
-	add_child(v); UIK.pin(v, Control.PRESET_CENTER_LEFT, Vector2(80, -10))
-	var foot := UIK.lbl("Characters: MakeHuman (CC0) · Models & skies: Poly Haven (CC0) · Mocap: CMU", "Small"); add_child(foot); UIK.pin(foot, Control.PRESET_BOTTOM_LEFT, Vector2(80, -14))
+	add_child(v); UIK.pin(v, Control.PRESET_CENTER_LEFT, Vector2(64, -12))
+	var ts := UIK.btn("", func(): pass)
+	ts.text = "🔠  Text size: %s" % UIK.UI_SIZES[int(UIK.pref("size", 0))]
+	ts.pressed.connect(func(): UIK.cycle_ui_size(get_tree()); ts.text = "🔠  Text size: %s" % UIK.UI_SIZES[int(UIK.pref("size", 0))])
+	add_child(ts); UIK.pin(ts, Control.PRESET_TOP_RIGHT, Vector2(-16, 14))
+	var foot := UIK.lbl("Characters: MakeHuman (CC0) · Models & skies: Poly Haven (CC0) · Mocap: CMU", "Small"); add_child(foot); UIK.pin(foot, Control.PRESET_BOTTOM_LEFT, Vector2(64, -8))
 	UIK.tween_in(v, .96)
 
 func _go() -> void:

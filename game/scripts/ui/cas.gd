@@ -37,9 +37,12 @@ func _ready() -> void:
 	svp = SubViewport.new(); svp.size = Vector2i(get_viewport_rect().size); svp.transparent_bg = true; svp.own_world_3d = true; svp.msaa_3d = Viewport.MSAA_4X; svc.add_child(svp)
 	if OS.has_feature("mobile"): svp.msaa_3d = Viewport.MSAA_2X; svp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR; svp.scaling_3d_scale = .75
 	var env := Environment.new(); env.background_mode = Environment.BG_CLEAR_COLOR; env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; env.ambient_light_color = Color(1, .95, .96); env.ambient_light_energy = .5
-	env.tonemap_mode = Environment.TONE_MAPPER_AGX; env.ssao_enabled = true; env.glow_enabled = true; env.glow_intensity = .15
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("tm="): env.tonemap_mode = {"filmic": Environment.TONE_MAPPER_FILMIC, "aces": Environment.TONE_MAPPER_ACES, "linear": Environment.TONE_MAPPER_LINEAR}.get(a.substr(3), Environment.TONE_MAPPER_AGX)
+	env.ssao_enabled = true; env.glow_enabled = true; env.glow_intensity = .15
 	var hdr = load("res://assets/hdr/kloofendal_48d_partly_cloudy_puresky.hdr")
-	if hdr: var sky := Sky.new(); var pm := PanoramaSkyMaterial.new(); pm.panorama = hdr; sky.sky_material = pm; env.sky = sky; env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY; env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; env.ambient_light_energy = .7
+	if hdr: var sky := Sky.new(); var pm := PanoramaSkyMaterial.new(); pm.panorama = hdr; sky.sky_material = pm; env.sky = sky; env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY; env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; env.ambient_light_energy = .8; env.ambient_light_sky_contribution = .35; env.ambient_light_color = Color(1, .95, .9)   # mostly warm-neutral fill: the blue sky turned blonde hair khaki
 	var we := WorldEnvironment.new(); we.environment = env; svp.add_child(we)
 	var key := DirectionalLight3D.new(); key.rotation_degrees = Vector3(-30, 35, 0); key.light_energy = 1.7; key.shadow_enabled = true; key.light_color = Color(1, .97, .94); svp.add_child(key)
 	var fill := DirectionalLight3D.new(); fill.rotation_degrees = Vector3(-10, -50, 0); fill.light_energy = .55; fill.light_color = Color(.9, .92, 1); svp.add_child(fill)
@@ -51,9 +54,12 @@ func _ready() -> void:
 	avatar = Avatar.new(); stage.add_child(avatar)
 	# panels
 	left = UIK.vbox([], 8); var lp := UIK.panel(left); lp.custom_minimum_size = Vector2(190, 0); add_child(lp); UIK.pin(lp, Control.PRESET_TOP_LEFT, Vector2(14, 14))
-	right = UIK.vbox([], 8); var rp := PanelContainer.new(); rp.add_child(right); rp.set_anchors_preset(Control.PRESET_RIGHT_WIDE); rp.offset_left = -470; rp.offset_right = -12; rp.offset_top = 12; rp.offset_bottom = -12; add_child(rp)
-	var bottom := UIK.hbox([UIK.btn("🎲 Randomize", _randomize), UIK.btn("👤 Face", func(): zoom = "face"), UIK.btn("🧍 Body", func(): zoom = "body"), UIK.btn("⟲", func(): yaw -= .6), UIK.btn("⟳", func(): yaw += .6), UIK.btn("✔ Done", done, "Pri")], 8)
-	add_child(bottom); UIK.pin(bottom, Control.PRESET_BOTTOM_LEFT, Vector2(220, -14))
+	right = UIK.vbox([], 8); var rp := PanelContainer.new(); rp.add_child(right); rp.set_anchors_preset(Control.PRESET_RIGHT_WIDE); rp.offset_left = -RP_W; rp.grow_horizontal = Control.GROW_DIRECTION_BEGIN; rp.offset_right = -12; rp.offset_top = 12; rp.offset_bottom = -12; add_child(rp)
+	var bottom := UIK.hbox([], 8)
+	for c in [["🎲", "Random", _randomize], ["👤", "Face", func(): zoom = "face"], ["🧍", "Body", func(): zoom = "body"], ["⟲", "Turn", func(): yaw -= .6], ["⟳", "Turn", func(): yaw += .6]]:
+		bottom.add_child(UIK.tile(c[0], c[1], c[2]))
+	var db := UIK.btn("✔ Done", done, "Pri"); db.custom_minimum_size = Vector2(110, 66); db.add_theme_font_size_override("font_size", 20); bottom.add_child(db)
+	add_child(bottom); UIK.pin(bottom, Control.PRESET_BOTTOM_LEFT, Vector2(14, -12))
 	# data
 	if opts.get("mode") == "new":
 		var a := Sim.make_sim({"gender": "f", "age": "ya"}); G.S.sims.erase(a); G.sim_map.erase(int(a.id))
@@ -68,6 +74,8 @@ func _ready() -> void:
 		if opts.get("mode") == "wardrobe": tab = "outfit"
 	_render_left(); _render_right(); _rebuild()
 
+const RP_W := 500.0   # right (editor) panel width in UI units
+
 func s() -> Dictionary: return sims[cur]
 
 # ---------------------------------------------------------------- 3D
@@ -78,8 +86,16 @@ func _rebuild() -> void:
 	avatar.build(look, sm.age, Looks.layers(look, oc, sm.age))
 	if avatar.anim and avatar.anim.has_animation("idle"): avatar.anim.play("idle")
 	_dirty = false
+	if _busy: _busy.visible = false
 
-func mark() -> void: _dirty = true; _rebuild_t = .12
+var _busy: Control
+
+func mark() -> void:
+	_dirty = true; _rebuild_t = .12
+	if _busy == null:
+		_busy = UIK.chip("⏳ Updating…", Color(1, 1, 1, .92)); _busy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_busy); UIK.pin(_busy, Control.PRESET_CENTER_TOP, Vector2(-(RP_W + 12) / 2.0, 16))
+	_busy.visible = true
 
 func _process(dt: float) -> void:
 	if _dirty:
@@ -89,7 +105,7 @@ func _process(dt: float) -> void:
 	var h := 1.0
 	if avatar.skel: h = avatar.head_position().y
 	var vs := get_viewport_rect().size
-	var shift := 470.0 / vs.x * .5   # keep the avatar centred in the free space left of the right panel
+	var shift := (RP_W + 12.0) / vs.x * .5   # keep the avatar centred in the free space left of the right panel
 	var tp: Vector3; var tl: Vector3
 	if zoom == "face": tp = Vector3(0, h - .03, .95); tl = Vector3(0, h - .04, 0)
 	else: tp = Vector3(0, h * .55, h * 2.25 + .6); tl = Vector3(0, h * .52, 0)
@@ -132,7 +148,7 @@ func _render_right() -> void:
 	if opts.get("mode") == "wardrobe": tl = [["outfit", "👗 Outfits"], ["hair", "💇 Hair"], ["makeup", "💄 Makeup"]]
 	for t in tl: tabs.add_child(UIK.btn(t[1], func(): tab = t[0]; _render_right(), "Sel" if tab == t[0] else ""))
 	right.add_child(tabs)
-	var body := UIK.vbox([], 8); body.custom_minimum_size.x = 430
+	var body := UIK.vbox([], 8); body.custom_minimum_size.x = RP_W - 60
 	var sc := UIK.scroll(body, false, true); sc.size_flags_vertical = Control.SIZE_EXPAND_FILL; right.add_child(sc)
 	var sm: Dictionary = s(); var L: Dictionary = sm.look
 	match tab:
@@ -165,11 +181,11 @@ func _render_right() -> void:
 			body.add_child(_choices("Brows", range(1, 13).map(func(i): return ["eyebrow%03d" % i, str(i)]), L.get("brows", "eyebrow001"), func(v): L.brows = v; mark(); _render_right()))
 		"hair":
 			var cur_h: String = L.hair.get("style", "")
+			body.add_child(_swatches("Hair Color", Looks.HAIR_COLS + Looks.HAIR_FUN, L.hair.get("c1", ""), func(c): L.hair.c1 = c; mark(); _render_right()))
+			body.add_child(_choices("Ombré", [[false, "Off"], [true, "On"]], L.hair.get("ombre", false), func(v): _set_ombre(L, v)))
+			if L.hair.get("ombre"): body.add_child(_swatches("Tip Color", Looks.HAIR_COLS + Looks.HAIR_FUN, L.hair.get("c2", ""), func(c): L.hair.c2 = c; mark(); _render_right()))
 			body.add_child(UIK.lbl("Hairstyle", "Bold"))
 			body.add_child(_item_grid(Looks.items("hair", "", sm.gender) + Looks.items("hair", "", "m" if sm.gender == "f" else "f").filter(func(x): return x.g == "u"), cur_h, func(id): L.hair.style = id; mark(); _render_right()))
-			body.add_child(_swatches("Hair Color", Looks.HAIR_COLS + ["#d4507a", "#8a5ad0", "#4a8ad8", "#e8a0c0"], L.hair.get("c1", ""), func(c): L.hair.c1 = c; mark(); _render_right()))
-			body.add_child(_choices("Ombré", [[false, "Off"], [true, "On"]], L.hair.get("ombre", false), func(v): _set_ombre(L, v)))
-			if L.hair.get("ombre"): body.add_child(_swatches("Tip Color", Looks.HAIR_COLS + ["#ff8ab8", "#b08aff", "#8ad0ff"], L.hair.get("c2", ""), func(c): L.hair.c2 = c; mark(); _render_right()))
 		"makeup":
 			body.add_child(_swatches("Lipstick", ["none"] + Looks.LIPS + ["#ff5a8a", "#e0306a", "#ff9aa8", "#7a2050"], L.get("lip", "none"), func(c): _set_opt(L, "lip", c)))
 			body.add_child(_slider("Lip Intensity", L.get("lipAmt", .6), 0, 1, func(v): L.lipAmt = v; mark()))
@@ -239,9 +255,9 @@ func _line(v: String, cb: Callable) -> LineEdit:
 	var le := LineEdit.new(); le.text = v; le.custom_minimum_size.x = 200; le.text_changed.connect(cb); return le
 
 func _slider(name: String, v: float, a: float, b: float, cb: Callable) -> Control:
-	var sl := HSlider.new(); sl.min_value = a; sl.max_value = b; sl.step = (b - a) / 200.0; sl.value = v; sl.custom_minimum_size = Vector2(270, 28); sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sl := HSlider.new(); sl.min_value = a; sl.max_value = b; sl.step = (b - a) / 200.0; sl.value = v; sl.custom_minimum_size = Vector2(200, 36); sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sl.value_changed.connect(func(x): cb.call(snappedf(x, .005)))
-	var l := UIK.lbl(name, "Small"); l.custom_minimum_size.x = 120
+	var l := UIK.lbl(name); l.custom_minimum_size.x = 120
 	return UIK.hbox([l, sl])
 
 func _choices(name: String, items: Array, cur_v, cb: Callable) -> Control:
@@ -252,7 +268,7 @@ func _choices(name: String, items: Array, cur_v, cb: Callable) -> Control:
 func _swatches(name: String, cols: Array, cur_c, cb: Callable) -> Control:
 	var f := HFlowContainer.new(); f.add_theme_constant_override("h_separation", 6); f.add_theme_constant_override("v_separation", 6)
 	for c in cols:
-		var b := Button.new(); b.custom_minimum_size = Vector2(38, 38); b.focus_mode = Control.FOCUS_NONE
+		var b := Button.new(); b.custom_minimum_size = Vector2(44, 44); b.focus_mode = Control.FOCUS_NONE
 		var sel: bool = str(c) == str(cur_c)
 		if c == "none": b.text = "∅"; b.add_theme_stylebox_override("normal", UIK.sbox(Color.WHITE, 20, UIK.ACCENT if sel else Color(.85, .8, .82), 3 if sel else 1))
 		else:

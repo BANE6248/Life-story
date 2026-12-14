@@ -66,21 +66,21 @@ func _build_live() -> void:
 	var sp := UIK.hbox([], 4)
 	for i in 4:
 		var b := UIK.btn(["⏸", "▶", "⏩", "⏭"][i], func(): G.S.speed = i; if Game.I.mode != "live": Game.I.set_mode("live"))
-		b.custom_minimum_size = Vector2(46, 40); speed_btns.append(b); sp.add_child(b)
+		b.custom_minimum_size = Vector2(48, 42); speed_btns.append(b); sp.add_child(b)
 	cp.add_child(UIK.hbox([UIK.vbox([clock_l, day_l], 0), funds_l]))
 	cp.add_child(sp)
 	var clock_panel := UIK.panel(cp)
 	live.add_child(clock_panel); UIK.pin(clock_panel, Control.PRESET_TOP_RIGHT, Vector2(-14, 12))
-	# modes (right column)
-	var modes := UIK.vbox([], 8)
-	for m in [["🛋️", "buy"], ["🔨", "build"], ["👗", "cas"], ["🗺️", "map"], ["📱", "phone"], ["☰", "menu"]]:
-		var b := UIK.btn(m[0], func(): _mode_btn(m[1]), "Round"); b.custom_minimum_size = Vector2(56, 56); b.tooltip_text = m[1]; modes.add_child(b)
-	live.add_child(modes); UIK.pin(modes, Control.PRESET_CENTER_RIGHT, Vector2(-14, 30))
-	# camera (bottom-right)
-	var camb := UIK.hbox([], 6)
+	# modes (bottom-right row, icon over a word so every button says what it does)
+	var modes := UIK.hbox([], 6)
+	for m in [["🛋️", "Buy", "buy"], ["🔨", "Build", "build"], ["👗", "Style", "cas"], ["🗺️", "Map", "map"], ["📱", "Phone", "phone"], ["☰", "Menu", "menu"]]:
+		modes.add_child(UIK.tile(m[0], m[1], func(): _mode_btn(m[2])))
+	live.add_child(modes); UIK.pin(modes, Control.PRESET_BOTTOM_RIGHT, Vector2(-12, -10))
+	# camera (right column under the clock)
+	var camb := UIK.vbox([], 6)
 	for c in [["⟲", func(): Game.I.rig.yaw -= PI / 4], ["⟳", func(): Game.I.rig.yaw += PI / 4], ["🧱", _cycle_walls], ["🎯", _focus_sel]]:
 		var b := UIK.btn(c[0], c[1], "Round"); b.custom_minimum_size = Vector2(50, 50); camb.add_child(b)
-	live.add_child(camb); UIK.pin(camb, Control.PRESET_BOTTOM_RIGHT, Vector2(-14, -12))
+	live.add_child(camb); UIK.pin(camb, Control.PRESET_TOP_RIGHT, Vector2(-14, 136))
 	# sim panel (bottom-left)
 	simpanel = PanelContainer.new(); simpanel.custom_minimum_size = Vector2(400, 0)
 	var v := UIK.vbox([], 6)
@@ -114,10 +114,18 @@ func show_title() -> void:
 	title_screen = TitleScreen.new(); title_screen.hud = self; screen_layer.add_child(title_screen)
 
 func open_cas(opts: Dictionary) -> void:
+	# building the studio and the Sim (body, morphs, clothes fitting) takes a moment: show the loading bar meanwhile
+	var ld: LoadingScreen = Game.I.loading
+	ld.begin("Create a Sim" if opts.get("mode") == "new" else ("Wardrobe" if opts.get("mode") == "wardrobe" else "Create a Sim"), "Setting up the studio")
+	ld.step(.3); await ld.frame()
 	if cas: cas.queue_free()
-	cas = CasScreen.new(); cas.hud = self; cas.opts = opts; screen_layer.add_child(cas)
+	cas = CasScreen.new(); cas.hud = self; cas.opts = opts
 	live.visible = false; Game.I.world.visible = false
 	get_viewport().disable_3d = true   # CAS renders its own studio viewport; the main 3D view is hidden behind it
+	ld.step(.6, "Dressing your Sim"); await ld.frame()
+	screen_layer.add_child(cas)
+	ld.step(1.0, "Ready!"); await ld.frame()
+	ld.end()
 
 func cas_closed() -> void:
 	cas = null; Game.I.world.visible = true; get_viewport().disable_3d = false

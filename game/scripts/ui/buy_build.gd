@@ -80,7 +80,7 @@ func _tex_for(kind: String, id: int) -> Texture2D:
 
 func _swatch(name: String, c: Color, sel: bool, cb: Callable, tex: Texture2D) -> Control:
 	var b := Button.new(); b.custom_minimum_size = Vector2(96, 104); b.focus_mode = Control.FOCUS_NONE; b.text = name; b.clip_text = true
-	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP; b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER; b.expand_icon = true; b.add_theme_font_size_override("font_size", 12)
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP; b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER; b.expand_icon = true; b.add_theme_font_size_override("font_size", 15)
 	var sb := UIK.sbox(Color.WHITE, 12, UIK.ACCENT if sel else Color(.92, .85, .88), 3 if sel else 1); sb.content_margin_top = 6; sb.content_margin_left = 6; sb.content_margin_right = 6
 	b.add_theme_stylebox_override("normal", sb); b.add_theme_stylebox_override("hover", sb); b.add_theme_stylebox_override("pressed", sb)
 	if tex:
@@ -94,7 +94,7 @@ func _swatch(name: String, c: Color, sel: bool, cb: Callable, tex: Texture2D) ->
 
 func _card(k: String, d: Dictionary) -> Control:
 	var b := Button.new(); b.custom_minimum_size = Vector2(112, 132); b.focus_mode = Control.FOCUS_NONE
-	b.text = "%s\n%s" % [str(d.name), G.fmt(d.get("price", 0))]; b.clip_text = true; b.add_theme_font_size_override("font_size", 12)
+	b.text = "%s\n%s" % [str(d.name), G.fmt(d.get("price", 0))]; b.clip_text = true; b.add_theme_font_size_override("font_size", 15)
 	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP; b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER; b.expand_icon = true
 	var sb := UIK.sbox(Color.WHITE, 14, Color(.93, .86, .9), 1); sb.content_margin_top = 4; sb.content_margin_left = 4; sb.content_margin_right = 4
 	b.add_theme_stylebox_override("normal", sb)
@@ -104,7 +104,7 @@ func _card(k: String, d: Dictionary) -> Control:
 
 func _hint(t: String) -> void:
 	if hint == null:
-		hint = UIK.lbl("", "", 14); hint.custom_minimum_size.x = 600
+		hint = UIK.lbl("", "", 16); hint.custom_minimum_size.x = 600
 		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; hint.add_theme_color_override("font_outline_color", Color.WHITE); hint.add_theme_constant_override("outline_size", 6); add_child(hint); UIK.pin(hint, Control.PRESET_CENTER_TOP, Vector2(0, 14))
 	hint.text = t
 

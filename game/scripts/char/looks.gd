@@ -4,6 +4,7 @@ extends Node
 const CATS := ["everyday", "formal", "athletic", "party", "sleep", "swim"]
 const SKINS := ["#f6dcc8", "#f0cfb4", "#e8b896", "#dca47c", "#c88a5e", "#a8704a", "#8a5634", "#6a3e26", "#4e2c1c", "#f3d6c0"]
 const HAIR_COLS := ["#1a1410", "#2e1e14", "#4a2c18", "#6a4022", "#8a5a30", "#a8743c", "#c89a5a", "#e0c080", "#f0e0b0", "#9a3a22", "#c45a30", "#e8e4e0", "#8a8a8e"]
+const HAIR_FUN := ["#d4507a", "#ff8ab8", "#e8a0c0", "#8a5ad0", "#b08aff", "#4a8ad8", "#8ad0ff", "#3aa89a", "#e05030"]   # dyed colours (CAS only)
 const EYES := ["brown", "brownlight", "blue", "lightblue", "deepblue", "green", "bluegreen", "grey", "ice"]
 const LIPS := ["#c0505e", "#a83848", "#d8707a", "#e09080", "#8a2838", "#c86a6a", "#b0506a", "#d0605a"]
 const SHADOWS := ["#8a6070", "#6a5a8a", "#a07850", "#5a6a8a", "#b08070", "#4a3a3a", "#c890a0"]
