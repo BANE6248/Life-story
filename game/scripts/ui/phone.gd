@@ -361,7 +361,7 @@ static func save_slots(hud: Hud, saving: bool) -> void:
 				Game.I.slot = i; G.save_game(i); hud.close_all_modals(); Sfx.play("good")
 			elif m:
 				hud.close_all_modals()
-				if hud.title_screen: hud.title_screen.queue_free(); hud.title_screen = null
+				if hud.title_screen: hud.title_screen._go()
 				Game.I.load_slot(i), "Pri")]))
 	hud.modal("Save Game" if saving else "Load Game", b, {"w": 560})
 

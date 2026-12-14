@@ -35,6 +35,7 @@ func _ready() -> void:
 	# 3D studio
 	var svc := SubViewportContainer.new(); svc.stretch = true; svc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); svc.mouse_filter = Control.MOUSE_FILTER_PASS; add_child(svc)
 	svp = SubViewport.new(); svp.size = Vector2i(get_viewport_rect().size); svp.transparent_bg = true; svp.own_world_3d = true; svp.msaa_3d = Viewport.MSAA_4X; svc.add_child(svp)
+	if OS.has_feature("mobile"): svp.msaa_3d = Viewport.MSAA_2X; svp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR; svp.scaling_3d_scale = .75
 	var env := Environment.new(); env.background_mode = Environment.BG_CLEAR_COLOR; env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; env.ambient_light_color = Color(1, .95, .96); env.ambient_light_energy = .5
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX; env.ssao_enabled = true; env.glow_enabled = true; env.glow_intensity = .15
 	var hdr = load("res://assets/hdr/kloofendal_48d_partly_cloudy_puresky.hdr")

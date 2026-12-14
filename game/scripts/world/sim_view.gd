@@ -23,6 +23,7 @@ var bubble: Label3D
 var _blink_t := 2.0
 var _talk_t := 0.0
 var _pending := false
+var _onscreen := true   # off-screen sims skip animation/skeleton/expression work (drawing is already frustum-culled)
 var _key_t := 0.0   # look/outfit change check is throttled (JSON of the whole look is not free on a phone)
 static var _build_queue: Array = []
 static var _building := false
@@ -37,7 +38,13 @@ func setup(s: Dictionary) -> void:
 	plumbob.material_override = m; plumbob.visible = false; add_child(plumbob)
 	var low := MeshInstance3D.new(); low.mesh = pm; low.rotation_degrees.z = 180; low.position.y = -.26; low.material_override = m; plumbob.add_child(low)
 	bubble = Label3D.new(); bubble.font_size = 96; bubble.pixel_size = .0032; bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED; bubble.no_depth_test = true; bubble.outline_size = 18; bubble.visible = false; add_child(bubble)
+	var vn := VisibleOnScreenNotifier3D.new(); vn.aabb = AABB(Vector3(-.7, 0, -.7), Vector3(1.4, 2.4, 1.4))
+	vn.screen_entered.connect(_set_onscreen.bind(true)); vn.screen_exited.connect(_set_onscreen.bind(false)); add_child(vn)
 	_request_build(s)
+
+func _set_onscreen(v: bool) -> void:
+	_onscreen = v
+	if avatar and avatar.anim: avatar.anim.active = v
 
 static func outfit_for(s: Dictionary) -> Dictionary:
 	var cat: String = s.get("outfitCat", "everyday")
@@ -74,6 +81,7 @@ func _build(s: Dictionary) -> void:
 	if s.age == "teen": sc = .96
 	avatar.scale = Vector3.ONE * sc
 	cur_clip = ""
+	if avatar.anim: avatar.anim.active = _onscreen
 
 func sync(s: Dictionary, dt: float) -> void:
 	_key_t -= dt
@@ -92,7 +100,7 @@ func sync(s: Dictionary, dt: float) -> void:
 	var show_b: bool = s.get("bubble") != null and float(s.get("bubbleUntil", 0)) > G.S.t
 	bubble.visible = show_b
 	if show_b: bubble.text = str(s.bubble); bubble.position.y = 2.0
-	if avatar == null or avatar.anim == null: return
+	if avatar == null or avatar.anim == null or not _onscreen: return
 	_animate(s, dt)
 
 func _animate(s: Dictionary, dt: float) -> void:

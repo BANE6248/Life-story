@@ -117,9 +117,10 @@ func open_cas(opts: Dictionary) -> void:
 	if cas: cas.queue_free()
 	cas = CasScreen.new(); cas.hud = self; cas.opts = opts; screen_layer.add_child(cas)
 	live.visible = false; Game.I.world.visible = false
+	get_viewport().disable_3d = true   # CAS renders its own studio viewport; the main 3D view is hidden behind it
 
 func cas_closed() -> void:
-	cas = null; Game.I.world.visible = true
+	cas = null; Game.I.world.visible = true; get_viewport().disable_3d = false
 	if G.S is Dictionary and G.S.get("lotId") != null:
 		live.visible = true; Game.I.set_mode("live")
 

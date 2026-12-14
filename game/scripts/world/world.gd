@@ -45,7 +45,11 @@ func _ready() -> void:
 	G.event.connect(_on_event)
 
 # ---------------- time of day ----------------
-func set_time(t: float) -> void:
+var _time_t := -1e9
+func set_time(t: float, force := false) -> void:
+	# called every frame: only redo sun/sky/lamps when a game minute has passed
+	if not force and absf(t - _time_t) < 1.0: return
+	_time_t = t
 	var h := G.hour_of(t)
 	var day := clampf(sin((h - 6.0) / 12.0 * PI), -1, 1)     # 1 at noon, 0 at 6/18, <0 at night
 	var sky_name := "kloofendal_48d_partly_cloudy_puresky"
@@ -96,7 +100,7 @@ func build_lot(p_lot: Dictionary) -> void:
 	struct_root = Node3D.new(); lot_root.add_child(struct_root)
 	_build_floors(); _build_walls()
 	for o in lot.objects: add_obj(o)
-	set_time(G.S.t)
+	set_time(G.S.t, true)
 
 func tex_mat(name: String, tint = null, rough := .8, scale := 1.0, metal := 0.0) -> StandardMaterial3D:
 	var key := "%s|%s|%s|%s" % [name, tint, rough, scale]
@@ -319,7 +323,12 @@ func set_quality(q: int) -> void:
 	env.ssao_enabled = q >= 1; env.ssil_enabled = q >= 2; env.glow_enabled = q >= 1
 	sun.shadow_enabled = true; sun.directional_shadow_max_distance = [25.0, 40.0, 60.0][clampi(q, 0, 2)]
 	for i in lights_pool.size(): lights_pool[i].shadow_enabled = q >= 2 and i < 2
-	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 4096][clampi(q, 0, 2)], true)
+	var mob := OS.has_feature("mobile")
+	RenderingServer.directional_shadow_atlas_set_size(([1024, 2048, 2048] if mob else [2048, 4096, 4096])[clampi(q, 0, 2)], true)
+	RenderingServer.directional_soft_shadow_filter_set_quality([RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW if mob else RenderingServer.SHADOW_QUALITY_SOFT_HIGH][clampi(q, 0, 2)])
+	if mob: vp.scaling_3d_scale = [0.5, 0.67, 0.85][clampi(q, 0, 2)]   # phone screens are ~2300 px wide: render 3D below native, FSR upscales
+	if mob: vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_2X][clampi(q, 0, 2)]
+	Engine.max_fps = [30, 60, 60][clampi(q, 0, 2)] if mob else 0
 
 # ---------------- build/buy previews ----------------
 func set_ghost(o: Dictionary, ok: bool) -> void:
@@ -363,6 +372,10 @@ func add_obj(o: Dictionary) -> void:
 	var n := ObjBuilder.build(self, o, lot)
 	lot_root.add_child(n); obj_nodes[o.id] = n
 	place_obj(n, o)
+	# small things (vases, cups, books, rugs, flower beds…) don't need to cast shadows; on phones that pass is costly
+	var d := Lots.obj_def(o)
+	if d.get("onSurface") or d.get("smallObj") or d.get("flat") or d.get("food") or (int(d.get("w", 1)) * int(d.get("d", 1)) <= 1 and not d.get("solid")):
+		for mi in n.find_children("*", "GeometryInstance3D", true, false): (mi as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func place_obj(n: Node3D, o: Dictionary) -> void:
 	var d := Lots.obj_def(o); var c := Lots.obj_center(o); var y := 0.0
