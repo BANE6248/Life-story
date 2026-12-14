@@ -31,9 +31,9 @@ Use the personal cloud environment **life-story** (it allows `files2.makehumanco
 - `bash tools/export_apk.sh <versionCode> <versionName>` → `build/LifeStory.apk`. It fails if body data (`.fit`) or any wardrobe mesh (`.prx`) is missing from the APK.
 - **The game reads `.fit`/`.prx` itself**, so `export_presets.cfg` needs `include_filter="*.fit,*.prx"` (missing = crash on New Game, which shipped in alpha 0.1).
 - Before sending, test the packaged build like the phone runs it: `godot --headless --path game --export-pack "Android" /tmp/a.pck`, then from an empty folder `xvfb-run -a godot --main-pack /tmp/a.pck -- out=/tmp/x.png wait=4 'press=New Game|Done|OK|Furnished' step=5`.
-- The upload limit for sending files to David is **400 MiB**. Alpha 0.1.1 is 379 MiB (clothing textures WebP q0.65, props/floors/chars WebP).
+- The upload limit for sending files to David is **400 MiB**. Alpha 0.1.2 is 377 MiB (clothing textures WebP q0.65, props/floors/chars WebP).
 - The signing key lives only in this container (`~/lifestory.jks`). A new container makes a new key, and David must uninstall before installing a build signed with a different key.
-- Released: 0.1-alpha (versionCode 1, crashed on New Game), 0.1.1-alpha (versionCode 2).
+- Released: 0.1-alpha (versionCode 1, crashed on New Game), 0.1.1-alpha (versionCode 2), 0.1.2-alpha (versionCode 3, 2026-12-14).
 
 ## Testing / screenshots (no GPU; lavapipe software Vulkan)
 `game/tests/gshot.sh out.png quick wait=6 [focus=5] [sel=1] [hour=20] [dump] [stats] [ui=cas|casnew|phone|map|menu|buy|build|pie|objpie|mini:<kind>] [zoom=face] [tab=makeup] [press="New Game|Done|OK"] [cam=yaw,pitch,dist]`
