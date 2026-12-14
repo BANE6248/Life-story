@@ -120,7 +120,7 @@ static func proxy_material(it: Dictionary) -> Material:
 		m.set_shader_parameter("sat_mul", float(sel.get("sat", 1.0)))
 		m.set_shader_parameter("val_mul", float(sel.get("val", 1.0)))
 		if sel.has("tint"): m.set_shader_parameter("tint", Color(sel.tint)); m.set_shader_parameter("tint_amount", float(sel.get("tintAmt", 1.0)))
-		m.set_shader_parameter("use_alpha", bool(mi.get("alpha", false)))
+		m.set_shader_parameter("use_alpha", G.truthy(mi.get("alpha", false)))
 	var d: String = item.dir
 	if mi.has("diffuse"): m.set_shader_parameter("albedo_tex", tex(d + mi.diffuse))
 	if mi.has("normal"): m.set_shader_parameter("normal_tex", tex(d + mi.normal)); m.set_shader_parameter("use_normal", true)

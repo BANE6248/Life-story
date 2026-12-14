@@ -321,7 +321,7 @@ func render_panel() -> void:
 				if s.aspMs < 4:
 					for g in a.ms[s.aspMs]:
 						var ok := false
-						if g[1] is Callable: ok = bool(g[1].call(s))
+						if g[1] is Callable: ok = G.truthy(g[1].call(s))
 						sp_body.add_child(UIK.lbl(("✅ " if ok else "⬜ ") + str(g[0]), "Small"))
 				else: sp_body.add_child(UIK.lbl("🏆 Aspiration complete!", "Small"))
 			var wh: Array = s.get("whims", [])

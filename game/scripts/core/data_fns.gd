@@ -79,7 +79,7 @@ static func _build() -> void:
 	_m["s => friendCount(s) >= 6"] = func(s = null, _x = null, _y = null): return G.friendCount(s) >= 6
 	_m["s => sk(s, 'dancing') >= 10"] = func(s = null, _x = null, _y = null): return G.sk(s, 'dancing') >= 10
 	_m["s => st(s, 'dj') >= 5"] = func(s = null, _x = null, _y = null): return G.st(s, 'dj') >= 5
-	_m["s => !!s.job"] = func(s = null, _x = null, _y = null): return bool(s.get("job"))
+	_m["s => !!s.job"] = func(s = null, _x = null, _y = null): return G.truthy(s.get("job"))
 	_m["s => st(s, 'promoted') >= 1"] = func(s = null, _x = null, _y = null): return G.st(s, 'promoted') >= 1
 	_m["s => s.job && s.job.lvl >= 3"] = func(s = null, _x = null, _y = null): return s.get("job") and s.get("job").get("lvl") >= 3
 	_m["s => st(s, 'earned') >= 10000"] = func(s = null, _x = null, _y = null): return G.st(s, 'earned') >= 10000

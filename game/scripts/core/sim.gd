@@ -467,7 +467,7 @@ func check_aspiration(s) -> void:
 	var asp = D.ASP.get(s.asp)
 	if asp == null or s.aspMs >= asp.ms.size(): return
 	var goals: Array = asp.ms[s.aspMs]
-	if goals.all(func(g): return bool(g[1].call(s))):
+	if goals.all(func(g): return G.truthy(g[1].call(s))):
 		s.aspMs += 1; var pts: int = 400 + s.aspMs * 250; s.sat += pts; add_moodlet(s, "confident", 2, 480, "Milestone Reached")
 		G.notify("%s completed an aspiration milestone in %s! +%d satisfaction" % [s.first, asp.n, pts], "🏆", s.id); G.emit_ev("sfx", ["level"])
 		if s.aspMs >= asp.ms.size():

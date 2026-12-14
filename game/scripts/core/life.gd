@@ -80,11 +80,35 @@ func move_household_to(h: Dictionary, lot: Dictionary) -> bool:
 	return true
 
 # ---------- travel ----------
+## give a baby a crib on its home lot: a free one if there is one, else a new crib indoors next to a bed
+func ensure_crib(baby, lot) -> void:
+	if baby.get("cribId") != null:
+		for o in lot.objects: if int(o.id) == int(baby.cribId) and Lots.obj_def(o).get("crib"): return
+	var crib = null
+	for o in lot.objects:
+		if Lots.obj_def(o).get("crib") and not Acts.baby_in_crib(o): crib = o; break
+	if not crib:
+		var near := [lot.w / 2.0, lot.h / 2.0]
+		for o in lot.objects: if Lots.obj_def(o).get("bed"): var bc := Lots.obj_center(o); near = [bc.x, bc.y]; break
+		var best = null; var bd := 1e9
+		for y in lot.h:
+			for x in lot.w:
+				var cand := {"id": -1, "type": "crib", "x": x, "y": y, "rot": 0}
+				if Lots.can_place(lot, cand) != null: continue
+				var indoor: bool = lot.floors[y * lot.w + x] != Lots.NONE and lot.floors[y * lot.w + x]
+				var d := Vector2(x + .5 - near[0], y + .5 - near[1]).length() + (0.0 if indoor else 50.0)
+				if d < bd and d > 1.2: bd = d; best = [x, y]
+		if best == null: best = Lots.random_free_tile(lot)
+		crib = Lots.add_obj(lot, "crib", best[0], best[1], 0, 0); G.emit_ev("obj_added", [lot, crib])
+	baby.cribId = crib.id; var c = Lots.obj_center(crib); baby.x = c.x; baby.y = c.y
+
 func enter_lot(lot: Dictionary, travelers: Array, opts := {}) -> void:
 	var prev = G.S.lotId; var h = G.hh_by_id(G.S.activeHH)
 	for s in G.S.sims:
 		if s.hh == h.id and s.age == "baby":
-			s.lotId = s.get("homeLot", h.lotId); s.offlot = lot.id != s.lotId; continue
+			s.lotId = s.get("homeLot", h.lotId); s.offlot = lot.id != s.lotId
+			if not s.offlot: ensure_crib(s, lot)
+			continue
 		if s.hh == h.id:
 			Sim.cancel_all(s); s.socialUntil = 0
 			if travelers.has(s.id):
@@ -358,13 +382,7 @@ func give_birth(mom) -> void:
 	for p in [mom, dad]:
 		if p: G.rel(p.id, baby.id).merge({"met": true, "f": 60}, true); Sim.add_moodlet(p, "happy", 3, 1440, "New Baby!")
 	var lot = G.lot_by_id(h.lotId)
-	if lot:
-		var crib = null
-		for o in lot.objects:
-			if Lots.obj_def(o).get("crib") and not Acts.baby_in_crib(o): crib = o; break
-		if not crib:
-			var t = Lots.random_free_tile(lot, [10, 6], 6); crib = Lots.add_obj(lot, "crib", t[0], t[1], 0, 0); G.emit_ev("obj_added", [lot, crib])
-		baby.cribId = crib.id; var c = Lots.obj_center(crib); baby.x = c.x; baby.y = c.y
+	if lot: ensure_crib(baby, lot)
 	G.notify("👶 %s had a baby %s named %s! Care for them at the crib." % [mom.first, "girl" if g == "f" else "boy", baby.first], "👶", mom.id); G.emit_ev("sfx", ["level"])
 	if h.id == G.S.activeHH: G.emit_ev("ui", ["name_baby", baby])
 

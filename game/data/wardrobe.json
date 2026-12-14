@@ -463,7 +463,8 @@
 "verts": 5203,
 "thumb": "thumbs/toigo_bodice_dress_with_lace_ruffle_skirt.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_camisole_dress_with_full_skirt": {
 "id": "toigo_camisole_dress_with_full_skirt",
@@ -478,7 +479,8 @@
 "verts": 6467,
 "thumb": "thumbs/toigo_camisole_dress_with_full_skirt.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_cut_out_dress": {
 "id": "toigo_cut_out_dress",
@@ -492,7 +494,8 @@
 "verts": 3662,
 "thumb": "thumbs/toigo_cut_out_dress.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_dress_with_tiered_skirt": {
 "id": "toigo_dress_with_tiered_skirt",
@@ -521,7 +524,8 @@
 "verts": 2181,
 "thumb": "thumbs/toigo_halter_dress_knee_length.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_halter_dress_midi": {
 "id": "toigo_halter_dress_midi",
@@ -535,7 +539,8 @@
 "verts": 2841,
 "thumb": "thumbs/toigo_halter_dress_midi.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_halter_dress_with_fluted_skirt": {
 "id": "toigo_halter_dress_with_fluted_skirt",
@@ -550,7 +555,8 @@
 "verts": 3589,
 "thumb": "thumbs/toigo_halter_dress_with_fluted_skirt.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_keyhole_neck_dress": {
 "id": "toigo_keyhole_neck_dress",
@@ -565,7 +571,8 @@
 "verts": 9623,
 "thumb": "thumbs/toigo_keyhole_neck_dress.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_shift_dress": {
 "id": "toigo_shift_dress",
@@ -594,7 +601,8 @@
 "verts": 5992,
 "thumb": "thumbs/toigo_strapless_ruffle_top_dress.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_frilled_party_dress": {
 "id": "elvs_frilled_party_dress",
@@ -966,7 +974,8 @@
 "verts": 1855,
 "thumb": "thumbs/punkduck_black_cocktail_dress.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_evening_gown": {
 "id": "punkduck_evening_gown",
@@ -1039,7 +1048,8 @@
 "verts": 1423,
 "thumb": "thumbs/punkduck_tube_dress.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_winter_coat": {
 "id": "punkduck_winter_coat",
@@ -2542,7 +2552,8 @@
 "verts": 193,
 "thumb": "thumbs/ews_industrial_piercing_left_ear.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "ews_industrial_piercing_right_ear": {
 "id": "ews_industrial_piercing_right_ear",
@@ -2559,24 +2570,8 @@
 "verts": 193,
 "thumb": "thumbs/ews_industrial_piercing_right_ear.png",
 "license": "CC0",
-"author": "MakeHuman"
-},
-"learning_slave_collar_chain": {
-"id": "learning_slave_collar_chain",
-"name": "collar-chain",
-"slot": "neck",
-"cats": [
-"athletic",
-"everyday",
-"formal",
-"party"
-],
-"g": "u",
-"len": null,
-"verts": 15048,
-"thumb": "thumbs/learning_slave_collar_chain.png",
-"license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_lace_choker": {
 "id": "punkduck_lace_choker",
@@ -2593,7 +2588,8 @@
 "verts": 542,
 "thumb": "thumbs/punkduck_lace_choker.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_pearl_earrings": {
 "id": "toigo_pearl_earrings",
@@ -2823,7 +2819,8 @@
 "verts": 184,
 "thumb": "thumbs/elvs_heart_belly_jewel.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_m_facial_jewel_array1": {
 "id": "elvs_m_facial_jewel_array1",
@@ -2874,7 +2871,8 @@
 "verts": 572,
 "thumb": "thumbs/elvs_navel_ring_heartfob.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_pearl_anklet_1": {
 "id": "elvs_pearl_anklet_1",
@@ -2925,7 +2923,8 @@
 "verts": 1021,
 "thumb": "thumbs/elvs_stars_belly_circlet.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_twisty_hoops1": {
 "id": "elvs_twisty_hoops1",
@@ -2959,7 +2958,8 @@
 "verts": 1082,
 "thumb": "thumbs/jaldmic_ankh_collar.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "jaldmic_no_heart_enchanted_gemstone": {
 "id": "jaldmic_no_heart_enchanted_gemstone",
@@ -3005,7 +3005,8 @@
 "verts": 3405,
 "thumb": "thumbs/punkduck_brass_circlet_crown.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_makehuman_medal": {
 "id": "punkduck_makehuman_medal",
@@ -3073,7 +3074,8 @@
 "verts": 2693,
 "thumb": "thumbs/punkduck_spike_collar.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_twisted_pearl_necklace": {
 "id": "punkduck_twisted_pearl_necklace",
@@ -3107,7 +3109,8 @@
 "verts": 717,
 "thumb": "thumbs/wojackowl_belly_piercing.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "cortu_cargo_pants": {
 "id": "cortu_cargo_pants",
@@ -3354,7 +3357,8 @@
 "verts": 23911,
 "thumb": "thumbs/elvs_retro_girly_shorts1.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "mindfront_male_swimming_trunks_01": {
 "id": "mindfront_male_swimming_trunks_01",
@@ -3368,7 +3372,8 @@
 "verts": 477,
 "thumb": "thumbs/mindfront_male_swimming_trunks_01.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"cover": "bottom"
 },
 "mindfront_male_swimming_trunks_02": {
 "id": "mindfront_male_swimming_trunks_02",
@@ -3382,7 +3387,8 @@
 "verts": 785,
 "thumb": "thumbs/mindfront_male_swimming_trunks_02.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"cover": "bottom"
 },
 "mindfront_male_swimming_trunks_03": {
 "id": "mindfront_male_swimming_trunks_03",
@@ -3396,7 +3402,8 @@
 "verts": 4867,
 "thumb": "thumbs/mindfront_male_swimming_trunks_03.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"cover": "bottom"
 },
 "punkduck_female_short_jeans": {
 "id": "punkduck_female_short_jeans",
@@ -3480,7 +3487,8 @@
 "verts": 1152,
 "thumb": "thumbs/toigo_bodice_style_top.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_camisole_top": {
 "id": "toigo_camisole_top",
@@ -3494,7 +3502,8 @@
 "verts": 5096,
 "thumb": "thumbs/toigo_camisole_top.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_fisherman_sweater": {
 "id": "toigo_fisherman_sweater",
@@ -3523,7 +3532,8 @@
 "verts": 823,
 "thumb": "thumbs/toigo_keyhole_tank_top.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_turtleneck_halter_top": {
 "id": "toigo_turtleneck_halter_top",
@@ -3538,7 +3548,8 @@
 "verts": 3504,
 "thumb": "thumbs/toigo_turtleneck_halter_top.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_hooded_sweat_jacket1": {
 "id": "elvs_hooded_sweat_jacket1",
@@ -3701,7 +3712,8 @@
 "verts": 2930,
 "thumb": "thumbs/punkduck_lace_up_blouse.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_off_shoulder_long_sleeve_top": {
 "id": "punkduck_off_shoulder_long_sleeve_top",
@@ -3760,7 +3772,8 @@
 "verts": 5869,
 "thumb": "thumbs/elvs_disco_top2.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_disco_top_1_butterfly": {
 "id": "elvs_disco_top_1_butterfly",
@@ -3776,7 +3789,8 @@
 "verts": 4923,
 "thumb": "thumbs/elvs_disco_top_1_butterfly.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_ladies_tank1": {
 "id": "elvs_ladies_tank1",
@@ -3908,7 +3922,8 @@
 "verts": 1443,
 "thumb": "thumbs/punkduck_high_neck_crop_top.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_retro_top": {
 "id": "punkduck_retro_top",
@@ -3936,7 +3951,8 @@
 "verts": 1085,
 "thumb": "thumbs/punkduck_sleeveless_crop_top.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_sleeveless_shirt": {
 "id": "punkduck_sleeveless_shirt",
@@ -3966,7 +3982,8 @@
 "verts": 1126,
 "thumb": "thumbs/punkduck_spaghetti_strap_tank_top.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_tube_top": {
 "id": "punkduck_tube_top",
@@ -3981,7 +3998,8 @@
 "verts": 982,
 "thumb": "thumbs/punkduck_tube_top.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_v_neck_top": {
 "id": "punkduck_v_neck_top",
@@ -4009,7 +4027,8 @@
 "verts": 1818,
 "thumb": "thumbs/cortu_floppy_overknee_shoes.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "cortu_t_bar": {
 "id": "cortu_t_bar",
@@ -4065,7 +4084,8 @@
 "verts": 5854,
 "thumb": "thumbs/scailman_gogo_platform_boots.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "scailman_semitransparent_water_boots": {
 "id": "scailman_semitransparent_water_boots",
@@ -4195,7 +4215,8 @@
 "verts": 27870,
 "thumb": "thumbs/toigo_stiletto_booties.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "callharvey3d_harvey_saddleshoes1": {
 "id": "callharvey3d_harvey_saddleshoes1",
@@ -4528,7 +4549,8 @@
 "verts": 56980,
 "thumb": "thumbs/elvs_knee_high_heel_boots1.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "maciekg_leather_boots": {
 "id": "maciekg_leather_boots",
@@ -4557,7 +4579,8 @@
 "verts": 991,
 "thumb": "thumbs/madmanny_tight_leather_boots.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "mindfront_shoes_biker_boots_female": {
 "id": "mindfront_shoes_biker_boots_female",
@@ -4670,7 +4693,8 @@
 "verts": 3756,
 "thumb": "thumbs/scailman_low_heeled_boots.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "frankyaye_mini_skirt_01": {
 "id": "frankyaye_mini_skirt_01",
@@ -4685,7 +4709,8 @@
 "verts": 1206,
 "thumb": "thumbs/frankyaye_mini_skirt_01.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "frankyaye_mini_skirt_02": {
 "id": "frankyaye_mini_skirt_02",
@@ -4700,7 +4725,8 @@
 "verts": 1984,
 "thumb": "thumbs/frankyaye_mini_skirt_02.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_long_full_skirt": {
 "id": "toigo_long_full_skirt",
@@ -4744,7 +4770,8 @@
 "verts": 7443,
 "thumb": "thumbs/toigo_tiered_mini_skirt.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "toigo_tiered_skirt": {
 "id": "toigo_tiered_skirt",
@@ -4803,7 +4830,8 @@
 "verts": 2693,
 "thumb": "thumbs/elvs_disco_mini_skirt.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_gored_midi_skirt": {
 "id": "elvs_gored_midi_skirt",
@@ -4850,7 +4878,8 @@
 "verts": 20640,
 "thumb": "thumbs/elvs_pleated_plaid_mini_skirt.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "mtknife_low_mini_skirt": {
 "id": "mtknife_low_mini_skirt",
@@ -4865,7 +4894,8 @@
 "verts": 746,
 "thumb": "thumbs/mtknife_low_mini_skirt.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "mtknife_pleated_mini_skirt": {
 "id": "mtknife_pleated_mini_skirt",
@@ -4880,7 +4910,8 @@
 "verts": 3643,
 "thumb": "thumbs/mtknife_pleated_mini_skirt.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_black_mini_skirt": {
 "id": "punkduck_black_mini_skirt",
@@ -4895,7 +4926,8 @@
 "verts": 779,
 "thumb": "thumbs/punkduck_black_mini_skirt.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_jeans_skirt": {
 "id": "punkduck_jeans_skirt",
@@ -4954,7 +4986,8 @@
 "verts": 240,
 "thumb": "thumbs/scsouza_mini_denin_skirt.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "sonicteam998_maria_skirt": {
 "id": "sonicteam998_maria_skirt",
@@ -5195,7 +5228,8 @@
 "verts": 2366,
 "thumb": "thumbs/punkduck_short_bodysuit_female.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_tennis_dress": {
 "id": "punkduck_tennis_dress",
@@ -5239,7 +5273,8 @@
 "verts": 3158,
 "thumb": "thumbs/punkduck_wetsuit.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"cover": "both"
 },
 "culturalibre_male_sport_suit": {
 "id": "culturalibre_male_sport_suit",
@@ -5271,7 +5306,8 @@
 "verts": 992,
 "thumb": "thumbs/marco_105_stocking01.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "marco_105_stocking02": {
 "id": "marco_105_stocking02",
@@ -5288,7 +5324,8 @@
 "verts": 1008,
 "thumb": "thumbs/marco_105_stocking02.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_strappy_lace_thong": {
 "id": "punkduck_strappy_lace_thong",
@@ -5303,7 +5340,9 @@
 "verts": 864,
 "thumb": "thumbs/punkduck_strappy_lace_thong.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "v0rt3x_stockings_black_fishnet_large": {
 "id": "v0rt3x_stockings_black_fishnet_large",
@@ -5320,7 +5359,8 @@
 "verts": 1484,
 "thumb": "thumbs/v0rt3x_stockings_black_fishnet_large.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "v0rt3x_stockings_black_fishnet_medium": {
 "id": "v0rt3x_stockings_black_fishnet_medium",
@@ -5337,7 +5377,8 @@
 "verts": 1484,
 "thumb": "thumbs/v0rt3x_stockings_black_fishnet_medium.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "v0rt3x_stockings_black_fishnet_small": {
 "id": "v0rt3x_stockings_black_fishnet_small",
@@ -5354,7 +5395,8 @@
 "verts": 1484,
 "thumb": "thumbs/v0rt3x_stockings_black_fishnet_small.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "v0rt3x_stockings_white_fishnet_large": {
 "id": "v0rt3x_stockings_white_fishnet_large",
@@ -5371,7 +5413,8 @@
 "verts": 1484,
 "thumb": "thumbs/v0rt3x_stockings_white_fishnet_large.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "v0rt3x_stockings_white_fishnet_medium": {
 "id": "v0rt3x_stockings_white_fishnet_medium",
@@ -5388,7 +5431,8 @@
 "verts": 1484,
 "thumb": "thumbs/v0rt3x_stockings_white_fishnet_medium.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "v0rt3x_stockings_white_fishnet_small": {
 "id": "v0rt3x_stockings_white_fishnet_small",
@@ -5405,7 +5449,8 @@
 "verts": 1484,
 "thumb": "thumbs/v0rt3x_stockings_white_fishnet_small.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "wolgade_female_panties_01": {
 "id": "wolgade_female_panties_01",
@@ -5419,7 +5464,9 @@
 "verts": 996,
 "thumb": "thumbs/wolgade_female_panties_01.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "wolgade_female_top_01": {
 "id": "wolgade_female_top_01",
@@ -5433,7 +5480,9 @@
 "verts": 1278,
 "thumb": "thumbs/wolgade_female_top_01.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "elvs_bow_bottom_panty": {
 "id": "elvs_bow_bottom_panty",
@@ -5448,7 +5497,9 @@
 "verts": 4003,
 "thumb": "thumbs/elvs_bow_bottom_panty.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "elvs_bow_front_bra": {
 "id": "elvs_bow_front_bra",
@@ -5463,22 +5514,27 @@
 "verts": 8936,
 "thumb": "thumbs/elvs_bow_front_bra.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "elvs_crude_bootyshorts": {
 "id": "elvs_crude_bootyshorts",
 "name": "elvs_bootyshorts2a",
-"slot": "shoes",
+"slot": "under",
 "cats": [
 "everyday",
-"party"
+"party",
+"sleep"
 ],
 "g": "u",
 "len": null,
 "verts": 316,
 "thumb": "thumbs/elvs_crude_bootyshorts.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "jaldmic_stockings": {
 "id": "jaldmic_stockings",
@@ -5495,7 +5551,8 @@
 "verts": 2101,
 "thumb": "thumbs/jaldmic_stockings.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "mindfront_bikini_01": {
 "id": "mindfront_bikini_01",
@@ -5509,7 +5566,9 @@
 "verts": 2023,
 "thumb": "thumbs/mindfront_bikini_01.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "both"
 },
 "punkduck_babydoll": {
 "id": "punkduck_babydoll",
@@ -5523,7 +5582,9 @@
 "verts": 1297,
 "thumb": "thumbs/punkduck_babydoll.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "both"
 },
 "punkduck_bandeau_bikini_bra": {
 "id": "punkduck_bandeau_bikini_bra",
@@ -5537,7 +5598,9 @@
 "verts": 1176,
 "thumb": "thumbs/punkduck_bandeau_bikini_bra.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "punkduck_bandeau_bikini_slip": {
 "id": "punkduck_bandeau_bikini_slip",
@@ -5551,7 +5614,9 @@
 "verts": 694,
 "thumb": "thumbs/punkduck_bandeau_bikini_slip.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_bandeau_bra": {
 "id": "punkduck_bandeau_bra",
@@ -5565,7 +5630,9 @@
 "verts": 1111,
 "thumb": "thumbs/punkduck_bandeau_bra.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "punkduck_bikini02_bra": {
 "id": "punkduck_bikini02_bra",
@@ -5579,7 +5646,9 @@
 "verts": 2856,
 "thumb": "thumbs/punkduck_bikini02_bra.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "punkduck_bikini02_slip": {
 "id": "punkduck_bikini02_slip",
@@ -5593,7 +5662,9 @@
 "verts": 1542,
 "thumb": "thumbs/punkduck_bikini02_slip.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_brazilian_bikini_bra": {
 "id": "punkduck_brazilian_bikini_bra",
@@ -5607,7 +5678,9 @@
 "verts": 2925,
 "thumb": "thumbs/punkduck_brazilian_bikini_bra.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "punkduck_brazilian_bikini_slip": {
 "id": "punkduck_brazilian_bikini_slip",
@@ -5621,7 +5694,9 @@
 "verts": 1386,
 "thumb": "thumbs/punkduck_brazilian_bikini_slip.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_french_lingerie_bra": {
 "id": "punkduck_french_lingerie_bra",
@@ -5635,7 +5710,9 @@
 "verts": 1456,
 "thumb": "thumbs/punkduck_french_lingerie_bra.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "punkduck_french_lingerie_mini_briefs": {
 "id": "punkduck_french_lingerie_mini_briefs",
@@ -5650,7 +5727,9 @@
 "verts": 726,
 "thumb": "thumbs/punkduck_french_lingerie_mini_briefs.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_french_lingerie_stockings": {
 "id": "punkduck_french_lingerie_stockings",
@@ -5667,21 +5746,8 @@
 "verts": 2348,
 "thumb": "thumbs/punkduck_french_lingerie_stockings.png",
 "license": "CC0",
-"author": "MakeHuman"
-},
-"punkduck_french_lingerie_suspender_belt": {
-"id": "punkduck_french_lingerie_suspender_belt",
-"name": "suspender-belt",
-"slot": "under",
-"cats": [
-"sleep"
-],
-"g": "f",
-"len": null,
-"verts": 2164,
-"thumb": "thumbs/punkduck_french_lingerie_suspender_belt.png",
-"license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "punkduck_french_lingerie_thong": {
 "id": "punkduck_french_lingerie_thong",
@@ -5695,7 +5761,9 @@
 "verts": 532,
 "thumb": "thumbs/punkduck_french_lingerie_thong.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_frill_bikini_bottom": {
 "id": "punkduck_frill_bikini_bottom",
@@ -5709,7 +5777,9 @@
 "verts": 957,
 "thumb": "thumbs/punkduck_frill_bikini_bottom.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_frill_bikini_top": {
 "id": "punkduck_frill_bikini_top",
@@ -5723,7 +5793,9 @@
 "verts": 916,
 "thumb": "thumbs/punkduck_frill_bikini_top.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "punkduck_sport_bra": {
 "id": "punkduck_sport_bra",
@@ -5738,7 +5810,9 @@
 "verts": 1310,
 "thumb": "thumbs/punkduck_sport_bra.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "punkduck_sport_briefs": {
 "id": "punkduck_sport_briefs",
@@ -5753,7 +5827,9 @@
 "verts": 528,
 "thumb": "thumbs/punkduck_sport_briefs.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_string_2": {
 "id": "punkduck_string_2",
@@ -5767,7 +5843,9 @@
 "verts": 327,
 "thumb": "thumbs/punkduck_string_2.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_string_4": {
 "id": "punkduck_string_4",
@@ -5781,7 +5859,9 @@
 "verts": 759,
 "thumb": "thumbs/punkduck_string_4.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "punkduck_string_5": {
 "id": "punkduck_string_5",
@@ -5795,35 +5875,9 @@
 "verts": 773,
 "thumb": "thumbs/punkduck_string_5.png",
 "license": "CC0",
-"author": "MakeHuman"
-},
-"punkduck_teddy_erotic_lingerie": {
-"id": "punkduck_teddy_erotic_lingerie",
-"name": "Teddy",
-"slot": "under",
-"cats": [
-"sleep"
-],
-"g": "f",
-"len": null,
-"verts": 2077,
-"thumb": "thumbs/punkduck_teddy_erotic_lingerie.png",
-"license": "CC0",
-"author": "MakeHuman"
-},
-"punkduck_transparent_bra": {
-"id": "punkduck_transparent_bra",
-"name": "transparent_bra",
-"slot": "under",
-"cats": [
-"sleep"
-],
-"g": "f",
-"len": null,
-"verts": 799,
-"thumb": "thumbs/punkduck_transparent_bra.png",
-"license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "elvs_all_tied_up_bikini": {
 "id": "elvs_all_tied_up_bikini",
@@ -5837,7 +5891,9 @@
 "verts": 106732,
 "thumb": "thumbs/elvs_all_tied_up_bikini.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "both"
 },
 "elvs_vintage_swimwear1_50s_strapless": {
 "id": "elvs_vintage_swimwear1_50s_strapless",
@@ -5851,7 +5907,9 @@
 "verts": 1405,
 "thumb": "thumbs/elvs_vintage_swimwear1_50s_strapless.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "both"
 },
 "joepal_plain_bra": {
 "id": "joepal_plain_bra",
@@ -5865,7 +5923,9 @@
 "verts": 2664,
 "thumb": "thumbs/joepal_plain_bra.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "mindfront_f_one_piece_swimsuit_01": {
 "id": "mindfront_f_one_piece_swimsuit_01",
@@ -5879,7 +5939,8 @@
 "verts": 4023,
 "thumb": "thumbs/mindfront_f_one_piece_swimsuit_01.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"cover": "both"
 },
 "punkduck_female_strapless_bodysuit": {
 "id": "punkduck_female_strapless_bodysuit",
@@ -5894,7 +5955,9 @@
 "verts": 1744,
 "thumb": "thumbs/punkduck_female_strapless_bodysuit.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "both"
 },
 "punkduck_halterneck_romper": {
 "id": "punkduck_halterneck_romper",
@@ -5908,7 +5971,9 @@
 "verts": 1859,
 "thumb": "thumbs/punkduck_halterneck_romper.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "both"
 },
 "punkduck_one_piece_bikini01": {
 "id": "punkduck_one_piece_bikini01",
@@ -5922,7 +5987,9 @@
 "verts": 1924,
 "thumb": "thumbs/punkduck_one_piece_bikini01.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "both"
 },
 "punkduck_shapewear": {
 "id": "punkduck_shapewear",
@@ -5936,7 +6003,9 @@
 "verts": 852,
 "thumb": "thumbs/punkduck_shapewear.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "both"
 },
 "joepal_crude_high_socks": {
 "id": "joepal_crude_high_socks",
@@ -6018,7 +6087,8 @@
 "verts": 21648,
 "thumb": "thumbs/elvs_double_handkerchief_halter_dress.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_fringe_hippy_dress": {
 "id": "elvs_fringe_hippy_dress",
@@ -6047,7 +6117,8 @@
 "verts": 15153,
 "thumb": "thumbs/elvs_fringe_leather_dress.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_fringe_off_shoulder_dress": {
 "id": "elvs_fringe_off_shoulder_dress",
@@ -6075,7 +6146,8 @@
 "verts": 9528,
 "thumb": "thumbs/elvs_halter_dress_knee_length.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_halter_dress_long": {
 "id": "elvs_halter_dress_long",
@@ -6089,7 +6161,8 @@
 "verts": 15755,
 "thumb": "thumbs/elvs_halter_dress_long.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_halter_dress_mini": {
 "id": "elvs_halter_dress_mini",
@@ -6103,7 +6176,8 @@
 "verts": 15240,
 "thumb": "thumbs/elvs_halter_dress_mini.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_halter_dress_tiered": {
 "id": "elvs_halter_dress_tiered",
@@ -6117,7 +6191,8 @@
 "verts": 20871,
 "thumb": "thumbs/elvs_halter_dress_tiered.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_50s_updo": {
 "id": "elvs_50s_updo",
@@ -6290,7 +6365,8 @@
 "verts": 60367,
 "thumb": "thumbs/elvs_wedge_tall_boots1.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_halter_style_pantsuit1": {
 "id": "elvs_halter_style_pantsuit1",
@@ -6305,7 +6381,8 @@
 "verts": 9807,
 "thumb": "thumbs/elvs_halter_style_pantsuit1.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true
 },
 "elvs_lace_panty": {
 "id": "elvs_lace_panty",
@@ -6320,7 +6397,9 @@
 "verts": 6371,
 "thumb": "thumbs/elvs_lace_panty.png",
 "license": "CC0",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 },
 "elvs_bandeau_swimwear_top_1": {
 "id": "elvs_bandeau_swimwear_top_1",
@@ -6334,7 +6413,9 @@
 "verts": 21850,
 "thumb": "thumbs/elvs_bandeau_swimwear_top_1.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "elvs_camisole1": {
 "id": "elvs_camisole1",
@@ -6349,7 +6430,9 @@
 "verts": 25853,
 "thumb": "thumbs/elvs_camisole1.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "top"
 },
 "elvs_swimwear_micro_shorts": {
 "id": "elvs_swimwear_micro_shorts",
@@ -6363,6 +6446,8 @@
 "verts": 4607,
 "thumb": "thumbs/elvs_swimwear_micro_shorts.png",
 "license": "CC-BY",
-"author": "MakeHuman"
+"author": "MakeHuman",
+"adult": true,
+"cover": "bottom"
 }
 }

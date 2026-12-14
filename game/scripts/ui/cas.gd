@@ -74,7 +74,7 @@ func _rebuild() -> void:
 	var sm: Dictionary = s()
 	var look: Dictionary = sm.look.duplicate(true); look.fat = sm.look.get("fat", sm.get("fat", 40)); look.muscle = sm.look.get("muscle", sm.get("muscle", 30))
 	var oc: Dictionary = sm.outfits.get(out_cat, {})
-	avatar.build(look, sm.age, Looks.layers(look, oc))
+	avatar.build(look, sm.age, Looks.layers(look, oc, sm.age))
 	if avatar.anim and avatar.anim.has_animation("idle"): avatar.anim.play("idle")
 	_dirty = false
 
@@ -186,13 +186,13 @@ func _render_right() -> void:
 			if not sm.outfits.has(out_cat): sm.outfits[out_cat] = oc
 			var st := HFlowContainer.new()
 			for sl in SLOTS:
-				if Looks.items(sl[0]).is_empty(): continue
+				if Looks.items(sl[0], "", sm.gender, sm.age).is_empty(): continue
 				st.add_child(UIK.btn("%s %s%s" % [sl[1], sl[2], " •" if oc.has(sl[0]) else ""], func(): out_slot = sl[0]; _render_right(), "Sel" if out_slot == sl[0] else ""))
 			body.add_child(st)
 			var sel = oc.get(out_slot, {})
 			var cat_filter := out_cat if out_slot in ["full", "top", "bottom", "shoes"] else ""
-			var lst := Looks.items(out_slot, cat_filter, sm.gender)
-			if lst.size() < 6: lst = Looks.items(out_slot, "", sm.gender)
+			var lst := Looks.items(out_slot, cat_filter, sm.gender, sm.age)
+			if lst.size() < 6: lst = Looks.items(out_slot, "", sm.gender, sm.age)
 			var hdr := UIK.hbox([UIK.lbl("Choose %s" % out_slot.capitalize(), "Bold")])
 			if out_slot != "shoes": hdr.add_child(UIK.btn("✕ None", func(): oc.erase(out_slot); mark(); _render_right()))
 			body.add_child(hdr)

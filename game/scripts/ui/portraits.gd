@@ -61,7 +61,7 @@ func _render(kind: String, data: Dictionary) -> Texture2D:
 		var a := Avatar.new(); stage.add_child(a)
 		var look: Dictionary = data.look.duplicate(true); look.fat = data.get("fat", 0); look.muscle = data.get("muscle", 0)
 		var age: String = "child" if data.age == "baby" else data.age
-		a.build(look, age, Looks.layers(look, SimView.outfit_for(data)))
+		a.build(look, age, Looks.layers(look, SimView.outfit_for(data), age))
 		if a.anim and a.anim.has_animation("idle"): a.anim.play("idle"); a.anim.seek(.5, true)
 		a.set_expression("smile", .45)
 		var head := a.head_position()

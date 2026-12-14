@@ -9,6 +9,15 @@ var sim_map = {}      # id -> sim dict (rebuilt on load)
 const DAY := 1440
 const SAVE_DIR := "user://saves/"
 
+## JS-style truthiness (bool() in GDScript rejects dictionaries, arrays, objects and strings)
+func truthy(v) -> bool:
+	match typeof(v):
+		TYPE_NIL: return false
+		TYPE_BOOL: return v
+		TYPE_INT, TYPE_FLOAT: return v != 0
+		TYPE_STRING, TYPE_STRING_NAME: return v != ""
+		TYPE_OBJECT: return is_instance_valid(v)
+		_: return true
 func rand(a: float, b: float) -> float: return a + randf() * (b - a)
 func rint(a: int, b: int) -> int: return randi_range(a, b)
 func choice(arr: Array): return arr[randi() % arr.size()] if arr.size() else null

@@ -9,7 +9,6 @@ const LIPS := ["#c0505e", "#a83848", "#d8707a", "#e09080", "#8a2838", "#c86a6a",
 const SHADOWS := ["#8a6070", "#6a5a8a", "#a07850", "#5a6a8a", "#b08070", "#4a3a3a", "#c890a0"]
 const BLUSH := ["#f08a9a", "#e8907a", "#d87a8a", "#f0a090"]
 const FACE_KEYS := ["headWide", "headLong", "headRound", "jaw", "chin", "cheekbones", "cheeks", "noseWide", "noseLong", "noseTip", "noseUp", "lips", "mouthWide", "eyesBig", "eyeTilt", "browHigh", "earsBig"]
-const UNDER_F := "punkduck_strin"   # fallbacks resolved at runtime from wardrobe
 var W = {}
 var by_slot = {}
 
@@ -20,13 +19,61 @@ func _ready() -> void:
 		if not by_slot.has(it.slot): by_slot[it.slot] = []
 		by_slot[it.slot].append(it)
 
-func items(slot: String, cat := "", g := "") -> Array:
-	return by_slot.get(slot, []).filter(func(it): return (cat == "" or it.cats.has(cat)) and (g == "" or it.g == "u" or it.g == g))
+const KID_AGES := ["baby", "child", "teen"]
+static func is_kid(age: String) -> bool: return age in KID_AGES
 
-func _pick(slot: String, cat: String, g: String):
-	var a = items(slot, cat, g)
-	if a.is_empty(): a = items(slot, "", g)
+## wardrobe items for a slot; cat/g filter, and age hides grown-up items from babies, children and teens
+func items(slot: String, cat := "", g := "", age := "") -> Array:
+	var kid := is_kid(age)
+	return by_slot.get(slot, []).filter(func(it): return (cat == "" or it.cats.has(cat)) and (g == "" or it.g == "u" or it.g == g) and not (kid and it.get("adult", false)))
+
+func _pick(slot: String, cat: String, g: String, age := ""):
+	var a = items(slot, cat, g, age)
+	if a.is_empty(): a = items(slot, "", g, age)
 	return G.choice(a) if a.size() else null
+
+func _pick_id(ids: Array):
+	var a := ids.filter(func(i): return W.has(i))
+	return W[G.choice(a)] if a.size() else null
+
+## modest pyjamas: a tee/tank/hoodie and soft trousers or shorts (or a kimono for women)
+const SLEEP_TOPS := ["toigo_basic_tucked_t_shirt", "joepal_crude_t_shirt_female", "mindfront_tank_top_01", "elvs_hooded_sweat_jacket1", "mindfront_knitted_sweater_01"]
+const SLEEP_TOPS_M := ["elvs_crude_t_shirt_male", "elvs_male_logo_tshirt1", "elvs_male_tankshirt1", "elvs_hooded_sweat_jacket1"]
+const SLEEP_BOTTOMS := ["toigo_harem_pants", "cortu_jeans_shorts", "cortu_cargo_pants"]
+const SLEEP_BOTTOMS_M := ["elvs_male_trouser_short_1", "cortu_cargo_pants", "cortu_jeans_shorts"]
+## underwear used when something would otherwise be left bare
+const MODEST_TOP := "punkduck_sport_bra"
+const MODEST_BOTTOM := "punkduck_sport_briefs"
+const MODEST_M := "mindfront_male_swimming_trunks_01"
+
+func _sleep_outfit(g: String, age: String) -> Dictionary:
+	var o := {}
+	if g == "f" and not is_kid(age) and randf() < .25 and W.has("mindfront_kimono"): o.full = {"id": "mindfront_kimono"}; return o
+	var t = _pick_id(SLEEP_TOPS if g == "f" else SLEEP_TOPS_M); var b = _pick_id(SLEEP_BOTTOMS if g == "f" else SLEEP_BOTTOMS_M)
+	if t: o.top = {"id": t.id}
+	if b: o.bottom = {"id": b.id}
+	return o
+
+func _swim_outfit(g: String, age: String) -> Dictionary:
+	var o := {}
+	if g == "m":
+		var tr = _pick("swim", "swim", "m", age)
+		if tr: o.under_b = {"id": tr.id}
+	else:
+		var sw = _pick("swim", "swim", "f", age)
+		if sw == null: return o
+		match sw.get("cover", "both"):
+			"both": o.under = {"id": sw.id}
+			"top", "bottom":
+				# two-piece: find the matching other half, or any piece covering the other part
+				var other := "bottom" if sw.cover == "top" else "top"
+				var guess: String = sw.id.replace("_bra", "_slip").replace("_top", "_bottom") if other == "bottom" else sw.id.replace("_slip", "_bra").replace("_bottom", "_top")
+				var mate = W.get(guess) if W.has(guess) and W[guess].get("cover") == other else null
+				if mate == null: var pool := items("swim", "swim", "f", age).filter(func(x): return x.get("cover") == other); mate = G.choice(pool) if pool.size() else null
+				if mate == null: o.under = {"id": sw.id}
+				elif other == "bottom": o.under = {"id": sw.id}; o.under_b = {"id": mate.id}
+				else: o.under = {"id": mate.id}; o.under_b = {"id": sw.id}
+	return o
 
 func random_look(g: String, age: String) -> Dictionary:
 	var f = g == "f"
@@ -47,44 +94,65 @@ func random_look(g: String, age: String) -> Dictionary:
 	if age == "elder": L.hair.c1 = G.choice(["#e8e4e0", "#c8c8c8", "#9a9a9e", L.hair.c1])
 	return L
 
-func random_outfit(g: String, cat: String) -> Dictionary:
+func random_outfit(g: String, cat: String, age := "") -> Dictionary:
 	var o = {}
+	if age == "baby":
+		# babies: soft top and trousers, nothing else
+		var bt = _pick_id(["toigo_basic_tucked_t_shirt", "mindfront_knitted_sweater_01", "mindfront_knitted_sweater_02"] if g == "f" else ["elvs_crude_t_shirt_male", "mindfront_knitted_sweater_01"])
+		var bb = _pick_id(["toigo_harem_pants", "cortu_cargo_pants"])
+		if bt: o.top = {"id": bt.id}
+		if bb: o.bottom = {"id": bb.id}
+		for k in o: o[k].hue = snappedf(randf_range(-.5, .5), .01)
+		return o
 	var use_full = randf() < (.6 if g == "f" else .35)
-	if cat in ["swim"]:
-		var sw = _pick("swim", "swim", g)
-		if sw: o.under = {"id": sw.id}
-	elif cat == "sleep":
-		var u = _pick("under", "sleep", g)
-		if u: o.under = {"id": u.id}
-		if g == "m": var b = _pick("swim", "", "m"); if b: o.under = {"id": b.id}
+	if cat == "swim": o = _swim_outfit(g, age)
+	elif cat == "sleep": o = _sleep_outfit(g, age)
 	elif use_full:
-		var fl = _pick("full", cat, g)
+		var fl = _pick("full", cat, g, age)
 		if fl: o.full = {"id": fl.id}
-	if not o.has("full") and not o.has("under"):
-		var t = _pick("top", cat, g); var b = _pick("bottom", cat, g)
+	if not (cat in ["swim", "sleep"]) and not o.has("full"):
+		var t = _pick("top", cat, g, age); var b = _pick("bottom", cat, g, age)
 		if t: o.top = {"id": t.id}
 		if b: o.bottom = {"id": b.id}
 	if not (cat in ["swim", "sleep"]):
-		var sh = _pick("shoes", cat, g)
+		var sh = _pick("shoes", cat, g, age)
 		if sh: o.shoes = {"id": sh.id}
-		if g == "f" and cat in ["formal", "party"] and randf() < .5: var e = _pick("ears", "", ""); if e: o.ears = {"id": e.id}
-		if randf() < .15: var gl = _pick("glasses", "", ""); if gl: o.glasses = {"id": gl.id}
+		if g == "f" and cat in ["formal", "party"] and randf() < (.15 if is_kid(age) else .5): var e = _pick("ears", "", "", age); if e: o.ears = {"id": e.id}
+		if randf() < .15: var gl = _pick("glasses", "", "", age); if gl: o.glasses = {"id": gl.id}
 	for k in o:
 		if randf() < .5: o[k].hue = snappedf(randf_range(-.5, .5), .01)
 	return o
 
-func random_outfits(g: String, _age: String) -> Dictionary:
+func random_outfits(g: String, age := "") -> Dictionary:
 	var out = {}
-	for c in CATS: out[c] = random_outfit(g, c)
+	for c in CATS: out[c] = random_outfit(g, c, age)
 	return out
 
-## resolve an outfit to concrete proxy layers (adds modesty underwear when needed)
-func layers(look: Dictionary, outfit: Dictionary) -> Dictionary:
+## resolve an outfit to concrete proxy layers: drops grown-up items on kids, adds modest underwear when needed
+func layers(look: Dictionary, outfit: Dictionary, age := "") -> Dictionary:
 	var o = outfit.duplicate(true)
-	var g: String = look.get("gender", "f")
-	var covered_top: bool = o.has("full") or o.has("top")
-	var covered_bot: bool = o.has("full") or o.has("bottom")
-	if not o.has("under") and (not covered_top or not covered_bot):
-		var u = _pick("under", "sleep", g) if g == "f" else _pick("swim", "", "m")
-		if u: o.under = {"id": u.id}
+	var g: String = look.get("gender", "f"); var a: String = look.get("_age", age)
+	var kid := is_kid(a)
+	for k in o.keys():
+		var sel = o[k]
+		if typeof(sel) != TYPE_DICTIONARY: continue
+		var it = W.get(sel.get("id", ""))
+		if it and kid and it.get("adult", false): o.erase(k)
+		elif a == "baby" and k in ["shoes", "glasses", "ears", "neck", "wrist", "hat", "socks", "gloves", "outer"]: o.erase(k)
+	var cov_top := o.has("full") or o.has("top"); var cov_bot := o.has("full") or o.has("bottom")
+	for k in o:
+		var it2 = W.get(o[k].get("id", "")) if typeof(o[k]) == TYPE_DICTIONARY else null
+		if it2 and it2.slot in ["under", "swim"]:
+			var c: String = it2.get("cover", "both")
+			if c != "bottom": cov_top = true
+			if c != "top": cov_bot = true
+	if kid:
+		# kids are covered with a tee and shorts rather than underwear
+		if not cov_top: var t = _pick_id(["toigo_basic_tucked_t_shirt", "mindfront_tank_top_01"] if g == "f" else ["elvs_crude_t_shirt_male", "mindfront_tank_top_01"]); if t: o.top = {"id": t.id}
+		if not cov_bot: var b = _pick_id(["cortu_jeans_shorts", "toigo_harem_pants"]); if b: o.bottom = {"id": b.id}
+		return o
+	if g == "f":
+		if not cov_top and W.has(MODEST_TOP): o.under_t = {"id": MODEST_TOP}
+		if not cov_bot and W.has(MODEST_BOTTOM): o.under_m = {"id": MODEST_BOTTOM}
+	elif not cov_bot and W.has(MODEST_M): o.under_m = {"id": MODEST_M}
 	return o
