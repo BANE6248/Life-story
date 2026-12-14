@@ -40,20 +40,34 @@ Use the personal cloud environment **life-story** (it allows `files2.makehumanco
 - About 2.5 minutes per run; run at most 2 in parallel or raise `TMO=700`, or they time out.
 - `press=` taps visible buttons whose label contains each text, in order (end-to-end flows). `stats` prints draw calls/objects/nodes.
 - `tests/shot.sh` (test viewer scene) renders characters in isolation with `scene=res://tests/avatar_test.gd`.
+- More test args: `fam=ya,m:adult,child,baby` (household ages; `m:` = male), `job=business`, `speed=3`, `pwait=90` (keep looking for a `press=` button up to N s), `dbgsim=1`, `look=x,y,dist` (camera on a tile), `bb="room:14,11,18,14;door:14,13.5;place:bed_single@16,12,0;move:tv@6,10,2;sell:chair_arm;hammer:statue;reach"` (buy/build through the UI code; `reach` lists unreachable objects).
+- Headless checks (seconds, no rendering): `godot --headless --path game -s tests/reach_check.gd` (every object slot on every generated lot reachable), `tests/outfit_check.gd` (random outfits age-appropriate and covered), `tests/lot_map.gd -- <lot index>` (ASCII lot map).
+- `tests/shot.sh` looks can use `"_cat":"swim","_seed":3` to render a random outfit of a category through the game's outfit rules.
 - Parse-check one script: `godot --headless --path game --check-only -s res://path.gd` (missing-autoload errors are false positives).
 
-## Done this session (2026-12-13, verified by screenshot)
-- Avatar facing: the old idle ("wait for bus") turned the body ±90°. New idles (CMU 137_28/137_23); `build_anims.face_forward` centres body and head yaw for standing clips; loop/cycle/hold clips centred on the sim's spot (21 were offset, up to 3.7 m).
-- Screen-tested and fixed: title (heading cut off), phone (tabs wrapped), buy/build bar (overlapped camera buttons), map labels, all 18 mini-games (first-frame draw error), new-game flow end to end.
-- Wardrobe 372 → 430 (25 items recovered from PNGs with bad CRCs, plus jewellery/gloves).
-- Hair shader (natural anisotropic sheen, darker roots), eye textures (white sclera, warm brown), ground shader (green, two-scale, lush/dry variation).
-- Walls merged per wall line and material: ~30% fewer draw calls.
+## Done (2026-12-13, alpha 0.1.1)
+- Avatar facing fixed (new idles + `build_anims.face_forward`); clips centred on the sim's spot.
+- Title, phone, buy/build bar, map labels, all 18 mini-games, new-game flow fixed and screen-tested.
+- Wardrobe recovered to 430 items; hair, eye and ground shaders; walls merged (~30% fewer draw calls).
+- Crash on New Game: `.fit`/`.prx` missing from the APK (`include_filter`); export now verifies contents.
+
+## Done (2026-12-14, alpha 0.1.2, verified by screenshot or headless check)
+- **Nobody ever went to work**: career days were JSON floats and `Array.has(1)` never matches `1.0`. Normalised in `data.gd`.
+- **Mini-game Play prompt never showed for orders**: a player's order waited behind the sim's autonomous action. Direct orders now cancel autonomous ones (`Sim.queue_act`).
+- **Makeup barely showed / streaked**: the mask's alpha (liner) channel made Godot's alpha-border fix and lossy WebP overwrite the lip/shadow/blush channels. Imported lossless without the fix; eyeshadow and winged liner redrawn from the eye openings.
+- **Outfits by age, app-store safe**: kids never get adult-tagged items (lingerie, bikinis, heels, minis, crop tops, piercings, stockings); pyjamas for sleep; bikinis always paired; anything bare gets a sport set or tee+shorts; 4 explicit items removed; CAS lists filter by age.
+- Babies get a crib (indoors next to a bed) on move-in and birth.
+- 90 of 1527 object slots were unreachable (e.g. a dining chair boxed in by the trash can): objects can now be used from any free neighbouring tile.
+- Buy/build screen-tested (room, wall, floor, door, window, place, move, rotate, sell, hammer); selling/moving an object in use cancels the action.
+- Phone tabs (contacts, career/job list, household, shop, clubs, rewards, services) screen-tested.
+- Graphics setting applied on load (was only applied when toggled); FSR 1 upscale on Low/Medium; SimView look checks throttled.
+- `bool(dict)` errors in aspiration checks fixed (`G.truthy`). "Repair" only on broken objects.
 
 ## Next steps
-1. Feedback from David on 0.1.1 (performance on the phone, crashes, touch sizes).
-2. Performance: furniture is now most draw calls (~470 on the starter lot); cap `SimView` rebuilds; check `LotWorld.set_quality`.
-3. Not screen-tested yet: buy placement/drag/rotate/sell, build tools, save/load, careers/clubs/rewards/services/dates, the pink "Play" mini-game prompt, child/baby bodies, pets (placeholders).
-4. Visual: makeup masks weak (`build_face.py`), neighbour facades basic.
+1. Feedback from David on 0.1.2 (performance on the phone, crashes, touch sizes).
+2. Performance: furniture is most draw calls (~470 on the starter lot); consider merging static furniture meshes per material.
+3. Not screen-tested yet: dates, clubs meeting, school day for children, pregnancy/birth, aging up, pets (placeholder procedural models). CC0 animated dogs exist on GitHub: Quaternius "Ultimate Animated Animals" (Husky, Shiba Inu, plus Fox, Deer, Stag, Horse, Wolf, Cow… for expansion wildlife) as glTF in `benjaminpjones/catch-the-animal` (`models/glTF/`) and `mpark070/blender-render-farm` (`studio/blender/animals/`, license file says CC0). Low-poly style; no cat found yet.
+4. Visual: neighbour facades basic; teens use adult scale .96.
 5. Expansion per `docs/expansion_plan.md` once core gameplay is solid.
 6. Update this file and `CLAUDE.md`, commit and push to `main` after each milestone.
 
@@ -68,3 +82,7 @@ Use the personal cloud environment **life-story** (it allows `files2.makehumanco
 - Textures with `detect_3d/compress_to` set flip back to VRAM (ETC2) when used in 3D; `apk_curate.py` turns it off.
 - Pillow rejects PNGs with bad CRCs in metadata chunks; `proxy.py` sets `ImageFile.LOAD_TRUNCATED_IMAGES`.
 - Poly Haven API calls need a User-Agent header.
+- JSON numbers load as floats: `[1.0].has(1)` is false in Godot. Saves are normalised in `G._restore`; static data in `D._ready` (only specific fields, to avoid int-division surprises).
+- `bool()` can't take a Dictionary/Array/String; use `G.truthy()`.
+- Textures packing data in alpha need lossless import and `fix_alpha_border=false`.
+- One-line `if a: var x = ...; if x: ...` followed by `else:` binds the `else` to the inner `if`.

@@ -142,7 +142,7 @@ static func open(hud: Hud, tab := "contacts") -> void:
 				for p in par: G.rel(p, k.id).merge({"met": true, "f": 50}, true)
 				Sim.refresh_whims(k); G.notify("%s %s joined the family! 👧" % [k.first, k.last], "👶"); hud.close_modal(); hud.refresh_all()))
 			body.add_child(f)
-	hud.modal("📱 %s's Phone" % s.first, body, {"w": 760})
+	hud.modal("📱 %s's Phone" % s.first, body, {"w": 790})  # wide enough that the scrollbar does not wrap the tab row
 
 static func _club_icon(a) -> String:
 	for x in D.CLUB_ACTS: if x.id == a: return x.i
