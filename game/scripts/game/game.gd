@@ -84,7 +84,29 @@ func _auto_shot(a: Dictionary) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(a.out); print("SAVED ", a.out)
 	if a.has("stats"): print("DBG drawcalls=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " objects=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME), " prims=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " nodes=", get_tree().get_node_count())
+	if a.has("tris"): _tri_report()
 	get_tree().quit()
+
+## test hook: triangles per top-level world child (sims, objects, walls), largest first
+func _tri_report() -> void:
+	var tot := {}
+	var cast := {}
+	for mi in world.find_children("*", "MeshInstance3D", true, false):
+		if not mi.is_visible_in_tree() or mi.mesh == null: continue
+		var n := 0
+		for si in mi.mesh.get_surface_count():
+			var arr = mi.mesh.surface_get_arrays(si)
+			var idx = arr[Mesh.ARRAY_INDEX]
+			n += (idx.size() if idx != null else arr[Mesh.ARRAY_VERTEX].size()) / 3
+		var p: Node = mi
+		while p.get_parent() != world.lot_root and p.get_parent() != world.struct_root and p.get_parent() != world and p.get_parent() != null: p = p.get_parent()
+		var key := String(p.name)
+		if key.begins_with("@"): key = (p.get_script().get_global_name() if p.get_script() else p.get_class()) + ":" + String(mi.mesh.resource_path.get_file() if mi.mesh.resource_path else mi.name)
+		key = key.left(40)
+		tot[key] = tot.get(key, 0) + n
+		if mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: cast[key] = cast.get(key, 0) + n
+	var keys := tot.keys(); keys.sort_custom(func(x, y): return tot[x] > tot[y])
+	for k in keys.slice(0, 25): print("TRIS ", k, " ", tot[k], " shadow=", cast.get(k, 0))
 
 func _find_button(n: Node, lbl: String) -> Button:
 	# last match wins: the newest modal is added last, so its buttons take priority

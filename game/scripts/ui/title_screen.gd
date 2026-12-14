@@ -12,12 +12,8 @@ func _ready() -> void:
 	G.S.t = G.DAY + 17.6 * 60
 	Game.I.rig.input_enabled = false
 	if OS.get_cmdline_user_args().has("bgshot"):   # tools: render the 3D backdrop alone for title_bg.py
-		var home = G.S.lots[1]
-		Game.I.world.build_lot(home); Game.I.world.set_time(G.S.t, true)
-		Game.I.rig.target = Vector3(home.w / 2.0, 0, home.h / 2.0); Game.I.rig.dist = 21; Game.I.rig.pitch = deg_to_rad(28)
-		Game.I.world.set_quality(2); hud.visible = false
-		for a in OS.get_cmdline_user_args(): if a.begins_with("yaw="): Game.I.rig.yaw = deg_to_rad(float(a.substr(4)))
-		set_process(false); return
+		_bgshot(); return
+	set_process(false)
 	get_viewport().disable_3d = true
 	_prev_fps = Engine.max_fps; Engine.max_fps = 30
 	var bg := TextureRect.new(); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -57,3 +53,28 @@ func _new_game() -> void:
 	_go()
 	Game.I.mode = "cas"
 	hud.open_cas({"mode": "new"})
+
+## render setup for the static backdrop: the family home at dusk, the family chatting in the living room
+func _bgshot() -> void:
+	var args := {}
+	for a in OS.get_cmdline_user_args(): var kv := a.split("=", true, 1); args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	var home = G.S.lots[1]
+	G.S.lotId = home.id; G.S.speed = 0; G.S.activeHH = home.ownerHH
+	var spots := [[6.5, 8.5, "talk"], [7.6, 8.9, "talk2"], [5.2, 9.4, "idle2"], [8.8, 7.4, "wave"], [9.5, 9.2, "idle"]]
+	var i := 0
+	for sm in G.S.sims:
+		if sm.hh != home.ownerHH or sm.age == "baby": continue
+		var sp: Array = spots[i % spots.size()]; i += 1
+		sm.lotId = home.id; sm.offlot = false; sm.x = sp[0]; sm.y = sp[1]; sm.anim = sp[2]; sm.cur = null; sm.queue = []
+		sm.face = atan2(7.0 - sm.x, 8.6 - sm.y)
+	Game.I.world.build_lot(home); Game.I.world.set_time(G.S.t, true)
+	var rig := Game.I.rig; rig.bounds = Rect2(-100, -100, 200, 200)
+	rig.yaw = deg_to_rad(float(args.get("yaw", "25"))); rig.pitch = deg_to_rad(float(args.get("pitch", "30"))); rig.dist = float(args.get("dist", "17"))
+	var right := Vector3(cos(rig.yaw), 0, -sin(rig.yaw))
+	rig.target = Vector3(home.w / 2.0, 0, home.h / 2.0) - right * float(args.get("shift", "6")); rig._smooth_t = rig.target
+	Game.I.world.set_quality(2); hud.visible = false
+	set_process(true)
+
+func _process(_dt: float) -> void:
+	# bgshot only: keep the wall cutaway matched to the camera
+	Game.I.world.update_cutaway()

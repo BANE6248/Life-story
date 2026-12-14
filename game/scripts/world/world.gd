@@ -329,6 +329,9 @@ func set_quality(q: int) -> void:
 	if mob: vp.scaling_3d_scale = [0.5, 0.67, 0.85][clampi(q, 0, 2)]   # phone screens are ~2300 px wide: render 3D below native, FSR upscales
 	if mob: vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_2X][clampi(q, 0, 2)]
 	Engine.max_fps = [30, 60, 60][clampi(q, 0, 2)] if mob else 0
+	# switch imported meshes to their generated LODs sooner (pixels of error allowed); phones can't tell at this size
+	vp.mesh_lod_threshold = ([8.0, 4.0, 2.0] if mob else [4.0, 2.0, 1.0])[clampi(q, 0, 2)]
+	if mob: env.glow_enabled = q >= 2
 
 # ---------------- build/buy previews ----------------
 func set_ghost(o: Dictionary, ok: bool) -> void:
