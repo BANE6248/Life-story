@@ -31,9 +31,9 @@ Use the personal cloud environment **life-story** (it allows `files2.makehumanco
 - `bash tools/export_apk.sh <versionCode> <versionName>` → `build/LifeStory.apk`. It fails if body data (`.fit`) or any wardrobe mesh (`.prx`) is missing from the APK.
 - **The game reads `.fit`/`.prx` itself**, so `export_presets.cfg` needs `include_filter="*.fit,*.prx"` (missing = crash on New Game, which shipped in alpha 0.1).
 - Before sending, test the packaged build like the phone runs it: `godot --headless --path game --export-pack "Android" /tmp/a.pck`, then from an empty folder `xvfb-run -a godot --main-pack /tmp/a.pck -- out=/tmp/x.png wait=4 'press=New Game|Done|OK|Furnished' step=5`.
-- The upload limit for sending files to David is **400 MiB**. Alpha 0.1.2 is 377 MiB (clothing textures WebP q0.65, props/floors/chars WebP).
+- The upload limit for sending files to David is **400 MiB**. Alpha 0.1.3 is 350 MiB (clothing textures WebP q0.65, props/floors/chars WebP).
 - The signing key lives only in this container (`~/lifestory.jks`). A new container makes a new key, and David must uninstall before installing a build signed with a different key.
-- Released: 0.1-alpha (versionCode 1, crashed on New Game), 0.1.1-alpha (versionCode 2), 0.1.2-alpha (versionCode 3, 2026-12-14).
+- Released: 0.1-alpha (versionCode 1, crashed on New Game), 0.1.1-alpha (versionCode 2), 0.1.2-alpha (versionCode 3, 2026-12-14, unplayable: menu lag), 0.1.3-alpha (versionCode 4, 2026-12-14, performance).
 
 ## Testing / screenshots (no GPU; lavapipe software Vulkan)
 `game/tests/gshot.sh out.png quick wait=6 [focus=5] [sel=1] [hour=20] [dump] [stats] [ui=cas|casnew|phone|map|menu|buy|build|pie|objpie|mini:<kind>] [zoom=face] [tab=makeup] [press="New Game|Done|OK"] [cam=yaw,pitch,dist]`
@@ -63,9 +63,17 @@ Use the personal cloud environment **life-story** (it allows `files2.makehumanco
 - Graphics setting applied on load (was only applied when toggled); FSR 1 upscale on Low/Medium; SimView look checks throttled.
 - `bool(dict)` errors in aspiration checks fixed (`G.truthy`). "Repair" only on broken objects.
 
+## Done (2026-12-14, alpha 0.1.3: performance)
+- David reported 0.1.2 as unplayable: huge lag and "complete frame loss" from the main menu on.
+- Title screen is a static painterly image (`assets/ui/title_bg.jpg`) with `viewport.disable_3d` and a 30 fps cap; `_go()` restores both. Regenerate: `cd game && RES=2316x1080 TMO=900 tests/gshot.sh tbg_f.png bgshot yaw=25 pitch=33 dist=13.5 shift=4.6 wait=10`, then `python3 tools/pipeline/title_bg.py game/tests/tbg_f.png` (Kuwahara paint + pastel grade).
+- Android uses the Mobile renderer (`rendering_method.mobile`); verified with `GARGS="--rendering-method mobile"` (no shader errors, full New Game flow from the unzipped APK).
+- `tools/pipeline/slim_props.py` (gltfpack `-si`): props simplified to triangle budgets (trees 16k, foliage/small 4k, furniture 7k). Starter lot is 285k tris/frame, down from 526k. Originals are in git history (before a12f2d3).
+- `mesh_lod_threshold` per quality; glow only on High on mobile; off-screen sims skip animation (`VisibleOnScreenNotifier3D` in SimView); sun/sky updated once per game minute; small objects cast no shadows.
+- Test hook `tris` prints triangles per object (largest first).
+
 ## Next steps
-1. Feedback from David on 0.1.2 (performance on the phone, crashes, touch sizes).
-2. Performance: furniture is most draw calls (~470 on the starter lot); consider merging static furniture meshes per material.
+1. Feedback from David on 0.1.3 (is it smooth now? which screens lag, heat).
+2. Performance: sim bodies are now the biggest cost (~11k tris each plus hair/clothes, all casting shadows); consider a lower-poly body LOD for far zoom, shadow-only proxies, and merging static furniture meshes per material (~340 draw calls on the starter lot).
 3. Not screen-tested yet: dates, clubs meeting, school day for children, pregnancy/birth, aging up, pets (placeholder procedural models). CC0 animated dogs exist on GitHub: Quaternius "Ultimate Animated Animals" (Husky, Shiba Inu, plus Fox, Deer, Stag, Horse, Wolf, Cow… for expansion wildlife) as glTF in `benjaminpjones/catch-the-animal` (`models/glTF/`) and `mpark070/blender-render-farm` (`studio/blender/animals/`, license file says CC0). Low-poly style; no cat found yet.
 4. Visual: neighbour facades basic; teens use adult scale .96.
 5. Expansion per `docs/expansion_plan.md` once core gameplay is solid.
